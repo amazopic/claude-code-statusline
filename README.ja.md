@@ -1,6 +1,6 @@
 # 🛰️ Claude Code Status Line — 82 テーマ、設定可能ブロック、CLI
 
-> Claude Code 用の洗練された、ハック可能なステータスライン — コンテキストバー、レート制限、コスト、モデルなどを、美しく色分けされた 1 行に。82 のテーマと 26 ブロックのライブラリで自分だけの 1 行を。
+> Claude Code 用の洗練された、ハック可能なステータスライン — コンテキストバー、レート制限、コスト、モデルなどを、美しく色分けされた 1 行に。82 のテーマと 30 ブロックのライブラリで自分だけの 1 行を。
 
 [![License: Source-Available](https://img.shields.io/badge/license-Source--Available-orange.svg)](LICENSE)
 [![Variants: 164](https://img.shields.io/badge/variants-164-brightgreen.svg)](#)
@@ -11,7 +11,7 @@
 **言語:** [English](README.md) · [Русский](README.ru.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Українська](README.uk.md) · [Slovenščina](README.sl.md) · [Italiano](README.it.md) · [Español](README.es.md) · [中文](README.zh.md) · 日本語 · [한국어](README.ko.md) · [العربية](README.ar.md) · [Português](README.pt.md) · [Türkçe](README.tr.md) · [Bahasa Indonesia](README.id.md) · [Tiếng Việt](README.vi.md) · [हिन्दी](README.hi.md) · [繁體中文](README.zh-tw.md) · [Polski](README.pl.md) · [ไทย](README.th.md) · [עברית](README.he.md) · [বাংলা](README.bn.md) · [اردو](README.ur.md)
 
 ```text
-Opus 4.7 (1M) │ 🚀 12% █▌░░░░░░░░ 121.4K/1000K │ 0.42$ │ ↑0.5K ↓1.2K │ project │ ⎇ main │ 5h{1h 6m}: 15% 7d{1d 2h}: 4% │ 🤖 xhigh
+Opus 5.6 │ 🚀 12% █▎░░░░░░░░ 121.4K/1000K ♻ 30% │ 0.42$ │ ↑0.5K ↓1.2K │ project │ ⎇ main │ 5h{1h 6m}: 15% 7d{1d 2h}: 4% │ 🤖 xhigh
 ```
 
 ## 🎨 164 のバリアント — 選んで適用
@@ -362,7 +362,7 @@ amazopic の claude-code-statusline をインストールして。まず jq が�
 | タスク時間(active vs wall)| ❌ | ✅ |
 | Thinking / effort レベル | ❌ | ✅ |
 | プリセットテーマ | ❌ | ✅ 82 テーマ × 2 バリアント = **164 種類** |
-| 名前付きブロックから構成 | ❌ | ✅ 26 ブロック、[BLOCKS.md](BLOCKS.md) 参照 |
+| 名前付きブロックから構成 | ❌ | ✅ 30 ブロック、[BLOCKS.md](BLOCKS.md) 参照 |
 | 内蔵 CLI 設定ツール | ❌ | ✅ `statusline-bundle.sh use / custom / list / preview` |
 | Claude Code `/statusline` スラッシュコマンド | ❌ | ✅ オプション、[`commands/`](commands/) 参照 |
 | 依存関係 | — | `bash` 4+ と `jq`(Node・Python・デーモン不要)|
@@ -397,11 +397,11 @@ Claude Code はイベント時に再描画します — 新しいアシスタン
 
 ### 1 M コンテキストモデルをサポートしていますか?
 
-はい。スクリプトは model id の `[1m]` と display name の `1M` を検出し、バーの分母を 1 000 000 トークンに調整します。
+はい。ウィンドウサイズは Claude Code から直接取得します：`Opus 5.6 … 20% ██░░░░░░░░ 196.0K/1000K ♻ 49%`。パーセントはモデルのウィンドウ全体に対する割合で、`♻ 49%` は自動圧縮までの近さを示します。1M モデルでは既定で約 400K トークンで圧縮が始まります。両方の値が一致するときは表示されません。
 
 ### どのモデルで動作しますか?
 
-Claude Code がサポートする任意のモデル — Opus 4.7、Sonnet 4.6、Haiku 4.5、Opus 4.6 など。
+Claude Code がサポートする任意のモデル — Opus 5.6、Sonnet 5.6、Haiku 5.5、Fable 5.2 など。
 
 ### 色やテーマをカスタマイズできますか?
 

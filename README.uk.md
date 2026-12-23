@@ -1,6 +1,6 @@
 # 🛰️ Claude Code Status Line — 82 теми, налаштовувані блоки, CLI
 
-> Гарний, легко розширюваний статусний рядок для Claude Code — контекст, ліміти, вартість, модель та інше — все в одному кольоровому рядку. 82 теми і бібліотека з 26 блоків для збирання власного рядка.
+> Гарний, легко розширюваний статусний рядок для Claude Code — контекст, ліміти, вартість, модель та інше — все в одному кольоровому рядку. 82 теми і бібліотека з 30 блоків для збирання власного рядка.
 
 [![License: Source-Available](https://img.shields.io/badge/license-Source--Available-orange.svg)](LICENSE)
 [![Variants: 164](https://img.shields.io/badge/variants-164-brightgreen.svg)](#)
@@ -11,7 +11,7 @@
 **Мови:** [English](README.md) · [Русский](README.ru.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · Українська · [Slovenščina](README.sl.md) · [Italiano](README.it.md) · [Español](README.es.md) · [中文](README.zh.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [العربية](README.ar.md) · [Português](README.pt.md) · [Türkçe](README.tr.md) · [Bahasa Indonesia](README.id.md) · [Tiếng Việt](README.vi.md) · [हिन्दी](README.hi.md) · [繁體中文](README.zh-tw.md) · [Polski](README.pl.md) · [ไทย](README.th.md) · [עברית](README.he.md) · [বাংলা](README.bn.md) · [اردو](README.ur.md)
 
 ```text
-Opus 4.7 (1M) │ 🚀 12% █▌░░░░░░░░ 121.4K/1000K │ 0.42$ │ ↑0.5K ↓1.2K │ project │ ⎇ main │ 5h{1h 6m}: 15% 7d{1d 2h}: 4% │ 🤖 xhigh
+Opus 5.6 │ 🚀 12% █▎░░░░░░░░ 121.4K/1000K ♻ 30% │ 0.42$ │ ↑0.5K ↓1.2K │ project │ ⎇ main │ 5h{1h 6m}: 15% 7d{1d 2h}: 4% │ 🤖 xhigh
 ```
 
 ### ⏳ Reset countdown — плануй роботу навколо своїх лімітів
@@ -363,7 +363,7 @@ chmod +x ~/.claude/status-line.sh
 | Час на задачі (active vs wall) | ❌ | ✅ |
 | Рівень thinking / effort | ❌ | ✅ |
 | Готові теми | ❌ | ✅ 82 теми × 2 варіанти = **164 варіанти** |
-| Збірка з іменованих блоків | ❌ | ✅ 26 блоків, див. [BLOCKS.md](BLOCKS.md) |
+| Збірка з іменованих блоків | ❌ | ✅ 30 блоків, див. [BLOCKS.md](BLOCKS.md) |
 | Вбудований CLI-конфігуратор | ❌ | ✅ `statusline-bundle.sh use / custom / list / preview` |
 | Slash-команда `/statusline` | ❌ | ✅ опціонально, див. [`commands/`](commands/) |
 | Залежності | — | `bash` 4+ і `jq` (без Node, Python, демонів) |
@@ -399,11 +399,11 @@ Claude Code перемальовує рядок за подіями — нове
 
 ### Чи підтримує 1 M контекст?
 
-Так. Скрипт визначає `[1m]` в model id і `1M` в display name, виставляє знаменник шкали 1 000 000 токенів.
+Так. Розмір вікна повідомляє сам Claude Code: `Opus 5.6 … 20% ██░░░░░░░░ 196.0K/1000K ♻ 49%`. Відсоток — це частка повного вікна моделі, а `♻ 49%` показує, наскільки близько автостиснення: на моделях з 1M воно типово спрацьовує приблизно на 400K токенів. Якщо обидва числа збігаються, позначку приховано.
 
 ### З якими моделями працює?
 
-З будь-якою, що підтримує Claude Code — Opus 4.7, Sonnet 4.6, Haiku 4.5, Opus 4.6 тощо. Скрипт читає `model.display_name` та `model.id` з JSON, не хардкодить імена.
+З будь-якою, що підтримує Claude Code — Opus 5.6, Sonnet 5.6, Haiku 5.5, Fable 5.2 тощо. Скрипт читає `model.display_name` та `model.id` з JSON, не хардкодить імена.
 
 ### Чи можна налаштувати теми та кольори?
 

@@ -1,6 +1,6 @@
 # 🛰️ Claude Code Status Line — 82 temas, blocos configuráveis, CLI
 
-> Substituição direta para a status line padrão do **Claude Code**: uso da **janela de contexto** ao vivo com uma barra de progresso suave, **custo da sessão** em USD, avisos de **limite de uso 5h / 7d**, **branch do git** com contagem de dirty / ahead / behind, **rastreamento de tempo em tarefa** e o **nome do modelo** ativo (com indicador `(1M)` para variantes de contexto 1M) — tudo em uma única linha colorida em Bash. Vem com **82 temas prontos** — destaques (cyberpunk, hacker, dragonball, naruto, pokemon, ironman, spiderman, einstein, tesla, ferrari), clássicos (minimal, developer, muted, mono, hard-worker, time, zen, rainbow, anime, love, cat, christmas, space, retro, fire, ocean, weather, coffee, music, game, pirate), marcas de carros (porsche, mercedes, bmw, volvo, ford, chevy, jeep, cadillac, toyota, honda, nissan, hyundai, kia, byd, nio, geely), mais cientistas (newton, curie, darwin, hawking, galileo, feynman, turing, davinci), mais anime (onepiece, ghibli), mais Marvel (hulk, thor, captain-america, wolverine, deadpool, blackwidow, strange, wanda), temas de SO (macos, windows, linux, ubuntu, arch, debian, fedora, kali, mint, nixos) e religiões do mundo (christianity, islam, hinduism, buddhism, judaism, sikhism, shinto) e uma **biblioteca de 26 blocos** para compor a sua. Inclui um configurador CLI tudo-em-um e um comando slash `/statusline` para o Claude Code.
+> Substituição direta para a status line padrão do **Claude Code**: uso da **janela de contexto** ao vivo com uma barra de progresso suave, **custo da sessão** em USD, avisos de **limite de uso 5h / 7d**, **branch do git** com contagem de dirty / ahead / behind, **rastreamento de tempo em tarefa** e o **nome do modelo** ativo (com indicador `(1M)` para variantes de contexto 1M) — tudo em uma única linha colorida em Bash. Vem com **82 temas prontos** — destaques (cyberpunk, hacker, dragonball, naruto, pokemon, ironman, spiderman, einstein, tesla, ferrari), clássicos (minimal, developer, muted, mono, hard-worker, time, zen, rainbow, anime, love, cat, christmas, space, retro, fire, ocean, weather, coffee, music, game, pirate), marcas de carros (porsche, mercedes, bmw, volvo, ford, chevy, jeep, cadillac, toyota, honda, nissan, hyundai, kia, byd, nio, geely), mais cientistas (newton, curie, darwin, hawking, galileo, feynman, turing, davinci), mais anime (onepiece, ghibli), mais Marvel (hulk, thor, captain-america, wolverine, deadpool, blackwidow, strange, wanda), temas de SO (macos, windows, linux, ubuntu, arch, debian, fedora, kali, mint, nixos) e religiões do mundo (christianity, islam, hinduism, buddhism, judaism, sikhism, shinto) e uma **biblioteca de 30 blocos** para compor a sua. Inclui um configurador CLI tudo-em-um e um comando slash `/statusline` para o Claude Code.
 
 [![License: Source-Available](https://img.shields.io/badge/license-Source--Available-orange.svg)](LICENSE)
 [![Made for Claude Code](https://img.shields.io/badge/made%20for-Claude%20Code-7c3aed.svg)](https://claude.com/claude-code)
@@ -11,7 +11,7 @@
 **Languages:** [English](README.md) · [Русский](README.ru.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Українська](README.uk.md) · [Slovenščina](README.sl.md) · [Italiano](README.it.md) · [Español](README.es.md) · [中文](README.zh.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [العربية](README.ar.md) · Português · [Türkçe](README.tr.md) · [Bahasa Indonesia](README.id.md) · [Tiếng Việt](README.vi.md) · [हिन्दी](README.hi.md) · [繁體中文](README.zh-tw.md) · [Polski](README.pl.md) · [ไทย](README.th.md) · [עברית](README.he.md) · [বাংলা](README.bn.md) · [اردو](README.ur.md)
 
 ```text
-Opus 4.7 (1M) │ 🚀 12% █▌░░░░░░░░ 121.4K/1000K │ 0.42$ │ ↑0.5K ↓1.2K │ project │ ⎇ main │ 5h{1h 6m}: 15% 7d{1d 2h}: 4% │ 🤖 xhigh
+Opus 5.6 │ 🚀 12% █▎░░░░░░░░ 121.4K/1000K ♻ 30% │ 0.42$ │ ↑0.5K ↓1.2K │ project │ ⎇ main │ 5h{1h 6m}: 15% 7d{1d 2h}: 4% │ 🤖 xhigh
 ```
 
 > 💡 **Dica pro — Controle de contexto**: quanto mais cheia a sua janela de contexto, **menos eficaz** se torna a sua conversa com o Claude — e **mais rápido** você queima seus limites de 5h/7d. Limpe ou use `/compact` sempre que ultrapassar os **60%** para continuar trabalhando com eficiência.
@@ -396,7 +396,7 @@ Edite as constantes próximas ao topo de `statusline.sh`:
 | **Tempo em tarefa** (ativo vs relógio de parede) | ❌ | ✅ |
 | Exibição de **nível de thinking / effort** | ❌ | ✅ |
 | Presets temáticos | ❌ | ✅ 82 temas × 2 variantes = **164 prontos** |
-| Composição a partir de blocos nomeados | ❌ | ✅ 26 blocos, veja [BLOCKS.md](BLOCKS.md) |
+| Composição a partir de blocos nomeados | ❌ | ✅ 30 blocos, veja [BLOCKS.md](BLOCKS.md) |
 | Configurador CLI integrado | ❌ | ✅ `statusline-bundle.sh use / custom / list / preview` |
 | Comando slash `/statusline` do Claude Code | ❌ | ✅ opcional, veja [`commands/`](commands/) |
 | Dependências externas | — | `bash` 4+ e `jq` (sem Node, sem Python, sem daemon) |
@@ -435,11 +435,11 @@ Copie `statusline-bundle.sh` para `~/.claude/status-line.sh`, faça `chmod +x`, 
 
 ### Ele suporta os modelos de janela de contexto de 1 M?
 
-Sim. O script detecta `[1m]` no id do modelo e `1M` no display name e ajusta o denominador da barra para 1 000 000 tokens. Você verá `Opus 4.7 (1M) … 12 % █▌░░░░░░░░ 121.4K/1000K`.
+Sim. O tamanho da janela vem do próprio Claude Code: `Opus 5.6 … 20% ██░░░░░░░░ 196.0K/1000K ♻ 49%`. A porcentagem é a parte usada da janela completa do modelo; `♻ 49%` mostra o quão perto está a compactação automática, que nos modelos de 1M começa por padrão por volta de 400K tokens. O marcador fica oculto quando os dois valores coincidem.
 
 ### Com quais modelos ele funciona?
 
-Qualquer modelo que o Claude Code suporta — Opus 4.7, Sonnet 4.6, Haiku 4.5, Opus 4.6, etc. O script lê `model.display_name` e `model.id` do JSON via stdin que o Claude Code fornece; ele não fixa nomes de modelo no código.
+Qualquer modelo que o Claude Code suporta — Opus 5.6, Sonnet 5.6, Haiku 5.5, Fable 5.2, etc. O script lê `model.display_name` e `model.id` do JSON via stdin que o Claude Code fornece; ele não fixa nomes de modelo no código.
 
 ### Posso personalizar cores, temas, ou adicionar os meus?
 

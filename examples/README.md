@@ -111,7 +111,7 @@ status line.
 ## Build your own from blocks
 
 Don't see a layout you want? See [`../BLOCKS.md`](../BLOCKS.md) — a
-catalog of 26 named blocks (model, context-bar, cost, tokens, git,
+catalog of 30 named blocks (model, context-bar, cost, tokens, git,
 time, thinking, …), plus 1 context-bar style variant
 (context-bar-quadrant), that you can paste into a script in any order to
 build a custom line.

@@ -1,6 +1,6 @@
 # 🛰️ Claude Code Status Line — 82 主题、可配置模块、CLI
 
-> 为 Claude Code 打造的精致、可定制状态栏 —— 上下文进度、速率限制、费用、模型等信息全部呈现在一行优雅的彩色文本中。82 个主题和 26 个模块库，可自由组合专属状态栏。
+> 为 Claude Code 打造的精致、可定制状态栏 —— 上下文进度、速率限制、费用、模型等信息全部呈现在一行优雅的彩色文本中。82 个主题和 30 个模块库，可自由组合专属状态栏。
 
 [![License: Source-Available](https://img.shields.io/badge/license-Source--Available-orange.svg)](LICENSE)
 [![Variants: 164](https://img.shields.io/badge/variants-164-brightgreen.svg)](#)
@@ -11,7 +11,7 @@
 **语言:** [English](README.md) · [Русский](README.ru.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Українська](README.uk.md) · [Slovenščina](README.sl.md) · [Italiano](README.it.md) · [Español](README.es.md) · 中文 · [日本語](README.ja.md) · [한국어](README.ko.md) · [العربية](README.ar.md) · [Português](README.pt.md) · [Türkçe](README.tr.md) · [Bahasa Indonesia](README.id.md) · [Tiếng Việt](README.vi.md) · [हिन्दी](README.hi.md) · [繁體中文](README.zh-tw.md) · [Polski](README.pl.md) · [ไทย](README.th.md) · [עברית](README.he.md) · [বাংলা](README.bn.md) · [اردو](README.ur.md)
 
 ```text
-Opus 4.7 (1M) │ 🚀 12% █▌░░░░░░░░ 121.4K/1000K │ 0.42$ │ ↑0.5K ↓1.2K │ project │ ⎇ main │ 5h{1h 6m}: 15% 7d{1d 2h}: 4% │ 🤖 xhigh
+Opus 5.6 │ 🚀 12% █▎░░░░░░░░ 121.4K/1000K ♻ 30% │ 0.42$ │ ↑0.5K ↓1.2K │ project │ ⎇ main │ 5h{1h 6m}: 15% 7d{1d 2h}: 4% │ 🤖 xhigh
 ```
 
 ## 🎨 164 个现成变体 — 选择并应用
@@ -358,7 +358,7 @@ chmod +x ~/.claude/status-line.sh
 | 任务用时(active vs wall)| ❌ | ✅ |
 | Thinking / effort 等级 | ❌ | ✅ |
 | 预设主题 | ❌ | ✅ 82 主题 × 2 变体 = **164 现成** |
-| 从命名块组合 | ❌ | ✅ 26 块,见 [BLOCKS.md](BLOCKS.md) |
+| 从命名块组合 | ❌ | ✅ 30 块,见 [BLOCKS.md](BLOCKS.md) |
 | 内置 CLI 配置器 | ❌ | ✅ `statusline-bundle.sh use / custom / list / preview` |
 | Claude Code `/statusline` 斜杠命令 | ❌ | ✅ 可选,见 [`commands/`](commands/) |
 | 依赖 | — | `bash` 4+ 和 `jq`(无 Node、Python、守护进程)|
@@ -393,11 +393,11 @@ Claude Code 在事件发生时重新渲染 —— 新的助手消息、`/compact
 
 ### 支持 1 M 上下文模型吗?
 
-支持。脚本检测 model id 中的 `[1m]` 和 display name 中的 `1M`,把分母调整为 1 000 000 token。
+支持。窗口大小由 Claude Code 直接提供：`Opus 5.6 … 20% ██░░░░░░░░ 196.0K/1000K ♻ 49%`。百分比是占模型完整窗口的比例；`♻ 49%` 表示距离自动压缩有多近，1M 模型默认在约 400K token 时触发。两个数值一致时不显示该标记。
 
 ### 与哪些模型兼容?
 
-兼容 Claude Code 支持的任何模型 — Opus 4.7、Sonnet 4.6、Haiku 4.5、Opus 4.6 等。
+兼容 Claude Code 支持的任何模型 — Opus 5.6、Sonnet 5.6、Haiku 5.5、Fable 5.2 等。
 
 ### 可以自定义颜色、主题或添加自己的吗?
 

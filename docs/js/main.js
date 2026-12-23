@@ -3,9 +3,9 @@
 //        i18n (23 locales), language switcher, hero limits visualization
 // ─────────────────────────────────────────────────────────────────────
 
-import { themes, blocks, faq, compare } from './themes.js?v=27';
-import { ansiToHtml, specimenHtml, loadSpecimen } from './ansi.js?v=27';
-import { supportedLocales, defaultLocale, t as tBase, detectLocale, persistLocale, ensureLocale, registerEnCanon } from './i18n.js?v=27';
+import { themes, blocks, faq, compare } from './themes.js?v=28';
+import { ansiToHtml, specimenHtml, loadSpecimen } from './ansi.js?v=28';
+import { supportedLocales, defaultLocale, t as tBase, detectLocale, persistLocale, ensureLocale, registerEnCanon } from './i18n.js?v=28';
 
 document.documentElement.classList.add('has-cursor');
 
@@ -510,10 +510,10 @@ function renderRecipe() {
 
 function mockRender(ids) {
   const sample = {
-    model: '<span style="color:#FFD700;font-weight:600">Opus 4.7 (1M)</span>',
-    context: '<span style="color:#46DA46">12% █▌░░░░░░░░ 121.4K/1000K</span>',
+    model: '<span style="color:#FFD700;font-weight:600">Opus 5.6</span>',
+    context: '<span style="color:#46DA46">12% █▎░░░░░░░░ 121.4K/1000K ♻ 30%</span>',
     'context-pct': '<span style="color:#46DA46;font-weight:600">12%</span>',
-    'context-bar': '<span style="color:#46DA46">█▌░░░░░░░░</span>',
+    'context-bar': '<span style="color:#46DA46">█▎░░░░░░░░</span>',
     cost: '<span style="color:#FFD700">0.42$</span>',
     folder: '<span style="color:#22D3EE">project</span>',
     git: '<span style="color:#22D3EE">⎇ main</span> <span style="color:#FFD700">✚3</span>',
@@ -536,6 +536,10 @@ function mockRender(ids) {
     agent: '<span style="color:#C04AFF">⚙ reviewer</span>',
     repo: '<span style="color:#7A7A78">amazopic</span><span style="color:#7A7A78">/</span><span style="color:#F5F2EA;font-weight:600">statusline</span>',
     'api-time': '<span style="color:#22D3EE">⚡ api 2.3s</span>',
+    autocompact: '<span style="color:#46DA46">♻ 30%</span>',
+    cache: '<span style="color:#22D3EE">cache 91%</span>',
+    session: '<span style="color:#7A7A78">“my session”</span>',
+    fast: '<span style="color:#FFD700">↯ fast</span>',
   };
   return ids.map(id => sample[id] || `[${id}]`).join('<span style="color:#4A4A48"> · </span>');
 }

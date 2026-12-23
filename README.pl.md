@@ -1,6 +1,6 @@
 # 🛰️ Claude Code Status Line — 82 motywów, konfigurowalne bloki, CLI
 
-> Zamiennik typu drop-in dla domyślnego paska stanu **Claude Code**: na żywo zużycie **okna kontekstu** z płynnym paskiem postępu, **koszt sesji** w USD, ostrzeżenia o **limitach 5h / 7d**, **gałąź git** z licznikami dirty / ahead / behind, **śledzenie czasu pracy** oraz aktywna **nazwa modelu** (ze wskaźnikiem `(1M)` dla wariantów z kontekstem 1M) — wszystko w jednej kolorowej linii Bash. Dostarczany z **82 gotowymi motywami** — najlepsze wybory (cyberpunk, hacker, dragonball, naruto, pokemon, ironman, spiderman, einstein, tesla, ferrari), klasyki (minimal, developer, muted, mono, hard-worker, time, zen, rainbow, anime, love, cat, christmas, space, retro, fire, ocean, weather, coffee, music, game, pirate), marki samochodowe (porsche, mercedes, bmw, volvo, ford, chevy, jeep, cadillac, toyota, honda, nissan, hyundai, kia, byd, nio, geely), kolejni naukowcy (newton, curie, darwin, hawking, galileo, feynman, turing, davinci), kolejne anime (onepiece, ghibli), kolejni bohaterowie Marvela (hulk, thor, captain-america, wolverine, deadpool, blackwidow, strange, wanda), motywy systemów operacyjnych (macos, windows, linux, ubuntu, arch, debian, fedora, kali, mint, nixos) oraz religie świata (christianity, islam, hinduism, buddhism, judaism, sikhism, shinto) — a do tego **biblioteka 26 bloków**, z których złożysz własny pasek. Zawiera kompleksowy konfigurator CLI oraz komendę slash `/statusline` dla Claude Code.
+> Zamiennik typu drop-in dla domyślnego paska stanu **Claude Code**: na żywo zużycie **okna kontekstu** z płynnym paskiem postępu, **koszt sesji** w USD, ostrzeżenia o **limitach 5h / 7d**, **gałąź git** z licznikami dirty / ahead / behind, **śledzenie czasu pracy** oraz aktywna **nazwa modelu** (ze wskaźnikiem `(1M)` dla wariantów z kontekstem 1M) — wszystko w jednej kolorowej linii Bash. Dostarczany z **82 gotowymi motywami** — najlepsze wybory (cyberpunk, hacker, dragonball, naruto, pokemon, ironman, spiderman, einstein, tesla, ferrari), klasyki (minimal, developer, muted, mono, hard-worker, time, zen, rainbow, anime, love, cat, christmas, space, retro, fire, ocean, weather, coffee, music, game, pirate), marki samochodowe (porsche, mercedes, bmw, volvo, ford, chevy, jeep, cadillac, toyota, honda, nissan, hyundai, kia, byd, nio, geely), kolejni naukowcy (newton, curie, darwin, hawking, galileo, feynman, turing, davinci), kolejne anime (onepiece, ghibli), kolejni bohaterowie Marvela (hulk, thor, captain-america, wolverine, deadpool, blackwidow, strange, wanda), motywy systemów operacyjnych (macos, windows, linux, ubuntu, arch, debian, fedora, kali, mint, nixos) oraz religie świata (christianity, islam, hinduism, buddhism, judaism, sikhism, shinto) — a do tego **biblioteka 30 bloków**, z których złożysz własny pasek. Zawiera kompleksowy konfigurator CLI oraz komendę slash `/statusline` dla Claude Code.
 
 [![License: Source-Available](https://img.shields.io/badge/license-Source--Available-orange.svg)](LICENSE)
 [![Made for Claude Code](https://img.shields.io/badge/made%20for-Claude%20Code-7c3aed.svg)](https://claude.com/claude-code)
@@ -11,7 +11,7 @@
 **Languages:** [English](README.md) · [Русский](README.ru.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Українська](README.uk.md) · [Slovenščina](README.sl.md) · [Italiano](README.it.md) · [Español](README.es.md) · [中文](README.zh.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [العربية](README.ar.md) · [Português](README.pt.md) · [Türkçe](README.tr.md) · [Bahasa Indonesia](README.id.md) · [Tiếng Việt](README.vi.md) · [हिन्दी](README.hi.md) · [繁體中文](README.zh-tw.md) · Polski · [ไทย](README.th.md) · [עברית](README.he.md) · [বাংলা](README.bn.md) · [اردو](README.ur.md)
 
 ```text
-Opus 4.7 (1M) │ 🚀 12% █▌░░░░░░░░ 121.4K/1000K │ 0.42$ │ ↑0.5K ↓1.2K │ project │ ⎇ main │ 5h{1h 6m}: 15% 7d{1d 2h}: 4% │ 🤖 xhigh
+Opus 5.6 │ 🚀 12% █▎░░░░░░░░ 121.4K/1000K ♻ 30% │ 0.42$ │ ↑0.5K ↓1.2K │ project │ ⎇ main │ 5h{1h 6m}: 15% 7d{1d 2h}: 4% │ 🤖 xhigh
 ```
 
 > 💡 **Wskazówka pro — kontrola kontekstu**: im pełniejsze jest okno kontekstu, tym **mniej skuteczna** staje się twoja rozmowa z Claude — i tym **szybciej** wyczerpujesz swoje limity 5h/7d. Czyść kontekst lub używaj `/compact` zawsze, gdy przekroczysz **60%**, aby pracować efektywnie.
@@ -396,7 +396,7 @@ Edytuj stałe na początku `statusline.sh`:
 | **Czas pracy** (aktywny vs zegar ścienny) | ❌ | ✅ |
 | Wyświetlanie poziomu **myślenia / wysiłku** | ❌ | ✅ |
 | Gotowe presety motywów | ❌ | ✅ 82 motywów × 2 warianty = **164 gotowych** |
-| Komponowanie z nazwanych bloków | ❌ | ✅ 26 bloków, zobacz [BLOCKS.md](BLOCKS.md) |
+| Komponowanie z nazwanych bloków | ❌ | ✅ 30 bloków, zobacz [BLOCKS.md](BLOCKS.md) |
 | Wbudowany konfigurator CLI | ❌ | ✅ `statusline-bundle.sh use / custom / list / preview` |
 | Komenda slash `/statusline` w Claude Code | ❌ | ✅ opcjonalna, zobacz [`commands/`](commands/) |
 | Zależności zewnętrzne | — | `bash` 4+ i `jq` (bez Node, bez Pythona, bez demona) |
@@ -435,11 +435,11 @@ Skopiuj `statusline-bundle.sh` do `~/.claude/status-line.sh`, wykonaj `chmod +x`
 
 ### Czy obsługuje modele z oknem kontekstu 1 M?
 
-Tak. Skrypt wykrywa `[1m]` w identyfikatorze modelu oraz `1M` w nazwie wyświetlanej i dostosowuje mianownik paska do 1 000 000 tokenów. Zobaczysz `Opus 4.7 (1M) … 12 % █▌░░░░░░░░ 121.4K/1000K`.
+Tak. Rozmiar okna podaje sam Claude Code: `Opus 5.6 … 20% ██░░░░░░░░ 196.0K/1000K ♻ 49%`. Procent to udział w pełnym oknie modelu, a `♻ 49%` pokazuje, jak blisko jest automatyczna kompakcja, która w modelach 1M domyślnie uruchamia się przy około 400K tokenów. Gdy obie wartości są równe, znacznik jest ukryty.
 
 ### Z jakimi modelami działa?
 
-Z dowolnym modelem obsługiwanym przez Claude Code — Opus 4.7, Sonnet 4.6, Haiku 4.5, Opus 4.6 itd. Skrypt odczytuje `model.display_name` oraz `model.id` z JSON ze stdin dostarczanego przez Claude Code; nie ma na sztywno zakodowanych nazw modeli.
+Z dowolnym modelem obsługiwanym przez Claude Code — Opus 5.6, Sonnet 5.6, Haiku 5.5, Fable 5.2 itd. Skrypt odczytuje `model.display_name` oraz `model.id` z JSON ze stdin dostarczanego przez Claude Code; nie ma na sztywno zakodowanych nazw modeli.
 
 ### Czy mogę dostosować kolory, motywy lub dodać własne?
 

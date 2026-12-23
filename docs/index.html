@@ -9,7 +9,7 @@
 
     <!-- Primary SEO -->
     <title>Claude Code Status Line — Limit control · 82 themes · CLI</title>
-    <meta name="description" content="Drop-in replacement for the Claude Code default status line. Track 5h/7d rate limits in real time, watch context fill, see session cost — never blow past the window. 82 themes, 26 blocks, /statusline slash command." />
+    <meta name="description" content="Drop-in replacement for the Claude Code default status line. Track 5h/7d rate limits in real time, watch context fill, see session cost — never blow past the window. 82 themes, 30 blocks, /statusline slash command." />
     <meta name="author" content="Yevgeniy Achin" />
     <meta name="keywords" content="claude code, claude code statusline, status bar, terminal prompt, anthropic, claude 4, opus 4, sonnet, dotfiles, context window, rate limit, 5h limit, 7d limit, token counter, bash" />
     <link rel="canonical" href="https://amazopic.github.io/claude-code-statusline/" />
@@ -77,7 +77,7 @@
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Claude Code Status Line — Limit control · 82 themes · CLI" />
-    <meta name="twitter:description" content="Live 5h/7d rate-limit meters in your Claude Code status line. 82 themes + 26 blocks + CLI configurator." />
+    <meta name="twitter:description" content="Live 5h/7d rate-limit meters in your Claude Code status line. 82 themes + 30 blocks + CLI configurator." />
     <meta name="twitter:image" content="https://amazopic.github.io/claude-code-statusline/og-image.png" />
 
     <!-- AI / LLM crawler hints -->
@@ -97,9 +97,9 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@300;400;500;600&display=swap" />
 
     <!-- Styles -->
-    <link rel="stylesheet" href="css/tokens.css?v=27" />
-    <link rel="stylesheet" href="css/base.css?v=27" />
-    <link rel="stylesheet" href="css/sections.css?v=27" />
+    <link rel="stylesheet" href="css/tokens.css?v=28" />
+    <link rel="stylesheet" href="css/base.css?v=28" />
+    <link rel="stylesheet" href="css/sections.css?v=28" />
 
     <!-- Google Analytics (GA4) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-GN8ZDLTY1D"></script>
@@ -118,10 +118,10 @@
       "name": "Claude Code Status Line",
       "applicationCategory": "DeveloperApplication",
       "operatingSystem": "macOS, Linux, Windows (WSL/Git Bash)",
-      "description": "Drop-in replacement for the Claude Code default status line with real-time 5h/7d rate-limit warnings, 82 themes, 26 configurable blocks, a CLI configurator, and a /statusline slash command.",
-      "softwareVersion": "2026.06.07",
+      "description": "Drop-in replacement for the Claude Code default status line with real-time 5h/7d rate-limit warnings, 82 themes, 30 configurable blocks, a CLI configurator, and a /statusline slash command.",
+      "softwareVersion": "2026.12.22",
       "datePublished": "2025-10-15",
-      "dateModified": "2026-06-07",
+      "dateModified": "2026-12-22",
       "author": { "@type": "Person", "name": "Yevgeniy Achin", "email": "amazopic@gmail.com", "url": "https://github.com/amazopic" },
       "publisher": { "@type": "Person", "name": "Yevgeniy Achin" },
       "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
@@ -141,7 +141,7 @@
         "Active vs wall human-hours tracking",
         "82 themes × 2 variants = 164 ready-made (top picks: cyberpunk, hacker, dragonball, naruto, pokemon, ironman, spiderman, einstein, tesla, ferrari)",
         "Theme groups: Marvel (8), great scientists (8), car brands (16), anime, OS (10: macos/windows/linux/ubuntu/arch/debian/fedora/kali/mint/nixos), world religions (7: christianity/islam/hinduism/buddhism/judaism/sikhism/shinto)",
-        "26 named, composable blocks",
+        "30 named, composable blocks",
         "Built-in CLI configurator",
         "/statusline slash command",
         "23 documented languages including Arabic (RTL)"
@@ -160,7 +160,7 @@
         { "@type": "Question", "name": "Does the status line update by itself? My {1h 6m} countdown looks frozen.", "acceptedAnswer": { "@type": "Answer", "text": "Claude Code re-renders on events — new assistant message, /compact, permission-mode or vim-mode change (debounced at 300 ms) — so between events the line freezes. Add \"refreshInterval\": 30 to the statusLine block in ~/.claude/settings.json and it also re-runs on a fixed 30-second timer, keeping the countdown and time tracker ticking while idle. A render costs ~0.1 s, so 30 s is negligible; use 60 on battery or in huge repos (git status runs each render); minimum is 1." }},
         { "@type": "Question", "name": "What is Claude Code Status Line?", "acceptedAnswer": { "@type": "Answer", "text": "A bash-based replacement for the default status line in Claude Code (Anthropic's CLI). Turns the bottom-of-screen line into a real dashboard: model, context %, progress bar, session cost, 5h/7d rate limits, git status, time-on-task, and more." }},
         { "@type": "Question", "name": "How do I update to the latest version?", "acceptedAnswer": { "@type": "Answer", "text": "Run ~/.claude/status-line.sh update. The command fetches the latest bundle from GitHub, creates a timestamped backup at ~/.claude/status-line.sh.bak.<YYYYMMDD-HHMMSS>, and preserves your theme config in ~/.claude/statusline.conf. Restart Claude Code afterwards. Check what version you have with ~/.claude/status-line.sh version." }},
-        { "@type": "Question", "name": "Does it support the 1M context window models?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. The script detects [1m] in the model id and 1M in the display name and adjusts the bar's denominator to 1,000,000 tokens." }},
+        { "@type": "Question", "name": "Does it support the 1M context window models?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. The window size comes from Claude Code itself: Opus 5.6 … 20% ██░░░░░░░░ 196.0K/1000K ♻ 49%. The percentage is the share of the model's full window; ♻ 49% shows how close the session is to auto-compaction, which on 1M models starts at about 400K tokens by default. The marker is hidden when both numbers match." }},
         { "@type": "Question", "name": "Will it slow down Claude Code?", "acceptedAnswer": { "@type": "Answer", "text": "No. Each render runs once per status redraw. Typical render is under 50 ms even with the time-tracker enabled." }},
         { "@type": "Question", "name": "Is it free? Can I use it commercially?", "acceptedAnswer": { "@type": "Answer", "text": "Personal local use is free under the Source-Available License. Any reuse, redistribution, fork, or inclusion in another project requires prior written permission from the author Yevgeniy Achin (amazopic@gmail.com)." }}
       ]
@@ -370,7 +370,7 @@
           </div>
           <div class="note__body">
             <p data-i18n-html="note.body.p1"><span class="dropcap">C</span>laude Code ships with a <strong>sparse</strong> status line. A model name. Maybe a directory. That's it. Meanwhile your context fills up, your <strong>5h and 7d limits tick down</strong>, your session quietly accrues cost — and you find out only when you've blown past the window.</p>
-            <p data-i18n-html="note.body.p2">This project is the dashboard that should have been there. Eighty-two themes. Twenty-six composable blocks. One bash file. <strong>Pick something pretty</strong> — or build your own.</p>
+            <p data-i18n-html="note.body.p2">This project is the dashboard that should have been there. Eighty-two themes. Thirty composable blocks. One bash file. <strong>Pick something pretty</strong> — or build your own.</p>
           </div>
           <aside class="note__margin" data-i18n-html="note.margin">
             <em>Editorial note —</em> the project is open source under a <em>source-available license</em>: read freely, but reuse requires the author's permission.
@@ -402,7 +402,7 @@
               <span class="num__label" data-i18n="numbers.themes">themes</span>
             </div>
             <div class="num">
-              <div class="num__value">26</div>
+              <div class="num__value">30</div>
               <span class="num__label" data-i18n="numbers.blocks">composable blocks</span>
             </div>
             <div class="num">
@@ -756,7 +756,7 @@ cp claude-code-statusline/commands/statusline.md \
           <div class="colophon-meta">
             <span data-i18n="colo.meta.copyright">© 2026 Yevgeniy Achin · Source-Available</span>
             <span data-i18n="colo.meta.made">Made for the Claude Code community</span>
-            <span data-i18n="colo.meta.issue">Issue 01 · v2026.05.09</span>
+            <span data-i18n="colo.meta.issue">Issue 01 · v2026.12.22</span>
           </div>
         </div>
       </footer>
@@ -769,6 +769,6 @@ cp claude-code-statusline/commands/statusline.md \
       <p style="padding:2rem;text-align:center;">This page is enhanced with JavaScript. The full project is documented in the <a href="https://github.com/amazopic/claude-code-statusline">GitHub repository</a>.</p>
     </noscript>
 
-    <script type="module" src="js/main.js?v=27"></script>
+    <script type="module" src="js/main.js?v=28"></script>
   </body>
 </html>

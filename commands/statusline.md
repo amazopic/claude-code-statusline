@@ -79,5 +79,6 @@ model · context · context-pct · context-bar · cost · folder
 git · git-branch · tokens-msg · tokens-session · limits
 thinking · time-active · time-wall · turns · host · cups
 level · mood-icon · lines · pr · worktree · vim
-agent · repo · api-time
+agent · repo · api-time · autocompact · cache
+session · fast
 ```

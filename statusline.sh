@@ -153,32 +153,35 @@ cost=$(j '.cost.total_cost_usd'); cost=${cost:-0}
 transcript=$(j '.transcript_path')
 exceeds_200k=$(j '.exceeds_200k_tokens')
 
-# Rate limits — Claude Code does NOT pipe 5h / 7d limits into the statusline JSON
-# and does not cache them on disk; they're only fetched live by /usage.
-# Left as best-effort lookups in case a future version exposes them.
+# Rate limits — sent to claude.ai subscribers after the first API response.
+# Each window may be absent on its own and is dropped once it has reset; behind
+# a Claude apps gateway there is a spend_limit instead.
 lim5h=$(j '.rate_limits.five_hour.used_percentage // .rate_limits.session.percent_used // .rate_limits.session.percent // .rate_limits["5h"].percent // .rate_limits.short.percent')
 lim7d=$(j '.rate_limits.seven_day.used_percentage // .rate_limits.weekly.percent_used  // .rate_limits.weekly.percent  // .rate_limits["7d"].percent // .rate_limits.long.percent')
 lim5h_reset=$(j '.rate_limits.five_hour.resets_at')
 lim7d_reset=$(j '.rate_limits.seven_day.resets_at')
+lim_spend=$(j '.rate_limits.spend_limit.used_percentage')
+lim_spend_reset=$(j '.rate_limits.spend_limit.resets_at')
 
-# Thinking / effort level (Claude Code stdin field is .effort.level)
-thinking=$(j '.effort.level // .thinking.level // .thinking // .model.thinking_level // .output_style.name')
+# Thinking / effort level (Claude Code stdin field is .effort.level).
+# .thinking is an object ({"enabled":true}) in current versions — never print it raw.
+thinking=$(j '.effort.level // .thinking.level? // (.thinking | if type=="object" then (if .enabled then "on" else "off" end) else . end) // .model.thinking_level // .output_style.name')
 [[ -z "$thinking" ]] && thinking="default"
 
 # Context window — payload-first.
-# When Claude Code supplies a .context_window object on stdin we trust it
-# verbatim (one jq call → all 6 fields via @tsv) and skip the transcript scan.
+# When Claude Code supplies a .context_window object on stdin we read it (one
+# jq call → all 6 fields via @tsv) and skip the transcript scan.
 # Older Claude Code versions omit it: fall back to the historical heuristic
 # ([1m]/1M/exceeds_200k → ctx_max) plus a last-usage grep of the transcript.
 ctx_window_present=$(j 'if .context_window then "1" else "" end')
 in_tok=0; out_tok=0; cr=0; cc=0
-ctx_max=""; ctx_pct=""
+ctx_max=""; cw_pct=""
 
 if [[ -n "$ctx_window_present" ]]; then
   IFS=$'\t' read -r cw_size cw_pct in_tok out_tok cr cc < <(
     jq -r '.context_window as $w
            | [ ($w.context_window_size // 0),
-               ($w.used_percentage // 0),
+               ($w.used_percentage // "-"),
                ($w.current_usage.input_tokens // 0),
                ($w.current_usage.output_tokens // 0),
                ($w.current_usage.cache_read_input_tokens // 0),
@@ -186,7 +189,8 @@ if [[ -n "$ctx_window_present" ]]; then
            | @tsv' 2>/dev/null <<<"$input")
   in_tok=${in_tok:-0}; out_tok=${out_tok:-0}; cr=${cr:-0}; cc=${cc:-0}
   ctx_max=${cw_size:-0}; (( ctx_max == 0 )) && ctx_max=200000
-  ctx_pct=${cw_pct%%.*}; ctx_pct=${ctx_pct:-0}
+  # May be null (new session, right after /compact) or fractional.
+  cw_pct=${cw_pct%%.*}; [[ "$cw_pct" =~ ^[0-9]+$ ]] || cw_pct=""
 else
   if [[ "$model_id" == *"[1m]"* ]] || [[ "$model_disp" == *"1M"* ]] || [[ "$model_disp" == *"1m"* ]] || [[ "$exceeds_200k" == "true" ]]; then
     ctx_max=1000000
@@ -205,8 +209,19 @@ else
 fi
 
 ctx_used=$(( in_tok + cr + cc ))
-if [[ -z "$ctx_pct" ]]; then
-  ctx_pct=$(awk -v u="$ctx_used" -v m="$ctx_max" 'BEGIN { if (m>0) printf "%d", u*100/m; else print 0 }')
+# ctx_pct  — share of the model's FULL window: same base as the used/max tokens.
+# ctx_cmp  — share of the AUTO-COMPACT window (♻). Since Claude Code 2.1.336
+#            this is what .used_percentage reports; on 1M models that window
+#            defaults to ~400K. Empty when it matches ctx_pct.
+# ctx_load — the higher of the two; drives colors and the icon, so warnings
+#            fire before compaction does.
+ctx_pct=$(awk -v u="$ctx_used" -v m="$ctx_max" 'BEGIN { p = m>0 ? int(u*100/m + 0.5) : 0; print (p>100 ? 100 : p) }')
+# A sparse payload may carry the percentage without any token counts.
+(( ctx_used == 0 )) && [[ -n "$cw_pct" ]] && ctx_pct=$cw_pct
+ctx_cmp=""; ctx_load=$ctx_pct
+# A 1-point gap is rounding, not a different window.
+if [[ -n "$cw_pct" ]] && (( cw_pct > ctx_pct + 1 )); then
+  ctx_cmp=$cw_pct; ctx_load=$cw_pct
 fi
 ctx_used_k=$(awk -v v="$ctx_used" 'BEGIN { printf "%.1f", v/1000 }')
 ctx_max_k=$(awk  -v v="$ctx_max"  'BEGIN { printf "%d",   v/1000 }')
@@ -226,8 +241,8 @@ if git -C "$cwd" rev-parse --git-dir >/dev/null 2>&1; then
   git_part="${B}⎇ ${br}${N}"
 fi
 
-ctx_color=$(pct_color "$ctx_pct")
-ctx_color_dim=$(pct_color_dim "$ctx_pct")
+ctx_color=$(pct_color "$ctx_load")
+ctx_color_dim=$(pct_color_dim "$ctx_load")
 ctx_bar=$(bar "$ctx_pct")
 
 fmt_thin() {
@@ -240,49 +255,43 @@ fmt_thin() {
   printf '%s' "$result"
 }
 
-if [[ -z "$lim5h" && -z "$lim7d" ]]; then
-  # API mode (no 5h/7d limits) — show total spent tokens for the session.
-  # Payload-first: when .context_window carries running totals, sum those and
-  # skip the transcript; otherwise scan the transcript usage lines as before.
+# One usage meter → appended to $limits_part as "5h{1h 6m}: 15%".
+#   $1 = label, $2 = used %, $3 = resets_at; nothing is added without a used %.
+add_limit() {
+  local v="${2%.*}" t b="" warn=""
+  [[ -z "$v" ]] && return
+  t=$(_lim_eta "$3"); [[ -n "$t" ]] && b="{$t}"
+  (( v > 50 )) && warn="⚠️ "
+  limits_part+="${limits_part:+ }${GRD}${1}${b}: ${N}${warn}$(pct_color "$v")${v}$(pct_color_dim "$v")%${N}"
+}
+limits_part=""
+add_limit 5h    "$lim5h"     "$lim5h_reset"
+add_limit 7d    "$lim7d"     "$lim7d_reset"
+add_limit spend "$lim_spend" "$lim_spend_reset"
+
+if [[ -z "$limits_part" ]]; then
+  # API mode (no limits in the payload) — show total tokens spent in the session.
+  # Summed from the transcript: .context_window totals only describe what is in
+  # the context right now. Claude Code repeats the same usage on every content
+  # block of a message, so lines are de-duplicated by message id.
   sess_total=0
-  if [[ -n "$ctx_window_present" ]]; then
-    sess_total=$(jq -r '(.context_window.total_input_tokens // 0)
-                        + (.context_window.total_output_tokens // 0)' <<<"$input" 2>/dev/null)
-    [[ -z "$sess_total" ]] && sess_total=0
-  elif [[ -n "$transcript" && -f "$transcript" ]]; then
+  if [[ -n "$transcript" && -f "$transcript" ]]; then
     sess_total=$(grep '"usage"' "$transcript" 2>/dev/null \
-      | jq -s '[.[] | select(.message.usage) | .message.usage
-               | ((.input_tokens // 0) + (.output_tokens // 0)
-                  + (.cache_creation_input_tokens // 0)
-                  + (.cache_read_input_tokens // 0))] | add // 0' 2>/dev/null)
-    [[ -z "$sess_total" ]] && sess_total=0
+      | jq -Rn 'reduce (inputs | fromjson? | select(.message.usage?)) as $m ({n: 0, by: {}};
+                  .n += 1
+                  | .by[$m.message.id // $m.uuid // "line-\(.n)"] = ($m.message.usage
+                      | (.input_tokens // 0) + (.output_tokens // 0)
+                        + (.cache_creation_input_tokens // 0)
+                        + (.cache_read_input_tokens // 0)))
+                | [.by[]] | add // 0' 2>/dev/null)
   fi
-  sess_k=$(( sess_total / 1000 ))
-  sess_fmt=$(fmt_thin "$sess_k")
-  limits_part="${GRD}tokens: ${C}${sess_fmt}${CD}K${N}"
-else
-  t5=$(_lim_eta "$lim5h_reset"); b5=""; [[ -n "$t5" ]] && b5="{$t5}"
-  t7=$(_lim_eta "$lim7d_reset"); b7=""; [[ -n "$t7" ]] && b7="{$t7}"
-  if [[ -n "$lim5h" ]]; then
-    l5=${lim5h%.*}
-    warn5=""; (( l5 > 50 )) && warn5="⚠️ "
-    lim5_str="${warn5}$(pct_color "$l5")${l5}$(pct_color_dim "$l5")%${N}"
-  else
-    lim5_str="${D}—${N}"
-  fi
-  if [[ -n "$lim7d" ]]; then
-    l7=${lim7d%.*}
-    warn7=""; (( l7 > 50 )) && warn7="⚠️ "
-    lim7_str="${warn7}$(pct_color "$l7")${l7}$(pct_color_dim "$l7")%${N}"
-  else
-    lim7_str="${D}—${N}"
-  fi
-  limits_part="${GRD}5h${b5}: ${N}${lim5_str} ${GRD}7d${b7}: ${N}${lim7_str}"
+  limits_part="${GRD}tokens: ${C}$(fmt_thin "$(( ${sess_total:-0} / 1000 ))")${CD}K${N}"
 fi
 
 # Compose
 line="${G}${model_name}${N}"
-line+="${SEP}$(pct_icon "$ctx_pct") ${ctx_color}${ctx_pct}${ctx_color_dim}% ${ctx_color}${ctx_bar} ${ctx_used_k}${ctx_color_dim}K${D}/${ctx_color}${ctx_max_k}${ctx_color_dim}K${N}"
+line+="${SEP}$(pct_icon "$ctx_load") ${ctx_color}${ctx_pct}${ctx_color_dim}% ${ctx_color}${ctx_bar} ${ctx_used_k}${ctx_color_dim}K${D}/${ctx_color}${ctx_max_k}${ctx_color_dim}K${N}"
+[[ -n "$ctx_cmp" ]] && line+=" ${ctx_color}♻ ${ctx_cmp}${ctx_color_dim}%${N}"
 line+="${SEP}${G}${cost_fmt}${GD}\$${N}"
 line+="${SEP}${CD}↑${C}${out_k}${CD}K ${CD}↓${C}${in_k}${CD}K${N}"
 line+="${SEP}${B}${folder}${N}"

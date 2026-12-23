@@ -1,6 +1,6 @@
 # 🛰️ Claude Code Status Line — 82 테마, 구성 가능한 블록, CLI
 
-> Claude Code를 위한 세련되고 해킹 가능한 상태 표시줄 — 컨텍스트 바, 사용량 한도, 비용, 모델 등을 아름답게 색상 코딩된 한 줄에 모두 담았습니다. 82개 테마와 26개 블록 라이브러리로 나만의 상태줄을 구성할 수 있습니다.
+> Claude Code를 위한 세련되고 해킹 가능한 상태 표시줄 — 컨텍스트 바, 사용량 한도, 비용, 모델 등을 아름답게 색상 코딩된 한 줄에 모두 담았습니다. 82개 테마와 30개 블록 라이브러리로 나만의 상태줄을 구성할 수 있습니다.
 
 [![License: Source-Available](https://img.shields.io/badge/license-Source--Available-orange.svg)](LICENSE)
 [![Variants: 164](https://img.shields.io/badge/variants-164-brightgreen.svg)](#)
@@ -11,7 +11,7 @@
 **언어:** [English](README.md) · [Русский](README.ru.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Українська](README.uk.md) · [Slovenščina](README.sl.md) · [Italiano](README.it.md) · [Español](README.es.md) · [中文](README.zh.md) · [日本語](README.ja.md) · 한국어 · [العربية](README.ar.md) · [Português](README.pt.md) · [Türkçe](README.tr.md) · [Bahasa Indonesia](README.id.md) · [Tiếng Việt](README.vi.md) · [हिन्दी](README.hi.md) · [繁體中文](README.zh-tw.md) · [Polski](README.pl.md) · [ไทย](README.th.md) · [עברית](README.he.md) · [বাংলা](README.bn.md) · [اردو](README.ur.md)
 
 ```text
-Opus 4.7 (1M) │ 🚀 12% █▌░░░░░░░░ 121.4K/1000K │ 0.42$ │ ↑0.5K ↓1.2K │ project │ ⎇ main │ 5h{1h 6m}: 15% 7d{1d 2h}: 4% │ 🤖 xhigh
+Opus 5.6 │ 🚀 12% █▎░░░░░░░░ 121.4K/1000K ♻ 30% │ 0.42$ │ ↑0.5K ↓1.2K │ project │ ⎇ main │ 5h{1h 6m}: 15% 7d{1d 2h}: 4% │ 🤖 xhigh
 ```
 
 ### ⏳ 리셋 카운트다운 — 한도에 맞춰 계획하세요
@@ -366,7 +366,7 @@ Claude Code를 재시작 (또는 `/config` reload). 완료.
 | 작업 시간 (active vs wall) | ❌ | ✅ |
 | Thinking / effort 레벨 | ❌ | ✅ |
 | 사전 설정 테마 | ❌ | ✅ 82 테마 × 2 변형 = **164개 준비** |
-| 명명된 블록으로 구성 | ❌ | ✅ 26 블록, [BLOCKS.md](BLOCKS.md) 참조 |
+| 명명된 블록으로 구성 | ❌ | ✅ 30 블록, [BLOCKS.md](BLOCKS.md) 참조 |
 | 내장 CLI 설정 도구 | ❌ | ✅ `statusline-bundle.sh use / custom / list / preview` |
 | Claude Code `/statusline` 슬래시 명령 | ❌ | ✅ 선택, [`commands/`](commands/) 참조 |
 | 의존성 | — | `bash` 4+ 및 `jq` (Node, Python, 데몬 불필요) |
@@ -401,11 +401,11 @@ Claude Code는 이벤트에 따라 다시 렌더링합니다 — 새 어시스�
 
 ### 1 M 컨텍스트 모델을 지원하나요?
 
-네. 스크립트는 model id의 `[1m]`과 display name의 `1M`을 감지하여 분모를 1 000 000 토큰으로 조정합니다.
+네. 창 크기는 Claude Code가 직접 알려줍니다: `Opus 5.6 … 20% ██░░░░░░░░ 196.0K/1000K ♻ 49%`. 백분율은 모델 전체 창에서 차지하는 비율이고, `♻ 49%`는 자동 압축이 얼마나 가까운지를 보여줍니다. 1M 모델에서는 기본적으로 약 400K 토큰에서 압축이 시작됩니다. 두 값이 같으면 표시되지 않습니다.
 
 ### 어떤 모델에서 작동하나요?
 
-Claude Code가 지원하는 모든 모델 — Opus 4.7, Sonnet 4.6, Haiku 4.5, Opus 4.6 등.
+Claude Code가 지원하는 모든 모델 — Opus 5.6, Sonnet 5.6, Haiku 5.5, Fable 5.2 등.
 
 ### 색상, 테마를 커스터마이징하거나 자체 추가할 수 있나요?
 

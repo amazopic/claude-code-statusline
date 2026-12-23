@@ -1,6 +1,6 @@
 # 🛰️ Claude Code Status Line — 82 themes, configurable blocks, CLI
 
-> Drop-in replacement for the **Claude Code** default status line: live **context window** usage with a smooth progress bar, **session cost** in USD, **5h / 7d rate-limit** warnings, **git branch** with dirty / ahead / behind counts, **time-on-task tracking**, and the active **model name** (with `(1M)` indicator for 1M-context variants) — all in one colorful Bash line. Ships with **82 ready-made themes** — top picks (cyberpunk, hacker, dragonball, naruto, pokemon, ironman, spiderman, einstein, tesla, ferrari), classics (minimal, developer, muted, mono, hard-worker, time, zen, rainbow, anime, love, cat, christmas, space, retro, fire, ocean, weather, coffee, music, game, pirate), auto brands (porsche, mercedes, bmw, volvo, ford, chevy, jeep, cadillac, toyota, honda, nissan, hyundai, kia, byd, nio, geely), more scientists (newton, curie, darwin, hawking, galileo, feynman, turing, davinci), more anime (onepiece, ghibli), more Marvel (hulk, thor, captain-america, wolverine, deadpool, blackwidow, strange, wanda), OS themes (macos, windows, linux, ubuntu, arch, debian, fedora, kali, mint, nixos), and world religions (christianity, islam, hinduism, buddhism, judaism, sikhism, shinto) and a **26-block library** to compose your own. Includes an all-in-one CLI configurator and a `/statusline` slash command for Claude Code.
+> Drop-in replacement for the **Claude Code** default status line: live **context window** usage with a smooth progress bar, **session cost** in USD, **5h / 7d rate-limit** warnings, **git branch** with dirty / ahead / behind counts, **time-on-task tracking**, and the active **model name** (with `(1M)` indicator for 1M-context variants) — all in one colorful Bash line. Ships with **82 ready-made themes** — top picks (cyberpunk, hacker, dragonball, naruto, pokemon, ironman, spiderman, einstein, tesla, ferrari), classics (minimal, developer, muted, mono, hard-worker, time, zen, rainbow, anime, love, cat, christmas, space, retro, fire, ocean, weather, coffee, music, game, pirate), auto brands (porsche, mercedes, bmw, volvo, ford, chevy, jeep, cadillac, toyota, honda, nissan, hyundai, kia, byd, nio, geely), more scientists (newton, curie, darwin, hawking, galileo, feynman, turing, davinci), more anime (onepiece, ghibli), more Marvel (hulk, thor, captain-america, wolverine, deadpool, blackwidow, strange, wanda), OS themes (macos, windows, linux, ubuntu, arch, debian, fedora, kali, mint, nixos), and world religions (christianity, islam, hinduism, buddhism, judaism, sikhism, shinto) and a **30-block library** to compose your own. Includes an all-in-one CLI configurator and a `/statusline` slash command for Claude Code.
 
 [![License: Source-Available](https://img.shields.io/badge/license-Source--Available-orange.svg)](LICENSE)
 [![Made for Claude Code](https://img.shields.io/badge/made%20for-Claude%20Code-7c3aed.svg)](https://claude.com/claude-code)
@@ -11,10 +11,23 @@
 **Languages:** English · [Русский](README.ru.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Українська](README.uk.md) · [Slovenščina](README.sl.md) · [Italiano](README.it.md) · [Español](README.es.md) · [中文](README.zh.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [العربية](README.ar.md) · [Português](README.pt.md) · [Türkçe](README.tr.md) · [Bahasa Indonesia](README.id.md) · [Tiếng Việt](README.vi.md) · [हिन्दी](README.hi.md) · [繁體中文](README.zh-tw.md) · [Polski](README.pl.md) · [ไทย](README.th.md) · [עברית](README.he.md) · [বাংলা](README.bn.md) · [اردو](README.ur.md)
 
 ```text
-Opus 4.7 (1M) │ 🚀 12% █▌░░░░░░░░ 121.4K/1000K │ 0.42$ │ ↑0.5K ↓1.2K │ project │ ⎇ main │ 5h{1h 6m}: 15% 7d{1d 2h}: 4% │ 🤖 xhigh
+Opus 5.6 │ 🚀 12% █▎░░░░░░░░ 121.4K/1000K ♻ 30% │ 0.42$ │ ↑0.5K ↓1.2K │ project │ ⎇ main │ 5h{1h 6m}: 15% 7d{1d 2h}: 4% │ 🤖 xhigh
 ```
 
 > 💡 **Pro tip — Context control**: The fuller your context window, the **less effective** your conversation with Claude becomes — and the **faster** you burn through your 5h/7d limits. Clear or `/compact` whenever you cross **60%** to keep working efficiently.
+
+### 🧭 Context: two numbers, two meanings
+
+```text
+Opus 5.6 │ 🚗 20% ██░░░░░░░░ 196.0K/1000K ♻ 49% │ …
+```
+
+- **`20%`** — how much of the model's **full context window** is in use. It is computed from the token counts, so it always matches the `196.0K/1000K` next to it.
+- **`♻ 49%`** — how close the session is to **auto-compaction**. Claude Code compacts the conversation at its [auto-compact window](https://code.claude.com/docs/en/model-config#context-window-and-auto-compaction), which defaults to about 400K tokens on 1M models. Change it with `/autocompact 1M`.
+
+`♻` appears only when it differs from the first number. Colors, icons and theme moods follow the higher of the two, so the line turns red *before* Claude compacts.
+
+> Upgrading from an older release? It printed Claude Code's `used_percentage` next to the full window size. Since Claude Code 2.1.336 that field counts toward the auto-compact window, so the two didn't add up (`49% … 196.0K/1000K`). Run `~/.claude/status-line.sh update`.
 
 ### ⏳ Reset countdown — plan around your limits
 
@@ -75,10 +88,12 @@ All in **one line**, color-coded, with smart icons that signal urgency.
 ## ✨ Features
 
 - 🪐 **Live context bar** — 10-cell progress bar with sub-cell precision (quadrant or vertical fractional glyphs)
+- ♻ **Auto-compact proximity** — see how close Claude Code is to compacting the conversation, not just how full the model's window is
+- 🛰️ **Payload-first** — context, limits and cost come from the JSON Claude Code sends; the transcript is read only for time tracking, session totals, and on old versions
 - 🧠 **Model name** — with `(1M)` indicator for 1M-context variants
 - 💸 **Session cost** in USD, updated every render
 - ⬆️⬇️ **Per-message token counters** (input / output)
-- 🚦 **Rate limits** — 5h / 7d with ⚠️ warning when > 50%
+- 🚦 **Rate limits** — 5h / 7d with ⚠️ warning when > 50%; the spend limit behind a Claude apps gateway
 - 🔄 **API-mode fallback** — when no rate limits are piped, shows total session tokens (`tokens: NNN K`) with thin-space thousand separators
 - 🚀 **Smart status icon** — 🚀 < 40%, 🚗 40–49%, ⚠️ ≥ 50% context fill
 - 🎨 **256-color ANSI** — bright, distinct color per segment
@@ -386,6 +401,7 @@ Edit constants near the top of `statusline.sh`:
 |---|---|---|
 | Active **model name** | ✅ | ✅ (with `(1M)` flag for 1M-context variants) |
 | **Context window** % used | ❌ | ✅ live, 1.25 % precision |
+| **Auto-compact proximity** (`♻ 49%`) | ❌ | ✅ |
 | **Progress bar** for context | ❌ | ✅ (vertical, quadrant, rainbow, sparkline, …) |
 | **Session cost** in USD | ❌ | ✅ updated every render |
 | **Per-message** input/output token counters | ❌ | ✅ |
@@ -396,7 +412,7 @@ Edit constants near the top of `statusline.sh`:
 | **Time-on-task** (active vs wall clock) | ❌ | ✅ |
 | **Thinking / effort level** display | ❌ | ✅ |
 | Themed presets | ❌ | ✅ 82 themes × 2 variants = **164 ready-made** |
-| Compose from named blocks | ❌ | ✅ 26 blocks, see [BLOCKS.md](BLOCKS.md) |
+| Compose from named blocks | ❌ | ✅ 30 blocks, see [BLOCKS.md](BLOCKS.md) |
 | Built-in CLI configurator | ❌ | ✅ `statusline-bundle.sh use / custom / list / preview` |
 | Claude Code `/statusline` slash command | ❌ | ✅ optional, see [`commands/`](commands/) |
 | External dependencies | — | `bash` 4+ and `jq` (no Node, no Python, no daemon) |
@@ -435,11 +451,11 @@ Copy `statusline-bundle.sh` to `~/.claude/status-line.sh`, `chmod +x`, then poin
 
 ### Does it support the 1 M context window models?
 
-Yes. The script detects `[1m]` in the model id and `1M` in the display name and adjusts the bar's denominator to 1 000 000 tokens. You'll see `Opus 4.7 (1M) … 12 % █▌░░░░░░░░ 121.4K/1000K`.
+Yes. The window size comes from Claude Code itself: `Opus 5.6 … 20% ██░░░░░░░░ 196.0K/1000K ♻ 49%`. The percentage is the share of the model's full window; `♻ 49%` shows how close the session is to auto-compaction, which on 1M models starts at about 400K tokens by default. The marker is hidden when both numbers match.
 
 ### What models does it work with?
 
-Any model Claude Code supports — Opus 4.7, Sonnet 4.6, Haiku 4.5, Opus 4.6, etc. The script reads `model.display_name` and `model.id` from the stdin JSON Claude Code provides; it doesn't hardcode model names.
+Any model Claude Code supports — Opus 5.6, Sonnet 5.6, Haiku 5.5, Fable 5.2, etc. The script reads `model.display_name` and `model.id` from the stdin JSON Claude Code provides; it doesn't hardcode model names.
 
 ### Can I customize colors, themes, or add my own?
 
@@ -489,7 +505,7 @@ The `time` theme reads timestamps from the JSONL transcript and reports two dura
 
 When you publish this repo, add these topics to maximize discoverability:
 
-`claude-code` · `claude-code-statusline` · `statusline` · `status-bar` · `terminal-prompt` · `anthropic-claude` · `ai-coding` · `developer-tools` · `bash-script` · `terminal-customization` · `prompt-customization` · `claude-4` · `opus-4` · `sonnet-4` · `dotfiles` · `terminal-dashboard` · `context-window-monitor` · `token-counter` · `rate-limit-monitor`
+`claude-code` · `claude-code-statusline` · `statusline` · `status-bar` · `terminal-prompt` · `anthropic-claude` · `ai-coding` · `developer-tools` · `bash-script` · `terminal-customization` · `prompt-customization` · `claude-5` · `opus-5` · `sonnet-5` · `dotfiles` · `terminal-dashboard` · `context-window-monitor` · `token-counter` · `rate-limit-monitor`
 
 ## 🤝 Contributing
 

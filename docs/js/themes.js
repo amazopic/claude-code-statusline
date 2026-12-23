@@ -115,7 +115,7 @@ export const themes = [
 /** Building blocks for the recipe section. */
 export const blocks = [
   { id: 'model',           label: 'model',           desc: 'model name with (1M) tag' },
-  { id: 'context',         label: 'context',         desc: 'icon + % + bar + tokens' },
+  { id: 'context',         label: 'context',         desc: 'icon + % + bar + tokens + ♻ auto-compact' },
   { id: 'context-pct',     label: 'context-pct',     desc: 'just the percentage' },
   { id: 'context-bar',     label: 'context-bar',     desc: 'just the bar' },
   { id: 'cost',            label: 'cost',            desc: 'session cost in USD' },
@@ -132,7 +132,7 @@ export const blocks = [
   { id: 'host',            label: 'host',            desc: 'short hostname' },
   { id: 'cups',            label: 'cups',            desc: 'cost-derived ☕ count' },
   { id: 'level',           label: 'level',           desc: 'cost-derived RPG level' },
-  { id: 'mood-icon',       label: 'mood-icon',       desc: 'emoji that changes with context %' },
+  { id: 'mood-icon',       label: 'mood-icon',       desc: 'emoji that changes as compaction nears' },
   { id: 'lines',           label: 'lines',           desc: 'Lines ± (added / removed)' },
   { id: 'pr',              label: 'pr',              desc: 'Pull request number + review state' },
   { id: 'worktree',        label: 'worktree',        desc: 'Worktree name' },
@@ -140,6 +140,10 @@ export const blocks = [
   { id: 'agent',           label: 'agent',           desc: 'Agent name' },
   { id: 'repo',            label: 'repo',            desc: 'Repository owner/name' },
   { id: 'api-time',        label: 'api-time',        desc: 'API time (total duration)' },
+  { id: 'autocompact',     label: 'autocompact',     desc: 'how close auto-compaction is (♻)' },
+  { id: 'cache',           label: 'cache',           desc: 'prompt-cache hit ratio' },
+  { id: 'session',         label: 'session',         desc: 'session name' },
+  { id: 'fast',            label: 'fast',            desc: 'fast-mode marker' },
 ];
 
 /** FAQ data — keys reference i18n.js. The limits Q&A is FIRST = #1 SEO/feature. */
@@ -175,7 +179,7 @@ export const compare = [
   { fKey: 'cmp.f.time',   def: false, ours: 'active vs wall' },
   { fKey: 'cmp.f.think',  def: false, ours: '🤖 indicator' },
   { fKey: 'cmp.f.themes', def: false, ours: '82 themes × 2 variants = 164' },
-  { fKey: 'cmp.f.blocks', def: false, ours: '26 blocks, BLOCKS.md' },
+  { fKey: 'cmp.f.blocks', def: false, ours: '30 blocks, BLOCKS.md' },
   { fKey: 'cmp.f.cli',    def: false, ours: 'use / custom / list / preview / update' },
   { fKey: 'cmp.f.slash',  def: false, ours: 'optional, drop-in' },
   { fKey: 'cmp.f.deps',   def: '—',  ours: 'bash + jq' },

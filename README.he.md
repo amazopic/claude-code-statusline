@@ -2,7 +2,7 @@
 
 # 🛰️ Claude Code Status Line — 82 themes, configurable blocks, CLI
 
-> תחליף drop-in לשורת המצב (status line) הברירת-מחדל של **Claude Code**: שימוש חי **בחלון ההקשר (context window)** עם פס התקדמות חלק, **עלות הסשן (session cost)** בדולרים, אזהרות **5h / 7d rate-limit**, **ענף git** עם ספירת dirty / ahead / behind, **מעקב זמן-על-משימה (time-on-task)**, ושם **המודל (model name)** הפעיל (עם מחוון `(1M)` לגרסאות בעלות הקשר 1M) — הכול בשורת Bash צבעונית אחת. מגיע עם **82 themes מוכנות** — הבחירות המובילות (cyberpunk, hacker, dragonball, naruto, pokemon, ironman, spiderman, einstein, tesla, ferrari), קלאסיקות (minimal, developer, muted, mono, hard-worker, time, zen, rainbow, anime, love, cat, christmas, space, retro, fire, ocean, weather, coffee, music, game, pirate), מותגי רכב (porsche, mercedes, bmw, volvo, ford, chevy, jeep, cadillac, toyota, honda, nissan, hyundai, kia, byd, nio, geely), עוד מדענים (newton, curie, darwin, hawking, galileo, feynman, turing, davinci), עוד anime (onepiece, ghibli), עוד Marvel (hulk, thor, captain-america, wolverine, deadpool, blackwidow, strange, wanda), themes של מערכות הפעלה (macos, windows, linux, ubuntu, arch, debian, fedora, kali, mint, nixos), ודתות העולם (christianity, islam, hinduism, buddhism, judaism, sikhism, shinto) ו**ספריית 26-block** להרכבת שורה משלך. כולל מגדיר CLI כולל-בכול ופקודת slash בשם `/statusline` עבור Claude Code.
+> תחליף drop-in לשורת המצב (status line) הברירת-מחדל של **Claude Code**: שימוש חי **בחלון ההקשר (context window)** עם פס התקדמות חלק, **עלות הסשן (session cost)** בדולרים, אזהרות **5h / 7d rate-limit**, **ענף git** עם ספירת dirty / ahead / behind, **מעקב זמן-על-משימה (time-on-task)**, ושם **המודל (model name)** הפעיל (עם מחוון `(1M)` לגרסאות בעלות הקשר 1M) — הכול בשורת Bash צבעונית אחת. מגיע עם **82 themes מוכנות** — הבחירות המובילות (cyberpunk, hacker, dragonball, naruto, pokemon, ironman, spiderman, einstein, tesla, ferrari), קלאסיקות (minimal, developer, muted, mono, hard-worker, time, zen, rainbow, anime, love, cat, christmas, space, retro, fire, ocean, weather, coffee, music, game, pirate), מותגי רכב (porsche, mercedes, bmw, volvo, ford, chevy, jeep, cadillac, toyota, honda, nissan, hyundai, kia, byd, nio, geely), עוד מדענים (newton, curie, darwin, hawking, galileo, feynman, turing, davinci), עוד anime (onepiece, ghibli), עוד Marvel (hulk, thor, captain-america, wolverine, deadpool, blackwidow, strange, wanda), themes של מערכות הפעלה (macos, windows, linux, ubuntu, arch, debian, fedora, kali, mint, nixos), ודתות העולם (christianity, islam, hinduism, buddhism, judaism, sikhism, shinto) ו**ספריית 30-block** להרכבת שורה משלך. כולל מגדיר CLI כולל-בכול ופקודת slash בשם `/statusline` עבור Claude Code.
 
 [![License: Source-Available](https://img.shields.io/badge/license-Source--Available-orange.svg)](LICENSE)
 [![Made for Claude Code](https://img.shields.io/badge/made%20for-Claude%20Code-7c3aed.svg)](https://claude.com/claude-code)
@@ -15,7 +15,7 @@
 <div dir="ltr">
 
 ```text
-Opus 4.7 (1M) │ 🚀 12% █▌░░░░░░░░ 121.4K/1000K │ 0.42$ │ ↑0.5K ↓1.2K │ project │ ⎇ main │ 5h{1h 6m}: 15% 7d{1d 2h}: 4% │ 🤖 xhigh
+Opus 5.6 │ 🚀 12% █▎░░░░░░░░ 121.4K/1000K ♻ 30% │ 0.42$ │ ↑0.5K ↓1.2K │ project │ ⎇ main │ 5h{1h 6m}: 15% 7d{1d 2h}: 4% │ 🤖 xhigh
 ```
 
 </div>
@@ -461,7 +461,7 @@ chmod +x ~/.claude/status-line.sh
 | **זמן-על-משימה (Time-on-task)** (active לעומת wall clock) | ❌ | ✅ |
 | תצוגת **רמת thinking / effort** | ❌ | ✅ |
 | presets ערוכות מראש (Themed) | ❌ | ✅ 82 themes × 2 variants = **164 מוכנות** |
-| הרכבה מ-blocks בעלי שם | ❌ | ✅ 26 blocks, ראו [BLOCKS.md](BLOCKS.md) |
+| הרכבה מ-blocks בעלי שם | ❌ | ✅ 30 blocks, ראו [BLOCKS.md](BLOCKS.md) |
 | מגדיר CLI מובנה | ❌ | ✅ `statusline-bundle.sh use / custom / list / preview` |
 | פקודת slash `/statusline` של Claude Code | ❌ | ✅ אופציונלי, ראו [`commands/`](commands/) |
 | תלויות חיצוניות | — | `bash` 4+ ו-`jq` (ללא Node, ללא Python, ללא daemon) |
@@ -500,11 +500,11 @@ Claude Code מעבד מחדש על אירועים — הודעת assistant חד�
 
 ### האם זה תומך במודלים של חלון הקשר 1 M?
 
-כן. הסקריפט מזהה `[1m]` ב-model id ו-`1M` בשם התצוגה ומתאים את המכנה של הפס ל-1 000 000 tokens. תראו `Opus 4.7 (1M) … 12 % █▌░░░░░░░░ 121.4K/1000K`.
+כן. גודל החלון מגיע ישירות מ-Claude Code: `Opus 5.6 … 20% ██░░░░░░░░ 196.0K/1000K ♻ 49%`. האחוז הוא החלק מתוך החלון המלא של המודל, ו-`♻ 49%` מראה כמה קרוב הדחיסה האוטומטית, שבמודלים של 1M מתחילה כברירת מחדל סביב 400K tokens. הסימון מוסתר כששני המספרים זהים.
 
 ### עם אילו מודלים זה עובד?
 
-כל מודל ש-Claude Code תומך בו — Opus 4.7, Sonnet 4.6, Haiku 4.5, Opus 4.6, וכו'. הסקריפט קורא את `model.display_name` ו-`model.id` מ-JSON ה-stdin ש-Claude Code מספק; הוא לא מקודד קשיח שמות מודלים.
+כל מודל ש-Claude Code תומך בו — Opus 5.6, Sonnet 5.6, Haiku 5.5, Fable 5.2, וכו'. הסקריפט קורא את `model.display_name` ו-`model.id` מ-JSON ה-stdin ש-Claude Code מספק; הוא לא מקודד קשיח שמות מודלים.
 
 ### האם אני יכול להתאים אישית צבעים, themes, או להוסיף משלי?
 

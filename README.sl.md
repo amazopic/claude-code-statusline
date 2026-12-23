@@ -1,6 +1,6 @@
 # 🛰️ Claude Code Status Line — 82 tem, nastavljivi bloki, CLI
 
-> Dovršena, prilagodljiva statusna vrstica za Claude Code — kontekst, omejitve, stroški, model in več — vse v eni lepo obarvani vrstici. 82 tem in knjižnica 26 blokov za sestavljanje lastne vrstice.
+> Dovršena, prilagodljiva statusna vrstica za Claude Code — kontekst, omejitve, stroški, model in več — vse v eni lepo obarvani vrstici. 82 tem in knjižnica 30 blokov za sestavljanje lastne vrstice.
 
 [![License: Source-Available](https://img.shields.io/badge/license-Source--Available-orange.svg)](LICENSE)
 [![Variants: 164](https://img.shields.io/badge/variants-164-brightgreen.svg)](#)
@@ -11,7 +11,7 @@
 **Jeziki:** [English](README.md) · [Русский](README.ru.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Українська](README.uk.md) · Slovenščina · [Italiano](README.it.md) · [Español](README.es.md) · [中文](README.zh.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [العربية](README.ar.md) · [Português](README.pt.md) · [Türkçe](README.tr.md) · [Bahasa Indonesia](README.id.md) · [Tiếng Việt](README.vi.md) · [हिन्दी](README.hi.md) · [繁體中文](README.zh-tw.md) · [Polski](README.pl.md) · [ไทย](README.th.md) · [עברית](README.he.md) · [বাংলা](README.bn.md) · [اردو](README.ur.md)
 
 ```text
-Opus 4.7 (1M) │ 🚀 12% █▌░░░░░░░░ 121.4K/1000K │ 0.42$ │ ↑0.5K ↓1.2K │ project │ ⎇ main │ 5h{1h 6m}: 15% 7d{1d 2h}: 4% │ tokens: 87 K │ 🤖 xhigh
+Opus 5.6 │ 🚀 12% █▎░░░░░░░░ 121.4K/1000K ♻ 30% │ 0.42$ │ ↑0.5K ↓1.2K │ project │ ⎇ main │ 5h{1h 6m}: 15% 7d{1d 2h}: 4% │ tokens: 87 K │ 🤖 xhigh
 ```
 
 ## 🎨 164 pripravljenih variant — izberite in uporabite
@@ -373,7 +373,7 @@ Ponovno zaženite Claude Code (ali `/config` reload). Končano.
 | Čas na nalogi (active vs wall) | ❌ | ✅ |
 | Raven thinking / effort | ❌ | ✅ |
 | Pripravljene teme | ❌ | ✅ 82 tem × 2 različici = **164 pripravljenih** |
-| Sestavljanje iz imenovanih blokov | ❌ | ✅ 26 blokov, glej [BLOCKS.md](BLOCKS.md) |
+| Sestavljanje iz imenovanih blokov | ❌ | ✅ 30 blokov, glej [BLOCKS.md](BLOCKS.md) |
 | Vgrajen CLI konfigurator | ❌ | ✅ `statusline-bundle.sh use / custom / list / preview` |
 | Slash ukaz `/statusline` Claude Code | ❌ | ✅ neobvezno, glej [`commands/`](commands/) |
 | Odvisnosti | — | `bash` 4+ in `jq` (brez Node, Python, demonov) |
@@ -419,11 +419,11 @@ Kopirajte `statusline-bundle.sh` v `~/.claude/status-line.sh`, naredite `chmod +
 
 ### Ali podpira modele z 1 M kontekstom?
 
-Da. Skripta zazna `[1m]` v model id in `1M` v display name, prilagodi imenovalec na 1 000 000 žetonov.
+Da. Velikost okna sporoči sam Claude Code: `Opus 5.6 … 20% ██░░░░░░░░ 196.0K/1000K ♻ 49%`. Odstotek je delež celotnega okna modela, `♻ 49%` pa pokaže, kako blizu je samodejno stiskanje, ki se pri modelih 1M privzeto sproži pri približno 400K žetonih. Ko se vrednosti ujemata, je oznaka skrita.
 
 ### S katerimi modeli deluje?
 
-S katerimkoli modelom, ki ga podpira Claude Code — Opus 4.7, Sonnet 4.6, Haiku 4.5, Opus 4.6 itd.
+S katerimkoli modelom, ki ga podpira Claude Code — Opus 5.6, Sonnet 5.6, Haiku 5.5, Fable 5.2 itd.
 
 ### Ali lahko prilagodim barve, teme ali dodam svoje?
 

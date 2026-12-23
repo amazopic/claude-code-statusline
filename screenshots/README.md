@@ -55,10 +55,10 @@ of themes.
 ## Fixture data
 
 `fixture.jsonl` is a tiny mock Claude Code transcript used to render
-these previews. It contains 7 message-usage entries totaling ~120K
-input/cache tokens (≈ 12 % of a 1M context window) and timestamps spanning
-35 minutes — enough to drive the time tracker, the % bar, the cost
-display, and the per-segment color thresholds.
+these previews. Its timestamps span 35 minutes — enough to drive the time
+tracker. Context comes from the `context_window` object in `INPUT` below:
+121.4K tokens, which is 12 % of the 1M window and 30 % of the default
+auto-compact window (`♻ 30%`).
 
 ## Regenerate after editing a script
 
@@ -71,7 +71,7 @@ The two offsets are picked to land on round previews:
 cd <repo-root>
 NOW=$(date +%s); R5=$((NOW+3960)); R7=$((NOW+95040))   # → exactly {1h 6m} and {1d 2h}
 FIXTURE="$(pwd)/screenshots/fixture.jsonl"
-INPUT='{"model":{"display_name":"Opus 4.7 (1M context)","id":"claude-opus-4-7[1m]"},"workspace":{"current_dir":"'"$(pwd)"'"},"cost":{"total_cost_usd":0.42},"transcript_path":"'"$FIXTURE"'","rate_limits":{"five_hour":{"used_percentage":15,"resets_at":'$R5'},"seven_day":{"used_percentage":4,"resets_at":'$R7'}}}'
+INPUT='{"model":{"display_name":"Opus 5.6","id":"claude-opus-5-6"},"workspace":{"current_dir":"'"$(pwd)"'"},"cost":{"total_cost_usd":0.42},"transcript_path":"'"$FIXTURE"'","effort":{"level":"high"},"context_window":{"context_window_size":1000000,"used_percentage":30,"current_usage":{"input_tokens":8400,"output_tokens":1200,"cache_read_input_tokens":96000,"cache_creation_input_tokens":17000}},"rate_limits":{"five_hour":{"used_percentage":15,"resets_at":'$R5'},"seven_day":{"used_percentage":4,"resets_at":'$R7'}}}'
 
 for f in examples/*.sh; do
   name=$(basename "$f" .sh)

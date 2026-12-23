@@ -39,7 +39,7 @@
 
     <!-- Status line: cyberpunk -->
     <text x="24" y="92" font-family="ui-monospace, 'Geist Mono', monospace" font-size="20" fill="#FF00C8">▌▌▌</text>
-    <text x="76" y="92" font-family="ui-monospace, 'Geist Mono', monospace" font-size="20" fill="#00FFFF" font-weight="500">OPUS-4.7-(1M)</text>
+    <text x="76" y="92" font-family="ui-monospace, 'Geist Mono', monospace" font-size="20" fill="#00FFFF" font-weight="500">OPUS-5.6</text>
     <text x="296" y="92" font-family="ui-monospace, 'Geist Mono', monospace" font-size="20" fill="#FF00C8">▐▐▐</text>
     <text x="350" y="92" font-family="ui-monospace, 'Geist Mono', monospace" font-size="20" fill="#FF8AD9">//</text>
     <text x="380" y="92" font-family="ui-monospace, 'Geist Mono', monospace" font-size="20" fill="#00FFFF">CTX</text>
@@ -60,7 +60,7 @@
   <!-- Bottom meta -->
   <line x1="60" y1="600" x2="1140" y2="600" stroke="#0E0E10" stroke-opacity="0.12"/>
   <text x="60" y="595" font-family="ui-monospace, 'Geist Mono', monospace" font-size="13" fill="#4A4A48" letter-spacing="2">
-    SOURCE-AVAILABLE · BASH + jq · 82 THEMES · 26 BLOCKS · /statusline SLASH COMMAND
+    SOURCE-AVAILABLE · BASH + jq · 82 THEMES · 30 BLOCKS · /statusline SLASH COMMAND
   </text>
   <text x="1140" y="595" font-family="ui-monospace, 'Geist Mono', monospace" font-size="13" fill="#4A4A48" text-anchor="end" letter-spacing="2">
     BY YEVGENIY ACHIN

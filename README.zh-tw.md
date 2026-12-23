@@ -1,6 +1,6 @@
 # 🛰️ Claude Code Status Line — 82 款主題、可設定區塊、CLI
 
-> **Claude Code** 預設狀態列的隨插即用替代方案：即時顯示 **context window** 使用量並搭配平滑的進度條、以美元計算的 **工作階段花費**、**5h / 7d 速率限制** 警告、含 dirty / ahead / behind 計數的 **git 分支**、**任務耗時追蹤**，以及目前的 **模型名稱**（1M context 版本會標示 `(1M)`）——全部濃縮在同一條色彩繽紛的 Bash 狀態列裡。內建 **82 款現成主題** —— 熱門精選（cyberpunk、hacker、dragonball、naruto、pokemon、ironman、spiderman、einstein、tesla、ferrari）、經典款（minimal、developer、muted、mono、hard-worker、time、zen、rainbow、anime、love、cat、christmas、space、retro、fire、ocean、weather、coffee、music、game、pirate）、汽車品牌（porsche、mercedes、bmw、volvo、ford、chevy、jeep、cadillac、toyota、honda、nissan、hyundai、kia、byd、nio、geely）、更多科學家（newton、curie、darwin、hawking、galileo、feynman、turing、davinci）、更多動漫（onepiece、ghibli）、更多漫威（hulk、thor、captain-america、wolverine、deadpool、blackwidow、strange、wanda）、作業系統主題（macos、windows、linux、ubuntu、arch、debian、fedora、kali、mint、nixos），以及世界宗教（christianity、islam、hinduism、buddhism、judaism、sikhism、shinto），再加上一個 **26 區塊函式庫** 讓你自由組合。隨附一個一站式的 CLI 設定工具，以及一個給 Claude Code 用的 `/statusline` 斜線指令。
+> **Claude Code** 預設狀態列的隨插即用替代方案：即時顯示 **context window** 使用量並搭配平滑的進度條、以美元計算的 **工作階段花費**、**5h / 7d 速率限制** 警告、含 dirty / ahead / behind 計數的 **git 分支**、**任務耗時追蹤**，以及目前的 **模型名稱**（1M context 版本會標示 `(1M)`）——全部濃縮在同一條色彩繽紛的 Bash 狀態列裡。內建 **82 款現成主題** —— 熱門精選（cyberpunk、hacker、dragonball、naruto、pokemon、ironman、spiderman、einstein、tesla、ferrari）、經典款（minimal、developer、muted、mono、hard-worker、time、zen、rainbow、anime、love、cat、christmas、space、retro、fire、ocean、weather、coffee、music、game、pirate）、汽車品牌（porsche、mercedes、bmw、volvo、ford、chevy、jeep、cadillac、toyota、honda、nissan、hyundai、kia、byd、nio、geely）、更多科學家（newton、curie、darwin、hawking、galileo、feynman、turing、davinci）、更多動漫（onepiece、ghibli）、更多漫威（hulk、thor、captain-america、wolverine、deadpool、blackwidow、strange、wanda）、作業系統主題（macos、windows、linux、ubuntu、arch、debian、fedora、kali、mint、nixos），以及世界宗教（christianity、islam、hinduism、buddhism、judaism、sikhism、shinto），再加上一個 **30 區塊函式庫** 讓你自由組合。隨附一個一站式的 CLI 設定工具，以及一個給 Claude Code 用的 `/statusline` 斜線指令。
 
 [![License: Source-Available](https://img.shields.io/badge/license-Source--Available-orange.svg)](LICENSE)
 [![Made for Claude Code](https://img.shields.io/badge/made%20for-Claude%20Code-7c3aed.svg)](https://claude.com/claude-code)
@@ -11,7 +11,7 @@
 **Languages:** [English](README.md) · [Русский](README.ru.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Українська](README.uk.md) · [Slovenščina](README.sl.md) · [Italiano](README.it.md) · [Español](README.es.md) · [中文](README.zh.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [العربية](README.ar.md) · [Português](README.pt.md) · [Türkçe](README.tr.md) · [Bahasa Indonesia](README.id.md) · [Tiếng Việt](README.vi.md) · [हिन्दी](README.hi.md) · 繁體中文 · [Polski](README.pl.md) · [ไทย](README.th.md) · [עברית](README.he.md) · [বাংলা](README.bn.md) · [اردو](README.ur.md)
 
 ```text
-Opus 4.7 (1M) │ 🚀 12% █▌░░░░░░░░ 121.4K/1000K │ 0.42$ │ ↑0.5K ↓1.2K │ project │ ⎇ main │ 5h{1h 6m}: 15% 7d{1d 2h}: 4% │ 🤖 xhigh
+Opus 5.6 │ 🚀 12% █▎░░░░░░░░ 121.4K/1000K ♻ 30% │ 0.42$ │ ↑0.5K ↓1.2K │ project │ ⎇ main │ 5h{1h 6m}: 15% 7d{1d 2h}: 4% │ 🤖 xhigh
 ```
 
 > 💡 **專業提示 — 控制 context**：context window 越滿，你與 Claude 的對話就**越沒效率**，5h / 7d 限額也**消耗得越快**。每當越過 **60%** 就清空或 `/compact`，維持高效運作。
@@ -392,7 +392,7 @@ chmod +x ~/.claude/status-line.sh
 | **任務耗時**（active 對 wall clock） | ❌ | ✅ |
 | **Thinking / effort 等級** 顯示 | ❌ | ✅ |
 | 主題預設 | ❌ | ✅ 82 款主題 × 2 變體 = **164 款現成** |
-| 從具名區塊組合 | ❌ | ✅ 26 個區塊，見 [BLOCKS.md](BLOCKS.md) |
+| 從具名區塊組合 | ❌ | ✅ 30 個區塊，見 [BLOCKS.md](BLOCKS.md) |
 | 內建 CLI 設定工具 | ❌ | ✅ `statusline-bundle.sh use / custom / list / preview` |
 | Claude Code `/statusline` 斜線指令 | ❌ | ✅ 選用，見 [`commands/`](commands/) |
 | 外部相依套件 | — | `bash` 4+ 和 `jq`（無 Node、無 Python、無常駐程式） |
@@ -431,11 +431,11 @@ Claude Code 會在事件發生時重新算繪 —— 新的助理訊息、`/comp
 
 ### 它支援 1 M context window 的模型嗎？
 
-支援。腳本會偵測模型 id 裡的 `[1m]` 和顯示名稱裡的 `1M`，並把進度條的分母調整成 1 000 000 token。你會看到 `Opus 4.7 (1M) … 12 % █▌░░░░░░░░ 121.4K/1000K`。
+支援。視窗大小由 Claude Code 直接提供：`Opus 5.6 … 20% ██░░░░░░░░ 196.0K/1000K ♻ 49%`。百分比是占模型完整視窗的比例；`♻ 49%` 表示距離自動壓縮有多近，1M 模型預設在約 400K token 時觸發。兩個數值相同時不顯示此標記。
 
 ### 它支援哪些模型？
 
-任何 Claude Code 支援的模型 —— Opus 4.7、Sonnet 4.6、Haiku 4.5、Opus 4.6 等。腳本會從 Claude Code 提供的 stdin JSON 讀取 `model.display_name` 與 `model.id`；它不會把模型名稱寫死。
+任何 Claude Code 支援的模型 —— Opus 5.6、Sonnet 5.6、Haiku 5.5、Fable 5.2 等。腳本會從 Claude Code 提供的 stdin JSON 讀取 `model.display_name` 與 `model.id`；它不會把模型名稱寫死。
 
 ### 我可以自訂顏色、主題，或加入自己的嗎？
 

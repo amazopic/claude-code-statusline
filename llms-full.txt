@@ -5,7 +5,7 @@ for question-answering about the project. It contains the full README, BLOCKS gu
 examples index, and license, concatenated in priority order.
 
 Author: Yevgeniy Achin <amazopic@gmail.com>
-Version: 2026.06.07 (CalVer)
+Version: 2026.12.22 (CalVer)
 License: Source-Available (Reuse-by-Permission)
 Site: https://amazopic.github.io/claude-code-statusline/
 Repo: https://github.com/amazopic/claude-code-statusline
@@ -14,7 +14,7 @@ Repo: https://github.com/amazopic/claude-code-statusline
 
 # 🛰️ Claude Code Status Line — 82 themes, configurable blocks, CLI
 
-> Drop-in replacement for the **Claude Code** default status line: live **context window** usage with a smooth progress bar, **session cost** in USD, **5h / 7d rate-limit** warnings, **git branch** with dirty / ahead / behind counts, **time-on-task tracking**, and the active **model name** (with `(1M)` indicator for 1M-context variants) — all in one colorful Bash line. Ships with **82 ready-made themes** — top picks (cyberpunk, hacker, dragonball, naruto, pokemon, ironman, spiderman, einstein, tesla, ferrari), classics (minimal, developer, muted, mono, hard-worker, time, zen, rainbow, anime, love, cat, christmas, space, retro, fire, ocean, weather, coffee, music, game, pirate), auto brands (porsche, mercedes, bmw, volvo, ford, chevy, jeep, cadillac, toyota, honda, nissan, hyundai, kia, byd, nio, geely), more scientists (newton, curie, darwin, hawking, galileo, feynman, turing, davinci), more anime (onepiece, ghibli), more Marvel (hulk, thor, captain-america, wolverine, deadpool, blackwidow, strange, wanda), OS themes (macos, windows, linux, ubuntu, arch, debian, fedora, kali, mint, nixos), and world religions (christianity, islam, hinduism, buddhism, judaism, sikhism, shinto) and a **26-block library** to compose your own. Includes an all-in-one CLI configurator and a `/statusline` slash command for Claude Code.
+> Drop-in replacement for the **Claude Code** default status line: live **context window** usage with a smooth progress bar, **session cost** in USD, **5h / 7d rate-limit** warnings, **git branch** with dirty / ahead / behind counts, **time-on-task tracking**, and the active **model name** (with `(1M)` indicator for 1M-context variants) — all in one colorful Bash line. Ships with **82 ready-made themes** — top picks (cyberpunk, hacker, dragonball, naruto, pokemon, ironman, spiderman, einstein, tesla, ferrari), classics (minimal, developer, muted, mono, hard-worker, time, zen, rainbow, anime, love, cat, christmas, space, retro, fire, ocean, weather, coffee, music, game, pirate), auto brands (porsche, mercedes, bmw, volvo, ford, chevy, jeep, cadillac, toyota, honda, nissan, hyundai, kia, byd, nio, geely), more scientists (newton, curie, darwin, hawking, galileo, feynman, turing, davinci), more anime (onepiece, ghibli), more Marvel (hulk, thor, captain-america, wolverine, deadpool, blackwidow, strange, wanda), OS themes (macos, windows, linux, ubuntu, arch, debian, fedora, kali, mint, nixos), and world religions (christianity, islam, hinduism, buddhism, judaism, sikhism, shinto) and a **30-block library** to compose your own. Includes an all-in-one CLI configurator and a `/statusline` slash command for Claude Code.
 
 [![License: Source-Available](https://img.shields.io/badge/license-Source--Available-orange.svg)](LICENSE)
 [![Made for Claude Code](https://img.shields.io/badge/made%20for-Claude%20Code-7c3aed.svg)](https://claude.com/claude-code)
@@ -22,13 +22,36 @@ Repo: https://github.com/amazopic/claude-code-statusline
 [![Bash + jq](https://img.shields.io/badge/runs%20on-bash%20%2B%20jq-yellow.svg)](#requirements)
 [![Author](https://img.shields.io/badge/author-Yevgeniy%20Achin-blue.svg)](mailto:amazopic@gmail.com)
 
-**Languages:** English · [Русский](README.ru.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Українська](README.uk.md) · [Slovenščina](README.sl.md) · [Italiano](README.it.md) · [Español](README.es.md) · [中文](README.zh.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [العربية](README.ar.md) · [Português (Brasil)](README.pt.md) · [Türkçe](README.tr.md) · [Bahasa Indonesia](README.id.md) · [Tiếng Việt](README.vi.md) · [हिन्दी](README.hi.md) · [繁體中文](README.zh-tw.md) · [Polski](README.pl.md) · [ไทย](README.th.md) · [עברית](README.he.md) · [বাংলা](README.bn.md) · [اردو](README.ur.md)
+**Languages:** English · [Русский](README.ru.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Українська](README.uk.md) · [Slovenščina](README.sl.md) · [Italiano](README.it.md) · [Español](README.es.md) · [中文](README.zh.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [العربية](README.ar.md) · [Português](README.pt.md) · [Türkçe](README.tr.md) · [Bahasa Indonesia](README.id.md) · [Tiếng Việt](README.vi.md) · [हिन्दी](README.hi.md) · [繁體中文](README.zh-tw.md) · [Polski](README.pl.md) · [ไทย](README.th.md) · [עברית](README.he.md) · [বাংলা](README.bn.md) · [اردو](README.ur.md)
 
 ```text
-Opus 4.7 (1M) │ 🚀 12% █▌░░░░░░░░ 121.4K/1000K │ 0.42$ │ ↑0.5K ↓1.2K │ project │ ⎇ main │ tokens: 87 K │ 🤖 xhigh
+Opus 5.6 │ 🚀 12% █▎░░░░░░░░ 121.4K/1000K ♻ 30% │ 0.42$ │ ↑0.5K ↓1.2K │ project │ ⎇ main │ 5h{1h 6m}: 15% 7d{1d 2h}: 4% │ 🤖 xhigh
 ```
 
 > 💡 **Pro tip — Context control**: The fuller your context window, the **less effective** your conversation with Claude becomes — and the **faster** you burn through your 5h/7d limits. Clear or `/compact` whenever you cross **60%** to keep working efficiently.
+
+### 🧭 Context: two numbers, two meanings
+
+```text
+Opus 5.6 │ 🚗 20% ██░░░░░░░░ 196.0K/1000K ♻ 49% │ …
+```
+
+- **`20%`** — how much of the model's **full context window** is in use. It is computed from the token counts, so it always matches the `196.0K/1000K` next to it.
+- **`♻ 49%`** — how close the session is to **auto-compaction**. Claude Code compacts the conversation at its [auto-compact window](https://code.claude.com/docs/en/model-config#context-window-and-auto-compaction), which defaults to about 400K tokens on 1M models. Change it with `/autocompact 1M`.
+
+`♻` appears only when it differs from the first number. Colors, icons and theme moods follow the higher of the two, so the line turns red *before* Claude compacts.
+
+> Upgrading from an older release? It printed Claude Code's `used_percentage` next to the full window size. Since Claude Code 2.1.336 that field counts toward the auto-compact window, so the two didn't add up (`49% … 196.0K/1000K`). Run `~/.claude/status-line.sh update`.
+
+### ⏳ Reset countdown — plan around your limits
+
+The 5h / 7d meters include a live countdown to the moment each window resets: `5h{1h 6m}: 1%` — the 5-hour window resets in 1 hour 6 minutes; `7d{1d 2h}: 0%` — the weekly window resets in 1 day 2 hours. You always know when you're back at 0%, so you can schedule heavy work right after a reset and distribute your productivity instead of slamming into the cap mid-task. Powered by `rate_limits.*.resets_at` sent by Claude Code; if your build doesn't send reset timestamps, the meters gracefully fall back to plain `5h: 1%`.
+
+```text
+… ⎇ main │ 5h{1h 6m}: 1% 7d{1d 2h}: 0% │ 🤖 xhigh
+```
+
+**Predictable by design** — every meter counts down to its reset, so you pace your work instead of hitting the wall.
 
 ## ⚡ Quick start
 
@@ -79,11 +102,12 @@ All in **one line**, color-coded, with smart icons that signal urgency.
 ## ✨ Features
 
 - 🪐 **Live context bar** — 10-cell progress bar with sub-cell precision (quadrant or vertical fractional glyphs)
-- 🛰️ **Payload-first** — context window is read from the official `context_window.*` payload, with the transcript used only as a fallback
+- ♻ **Auto-compact proximity** — see how close Claude Code is to compacting the conversation, not just how full the model's window is
+- 🛰️ **Payload-first** — context, limits and cost come from the JSON Claude Code sends; the transcript is read only for time tracking, session totals, and on old versions
 - 🧠 **Model name** — with `(1M)` indicator for 1M-context variants
 - 💸 **Session cost** in USD, updated every render
 - ⬆️⬇️ **Per-message token counters** (input / output)
-- 🚦 **Rate limits** — 5h / 7d with ⚠️ warning when > 50%, plus a live **reset countdown** (`5h{1h 6m}: 1% 7d{1d 2h}: 0%`) read from `rate_limits.*.resets_at` — predictability of work: distribute your productivity by scheduling heavy work right after a reset (falls back to plain `5h: 1%` when no timestamp is sent)
+- 🚦 **Rate limits** — 5h / 7d with ⚠️ warning when > 50%; the spend limit behind a Claude apps gateway
 - 🔄 **API-mode fallback** — when no rate limits are piped, shows total session tokens (`tokens: NNN K`) with thin-space thousand separators
 - 🚀 **Smart status icon** — 🚀 < 40%, 🚗 40–49%, ⚠️ ≥ 50% context fill
 - 🎨 **256-color ANSI** — bright, distinct color per segment
@@ -148,7 +172,7 @@ cp examples/statusline-cyberpunk-compact.sh ~/.claude/status-line.sh
 chmod +x ~/.claude/status-line.sh
 ```
 
-### 🚗 Auto brands (15 more, top picks include `ferrari`)
+### 🚗 Auto brands (16 more, top picks include `ferrari`)
 
 Ship in `statusline-bundle.sh` only — pick any with `~/.claude/status-line.sh use <name>`.
 
@@ -256,7 +280,7 @@ See [**BLOCKS.md**](BLOCKS.md) for:
 
 ## 📦 All-in-one bundle (`statusline-bundle.sh`)
 
-If you don't want to manage 150+ files, grab the **single bundled
+If you don't want to manage 40+ files, grab the **single bundled
 script** [`statusline-bundle.sh`](statusline-bundle.sh) — it contains
 every theme + every block + a CLI configurator in one file.
 
@@ -365,6 +389,7 @@ Fetches the latest bundle from GitHub, creates a timestamped backup
 theme config (`~/.claude/statusline.conf`). Restart Claude Code afterwards.
 
 Check what you have installed: `~/.claude/status-line.sh version`.
+Release history: [CHANGELOG.md](CHANGELOG.md) (CalVer `YYYY.MM.DD`; same-day re-releases append `.N`).
 
 ### Requirements
 
@@ -390,16 +415,18 @@ Edit constants near the top of `statusline.sh`:
 |---|---|---|
 | Active **model name** | ✅ | ✅ (with `(1M)` flag for 1M-context variants) |
 | **Context window** % used | ❌ | ✅ live, 1.25 % precision |
+| **Auto-compact proximity** (`♻ 49%`) | ❌ | ✅ |
 | **Progress bar** for context | ❌ | ✅ (vertical, quadrant, rainbow, sparkline, …) |
 | **Session cost** in USD | ❌ | ✅ updated every render |
 | **Per-message** input/output token counters | ❌ | ✅ |
 | **Total session tokens** (API mode fallback) | ❌ | ✅ |
 | **5h / 7d rate-limit** indicators with ⚠️ at > 50 % | ❌ | ✅ |
+| Reset countdown in limit meters (`5h{1h 6m}`) | ❌ | ✅ |
 | **Git branch** + dirty + ahead/behind | ❌ | ✅ |
 | **Time-on-task** (active vs wall clock) | ❌ | ✅ |
 | **Thinking / effort level** display | ❌ | ✅ |
 | Themed presets | ❌ | ✅ 82 themes × 2 variants = **164 ready-made** |
-| Compose from named blocks | ❌ | ✅ 26 blocks, see [BLOCKS.md](BLOCKS.md) |
+| Compose from named blocks | ❌ | ✅ 30 blocks, see [BLOCKS.md](BLOCKS.md) |
 | Built-in CLI configurator | ❌ | ✅ `statusline-bundle.sh use / custom / list / preview` |
 | Claude Code `/statusline` slash command | ❌ | ✅ optional, see [`commands/`](commands/) |
 | External dependencies | — | `bash` 4+ and `jq` (no Node, no Python, no daemon) |
@@ -424,21 +451,25 @@ Concrete scenarios where this project pays for itself:
 
 A bash-based replacement for the default status line in [Claude Code](https://claude.com/claude-code) (Anthropic's CLI). It turns the bottom-of-screen line into a real dashboard: model, context %, progress bar, session cost, rate limits, git status, time-on-task, and more.
 
-### How is it installed?
+### What does `5h{1h 6m}: 1%` mean?
 
-Copy `statusline-bundle.sh` to `~/.claude/status-line.sh`, `chmod +x`, then point Claude Code's `~/.claude/settings.json` `statusLine.command` at that path. Full instructions in the [Quick start](#-quick-start) and [Install](#-install) sections.
+You've used 1% of the 5-hour window, and `{1h 6m}` is a live countdown — the window resets in 1 hour 6 minutes (`7d{1d 2h}`: the weekly window resets in 1 day 2 hours). Read from `rate_limits.*.resets_at` on every render. No reset timestamp in your build? The meter falls back to plain `5h: 1%`.
 
 ### Does the status line update by itself? My `{1h 6m}` countdown looks frozen.
 
 Claude Code re-renders on events — new assistant message, `/compact`, permission-mode or vim-mode change (debounced at 300 ms) — so between events the line freezes. Add `"refreshInterval": 30` to the statusLine block in `~/.claude/settings.json` and it also re-runs on a fixed 30-second timer, keeping the countdown and time tracker ticking while idle. A render costs ~0.1 s, so 30 s is negligible; use 60 on battery or in huge repos (git status runs each render); minimum is 1.
 
+### How is it installed?
+
+Copy `statusline-bundle.sh` to `~/.claude/status-line.sh`, `chmod +x`, then point Claude Code's `~/.claude/settings.json` `statusLine.command` at that path. Full instructions in the [Quick start](#-quick-start) and [Install](#-install) sections.
+
 ### Does it support the 1 M context window models?
 
-Yes. The script detects `[1m]` in the model id and `1M` in the display name and adjusts the bar's denominator to 1 000 000 tokens. You'll see `Opus 4.7 (1M) … 12 % █▌░░░░░░░░ 121.4K/1000K`.
+Yes. The window size comes from Claude Code itself: `Opus 5.6 … 20% ██░░░░░░░░ 196.0K/1000K ♻ 49%`. The percentage is the share of the model's full window; `♻ 49%` shows how close the session is to auto-compaction, which on 1M models starts at about 400K tokens by default. The marker is hidden when both numbers match.
 
 ### What models does it work with?
 
-Any model Claude Code supports — Opus 4.7, Sonnet 4.6, Haiku 4.5, Opus 4.6, etc. The script reads `model.display_name` and `model.id` from the stdin JSON Claude Code provides; it doesn't hardcode model names.
+Any model Claude Code supports — Opus 5.6, Sonnet 5.6, Haiku 5.5, Fable 5.2, etc. The script reads `model.display_name` and `model.id` from the stdin JSON Claude Code provides; it doesn't hardcode model names.
 
 ### Can I customize colors, themes, or add my own?
 
@@ -488,7 +519,7 @@ The `time` theme reads timestamps from the JSONL transcript and reports two dura
 
 When you publish this repo, add these topics to maximize discoverability:
 
-`claude-code` · `claude-code-statusline` · `statusline` · `status-bar` · `terminal-prompt` · `anthropic-claude` · `ai-coding` · `developer-tools` · `bash-script` · `terminal-customization` · `prompt-customization` · `claude-4` · `opus-4` · `sonnet-4` · `dotfiles` · `terminal-dashboard` · `context-window-monitor` · `token-counter` · `rate-limit-monitor`
+`claude-code` · `claude-code-statusline` · `statusline` · `status-bar` · `terminal-prompt` · `anthropic-claude` · `ai-coding` · `developer-tools` · `bash-script` · `terminal-customization` · `prompt-customization` · `claude-5` · `opus-5` · `sonnet-5` · `dotfiles` · `terminal-dashboard` · `context-window-monitor` · `token-counter` · `rate-limit-monitor`
 
 ## 🤝 Contributing
 
@@ -530,7 +561,7 @@ Made by **Yevgeniy Achin** · ✉ [amazopic@gmail.com](mailto:amazopic@gmail.com
 
 # Compose your own status line — block library
 
-This is a catalog of **26 blocks** (segments) you can mix and match to build
+This is a catalog of **30 blocks** (segments) you can mix and match to build
 your own custom Claude Code status line. Pick a style pack, list the
 blocks you want, paste them into a script — done.
 
@@ -638,10 +669,40 @@ N=""
 ## Step 2 — shared HEADER
 
 Paste this once, near the top of your script (after the style pack).
-Every block below relies on the variables it sets.
+Every block below relies on the variables it sets. The locale guard keeps
+every number (`0.42$`, `87.5K`, `{1h 6m}`) formatted with a decimal **dot**
+even when the shell runs under a comma-decimal locale (de_DE, ru_RU, …).
+
+The context-window setup is **payload-first**: when Claude Code supplies a
+`.context_window` object on stdin, the window size and token counts come from
+it (one `jq` call) and the transcript is not read at all. Older Claude Code
+versions omit that object, so the snippet falls back to the historical
+heuristic (`[1m]`/`1M`/`exceeds_200k` → `ctx_max`) plus a last-`usage` grep of
+the transcript file.
+
+It sets three context variables — pick the right one for your block:
+
+| Variable | Meaning | Use it for |
+|---|---|---|
+| `ctx_pct` | share of the model's **full window** (`used / max`) | the number and the bar next to `196.0K/1000K` |
+| `ctx_cmp` | share of the **auto-compact window**; empty when it matches `ctx_pct` | the `♻ 49%` marker |
+| `ctx_load` | the higher of the two | colors, icons, moods — anything that warns |
+
+> ⚠️ **Don't print `.context_window.used_percentage` next to the token
+> counts.** Since Claude Code 2.1.336 it is a percentage of the *auto-compact*
+> window, not of `context_window_size`. On 1M models that window defaults to
+> about 400K, so a session holding 196K tokens reports `49`, while it uses 20%
+> of the model's window.
 
 ```bash
 set -uo pipefail
+
+# Force C numeric formatting (decimal dot) regardless of the user's locale,
+# while keeping UTF-8 character handling for glyphs.
+# LC_ALL would override LC_NUMERIC, so it must be unset first.
+unset LC_ALL
+export LC_NUMERIC=C
+
 input=$(cat)
 j() { jq -r "$1 // empty" 2>/dev/null <<<"$input"; }
 
@@ -660,25 +721,52 @@ cost_fmt=$(awk -v c="$cost" 'BEGIN { printf "%.2f", c+0 }')
 transcript=$(j '.transcript_path')
 exceeds_200k=$(j '.exceeds_200k_tokens')
 
-if [[ "$model_id" == *"[1m]"* ]] || [[ "$model_disp" == *"1M"* ]] \
-   || [[ "$exceeds_200k" == "true" ]]; then
-  ctx_max=1000000
-else
-  ctx_max=200000
-fi
-
+# Context window — payload-first, transcript fallback.
+ctx_window_present=$(j 'if .context_window then "1" else "" end')
 in_tok=0; out_tok=0; cr=0; cc=0
-if [[ -n "$transcript" && -f "$transcript" ]]; then
-  last=$(grep '"usage"' "$transcript" 2>/dev/null | tail -1)
-  if [[ -n "$last" ]]; then
-    in_tok=$(jq  -r '.message.usage.input_tokens // 0'                <<<"$last" 2>/dev/null || echo 0)
-    out_tok=$(jq -r '.message.usage.output_tokens // 0'               <<<"$last" 2>/dev/null || echo 0)
-    cr=$(jq      -r '.message.usage.cache_read_input_tokens // 0'     <<<"$last" 2>/dev/null || echo 0)
-    cc=$(jq      -r '.message.usage.cache_creation_input_tokens // 0' <<<"$last" 2>/dev/null || echo 0)
+ctx_max=""; cw_pct=""
+
+if [[ -n "$ctx_window_present" ]]; then
+  # New schema: read all six fields in one jq call.
+  IFS=$'\t' read -r cw_size cw_pct in_tok out_tok cr cc < <(
+    jq -r '.context_window as $w
+           | [ ($w.context_window_size // 0),
+               ($w.used_percentage // "-"),
+               ($w.current_usage.input_tokens // 0),
+               ($w.current_usage.output_tokens // 0),
+               ($w.current_usage.cache_read_input_tokens // 0),
+               ($w.current_usage.cache_creation_input_tokens // 0) ]
+           | @tsv' 2>/dev/null <<<"$input")
+  in_tok=${in_tok:-0}; out_tok=${out_tok:-0}; cr=${cr:-0}; cc=${cc:-0}
+  ctx_max=${cw_size:-0}; (( ctx_max == 0 )) && ctx_max=200000
+  # May be null (new session, right after /compact) or fractional.
+  cw_pct=${cw_pct%%.*}; [[ "$cw_pct" =~ ^[0-9]+$ ]] || cw_pct=""
+else
+  # Legacy fallback: heuristic ctx_max + last-usage grep of the transcript.
+  if [[ "$model_id" == *"[1m]"* ]] || [[ "$model_disp" == *"1M"* ]] \
+     || [[ "$exceeds_200k" == "true" ]]; then
+    ctx_max=1000000
+  else
+    ctx_max=200000
+  fi
+  if [[ -n "$transcript" && -f "$transcript" ]]; then
+    last=$(grep '"usage"' "$transcript" 2>/dev/null | tail -1)
+    if [[ -n "$last" ]]; then
+      in_tok=$(jq  -r '.message.usage.input_tokens // 0'                <<<"$last" 2>/dev/null || echo 0)
+      out_tok=$(jq -r '.message.usage.output_tokens // 0'               <<<"$last" 2>/dev/null || echo 0)
+      cr=$(jq      -r '.message.usage.cache_read_input_tokens // 0'     <<<"$last" 2>/dev/null || echo 0)
+      cc=$(jq      -r '.message.usage.cache_creation_input_tokens // 0' <<<"$last" 2>/dev/null || echo 0)
+    fi
   fi
 fi
+
 ctx_used=$(( in_tok + cr + cc ))
-ctx_pct=$(awk -v u="$ctx_used" -v m="$ctx_max" 'BEGIN { if (m>0) printf "%d", u*100/m; else print 0 }')
+ctx_pct=$(awk -v u="$ctx_used" -v m="$ctx_max" 'BEGIN { p = m>0 ? int(u*100/m + 0.5) : 0; print (p>100 ? 100 : p) }')
+ctx_cmp=""; ctx_load=$ctx_pct
+# A 1-point gap is rounding, not a different window.
+if [[ -n "$cw_pct" ]] && (( cw_pct > ctx_pct + 1 )); then
+  ctx_cmp=$cw_pct; ctx_load=$cw_pct
+fi
 
 line=""
 ```
@@ -692,23 +780,23 @@ For every block: a one-line description, a copy-paste snippet that
 a leading `${SEP}` — drop the leading `${SEP}` on whichever block you
 choose first.
 
-### `model` — model name with `(1M)` indicator
+### `model` — model name (with `(1M)` when Claude Code marks the 1M variant)
 
 ```bash
 line+="${G}${model_name}${N}"
 ```
 
-### `context` — icon + percent + bar + tokens
+### `context` — icon + percent + bar + tokens + `♻` auto-compact marker
 
 ```bash
 # pct icon
-if   (( ctx_pct < 40 )); then ctx_icon="🚀"
-elif (( ctx_pct < 50 )); then ctx_icon="🚗"
+if   (( ctx_load < 40 )); then ctx_icon="🚀"
+elif (( ctx_load < 50 )); then ctx_icon="🚗"
 else                          ctx_icon="⚠️"
 fi
 # pct color
-if   (( ctx_pct < 50 )); then cc_=$GR; cd_=$GRD
-elif (( ctx_pct < 70 )); then cc_=$Y;  cd_=$YD
+if   (( ctx_load < 50 )); then cc_=$GR; cd_=$GRD
+elif (( ctx_load < 70 )); then cc_=$Y;  cd_=$YD
 else                          cc_=$R;  cd_=$RU
 fi
 # bar (8 levels per cell)
@@ -723,6 +811,25 @@ for (( i=0; i<empty; i++ )); do ctx_bar+="░"; done
 ctx_used_k=$(awk -v v="$ctx_used" 'BEGIN { printf "%.1f", v/1000 }')
 ctx_max_k=$(awk -v v="$ctx_max"  'BEGIN { printf "%d",   v/1000 }')
 line+="${SEP}${ctx_icon} ${cc_}${ctx_pct}${cd_}% ${cc_}${ctx_bar} ${ctx_used_k}${cd_}K${D}/${cc_}${ctx_max_k}${cd_}K${N}"
+[[ -n "$ctx_cmp" ]] && line+=" ${cc_}♻ ${ctx_cmp}${cd_}%${N}"
+```
+
+### `autocompact` — how close auto-compaction is (`♻ 49%`)
+
+Share of the auto-compact window in use; Claude Code compacts the conversation
+when it fills up. Already part of `context` — add it next to `context-pct` or
+`context-bar`. Hidden when it would only repeat the context percentage: older
+Claude Code versions, auto-compact turned off, or its window set to the full
+model window (`/autocompact 1M`).
+
+```bash
+if [[ -n "$ctx_cmp" ]]; then
+  if   (( ctx_cmp < 50 )); then ca_=$GR
+  elif (( ctx_cmp < 70 )); then ca_=$Y
+  else                          ca_=$R
+  fi
+  line+="${SEP}${ca_}♻ ${ctx_cmp}%${N}"
+fi
 ```
 
 ### `context-pct` — just the percentage
@@ -746,6 +853,13 @@ line+="${SEP}${GR}${ctx_bar}${N}"
 ```
 
 ### `context-bar-quadrant` — bar with quadrant glyphs (4 levels = 2.5% step)
+
+> **Style variant of `context-bar`, for hand-rolled scripts only.** This is
+> a higher-resolution rendering of `context-bar` you can paste into your own
+> self-assembled status line. It is **not** part of the engine's block list
+> (`BLOCKS_LIST`) and is **not** available via
+> `~/.claude/status-line.sh custom` — the bundle exposes the standard
+> `context-bar` block instead.
 
 ```bash
 quarters=$(( (ctx_pct * 4 + 5) / 10 ))
@@ -775,14 +889,22 @@ line+="${SEP}${CD}↑${C}${out_k}${CD}K ${CD}↓${C}${in_k}${CD}K${N}"
 
 ### `tokens-session` — total session tokens (API-mode fallback)
 
+Always summed from the transcript. `.context_window.total_input_tokens` /
+`.total_output_tokens` are *not* session totals — they describe what is in the
+context right now. Claude Code writes one transcript line per content block and
+repeats the same `usage` on each, so lines are de-duplicated by message id.
+
 ```bash
 sess_total=0
 if [[ -n "$transcript" && -f "$transcript" ]]; then
   sess_total=$(grep '"usage"' "$transcript" 2>/dev/null \
-    | jq -s '[.[] | select(.message.usage) | .message.usage
-             | ((.input_tokens // 0) + (.output_tokens // 0)
-                + (.cache_creation_input_tokens // 0)
-                + (.cache_read_input_tokens // 0))] | add // 0' 2>/dev/null)
+    | jq -Rn 'reduce (inputs | fromjson? | select(.message.usage?)) as $m ({n: 0, by: {}};
+                .n += 1
+                | .by[$m.message.id // $m.uuid // "line-\(.n)"] = ($m.message.usage
+                    | (.input_tokens // 0) + (.output_tokens // 0)
+                      + (.cache_creation_input_tokens // 0)
+                      + (.cache_read_input_tokens // 0)))
+              | [.by[]] | add // 0' 2>/dev/null)
 fi
 sess_k=$(( ${sess_total:-0} / 1000 ))
 # thin-space thousand separator
@@ -840,28 +962,51 @@ fi
 
 ### `limits` — 5h / 7d rate limits with ⚠️ at > 50 % and reset countdown
 
-Renders `5h{1h 6m}: 1% 7d{1d 2h}: 0%` — each meter carries a live countdown to the
-moment its window resets, read from `rate_limits.*.resets_at` (`{1h 6m}` = 5-hour
-window resets in 1 hour 6 minutes, `{1d 2h}` = weekly window resets in 1 day 2 hours).
-Predictability of work — distribute your productivity by scheduling heavy work
-right after a reset. If `resets_at` is missing/null/0, falls back to plain
-`5h: 1% 7d: 0%` (no braces) for backward compatibility.
+Renders `5h{1h 6m}: 1% 7d{1d 2h}: 0%` — each meter carries a live countdown to
+the moment its window resets (`{1h 6m}` = 5-hour window resets in 1 hour 6 minutes,
+`{1d 2h}` = weekly window resets in 1 day 2 hours). The countdown is read from
+`rate_limits.*.resets_at` (unix epoch seconds) on every render — **predictability
+of work: distribute your productivity** by scheduling heavy work right after a
+reset. If `resets_at` is missing/null/0, the block **gracefully falls back** to
+plain `5h: 1% 7d: 0%` (no braces) for backward compatibility. The countdown text
+uses the same dim `${GRD}` color as the `5h:`/`7d:` labels.
+
+Claude Code sends each window independently and drops it once it has reset, so
+a missing window is simply left out. Behind a Claude apps gateway there are no
+5h / 7d windows; the block shows the spend limit instead (`spend{12d 3h}: 62%`).
 
 ```bash
-lim5h=$(j '.rate_limits.five_hour.used_percentage // .rate_limits.session.percent_used')
-lim7d=$(j '.rate_limits.seven_day.used_percentage // .rate_limits.weekly.percent_used')
-if [[ -n "$lim5h" || -n "$lim7d" ]]; then
-  l5=${lim5h%.*}; l7=${lim7d%.*}
-  w5=""; (( ${l5:-0} > 50 )) && w5="⚠️ "
-  w7=""; (( ${l7:-0} > 50 )) && w7="⚠️ "
-  line+="${SEP}${GRD}5h:${N} ${w5}${GR}${l5:-—}${GRD}%${N} ${GRD}7d:${N} ${w7}${GR}${l7:-—}${GRD}%${N}"
-fi
+# seconds until reset → "{1d 2h}" / "{1h 6m}" / "{45m}", or "" without a reset time
+fmt_reset() {
+  local at="${1%.*}" s d h m
+  [[ -z "$at" || "$at" == 0 ]] && return
+  s=$(( at - $(date +%s) )); (( s < 0 )) && s=0
+  d=$(( s / 86400 )); h=$(( s % 86400 / 3600 )); m=$(( s % 3600 / 60 ))
+  if   (( d > 0 )); then printf '{%dd %dh}' "$d" "$h"
+  elif (( h > 0 )); then printf '{%dh %dm}' "$h" "$m"
+  else                   printf '{%dm}' "$m"
+  fi
+}
+add_limit() {  # $1 = label, $2 = used %, $3 = resets_at epoch
+  local v="${2%.*}" w=""
+  [[ -z "$v" ]] && return
+  (( v > 50 )) && w="⚠️ "
+  lims+="${lims:+ }${GRD}${1}$(fmt_reset "$3"):${N} ${w}${GR}${v}${GRD}%${N}"
+}
+lims=""
+add_limit 5h    "$(j '.rate_limits.five_hour.used_percentage')"   "$(j '.rate_limits.five_hour.resets_at')"
+add_limit 7d    "$(j '.rate_limits.seven_day.used_percentage')"   "$(j '.rate_limits.seven_day.resets_at')"
+add_limit spend "$(j '.rate_limits.spend_limit.used_percentage')" "$(j '.rate_limits.spend_limit.resets_at')"
+[[ -n "$lims" ]] && line+="${SEP}${lims}"
 ```
 
 ### `thinking` — effort level (with 🤖)
 
+Shows `.effort.level`; on models without effort levels, whether extended
+thinking is `on` or `off`.
+
 ```bash
-thinking=$(j '.effort.level // .thinking.level // .thinking // .output_style.name')
+thinking=$(j '.effort.level // (.thinking | objects | if .enabled then "on" else "off" end) // .output_style.name')
 [[ -z "$thinking" ]] && thinking="default"
 line+="${SEP}🤖 ${C}${thinking}${N}"
 ```
@@ -895,14 +1040,14 @@ if [[ -n "$transcript" && -f "$transcript" ]]; then
   done < <(jq -r '.timestamp // .created_at // .message.created_at // empty' "$transcript" 2>/dev/null)
 fi
 wall_s=$(( last > 0 && first > 0 ? last - first : 0 ))
-line+="${SEP}${C}⏱ active ${fmt_dur $active_s}${N}"
+line+="${SEP}${C}⏱ active $(fmt_dur "$active_s")${N}"
 ```
 
 ### `time-wall` — total session span (first → last message)
 
 ```bash
 # requires the same setup as time-active above
-line+="${SEP}${C}⏱ wall ${fmt_dur $wall_s}${N}"
+line+="${SEP}${C}⏱ wall $(fmt_dur "$wall_s")${N}"
 ```
 
 ### `turns` — number of message pairs
@@ -933,83 +1078,155 @@ level=$(awk -v c="$cost" 'BEGIN { printf "%d", c+1 }')
 line+="${SEP}${M}LV ${level}${N}"
 ```
 
-### `mood-icon` — emoji that changes with context %
+### `mood-icon` — emoji that changes as compaction gets closer
 
 ```bash
-if   (( ctx_pct < 30 )); then mood="☀"
-elif (( ctx_pct < 60 )); then mood="⛅"
-elif (( ctx_pct < 80 )); then mood="🌧"
+if   (( ctx_load < 30 )); then mood="☀"
+elif (( ctx_load < 60 )); then mood="⛅"
+elif (( ctx_load < 80 )); then mood="🌧"
 else                          mood="⛈"
 fi
 line+="${SEP}${mood}"
 ```
 
-### `lines` — added / removed line counts (`+156 −23`)
+### `lines` — diff churn `+added −removed` (green plus, red minus)
+
+Reads `.cost.total_lines_added` / `.total_lines_removed`. Hidden when both
+fields are absent or both are zero.
 
 ```bash
-ladd=$(j '.cost.total_lines_added'); lrem=$(j '.cost.total_lines_removed')
-if [[ -n "$ladd" || -n "$lrem" ]] && (( ${ladd:-0} + ${lrem:-0} > 0 )); then
-  line+="${SEP}${GR}+${ladd:-0}${N} ${R}−${lrem:-0}${N}"
+add=$(j '.cost.total_lines_added'); rem=$(j '.cost.total_lines_removed')
+add=${add%.*}; rem=${rem%.*}; add=${add:-0}; rem=${rem:-0}
+if (( add != 0 || rem != 0 )); then
+  line+="${SEP}${GR}+${add}${N} ${R}−${rem}${N}"
 fi
 ```
 
-### `pr` — pull-request number + review state (icon by state)
+### `pr` — pull-request number + review state (`✅`/`❌`/`⏳`)
+
+Reads `.pr.number` + `.pr.review_state`. Icon by state: `approved` → ✅,
+`changes_requested` → ❌, anything else → ⏳. Number bright, state muted.
+Hidden when there's no PR number.
 
 ```bash
-pr_num=$(j '.pr.number'); pr_state=$(j '.pr.review_state')
+pr_num=$(j '.pr.number')
 if [[ -n "$pr_num" ]]; then
-  case "$pr_state" in
+  pr_st=$(j '.pr.review_state')
+  case "$pr_st" in
     approved)          pr_icon="✅" ;;
     changes_requested) pr_icon="❌" ;;
     *)                 pr_icon="⏳" ;;
   esac
-  line+="${SEP}${pr_icon} ${B}PR #${pr_num}${N} ${D}${pr_state}${N}"
+  line+="${SEP}${pr_icon} ${B}PR #${pr_num}${N}"
+  [[ -n "$pr_st" ]] && line+=" ${D}${pr_st}${N}"
 fi
 ```
 
 ### `worktree` — git worktree name (`⧉ <name>`)
 
-```bash
-wt=$(j '.worktree.name'); [[ -z "$wt" ]] && wt=$(j '.workspace.git_worktree')
-[[ -n "$wt" ]] && line+="${SEP}${B}⧉ ${wt}${N}"
-```
-
-### `vim` — current vim mode (`-- NORMAL --`)
+Reads `.worktree.name`, falling back to `.workspace.git_worktree`. Hidden
+when neither is present.
 
 ```bash
-vmode=$(j '.vim.mode')
-[[ -n "$vmode" ]] && line+="${SEP}${Y}-- ${vmode} --${N}"
+wt=$(j '.worktree.name // .workspace.git_worktree')
+if [[ -n "$wt" ]]; then
+  line+="${SEP}${B}⧉ ${wt}${N}"
+fi
 ```
 
-### `agent` — active agent name (`⚙ <name>`)
+### `vim` — vim editing mode (`-- NORMAL --`)
+
+Reads `.vim.mode` and upper-cases it, vim-style. Hidden when absent.
 
 ```bash
-agent=$(j '.agent.name')
-[[ -n "$agent" ]] && line+="${SEP}${M}⚙ ${agent}${N}"
+vim_mode=$(j '.vim.mode')
+if [[ -n "$vim_mode" ]]; then
+  vim_up=$(printf '%s' "$vim_mode" | tr '[:lower:]' '[:upper:]')
+  line+="${SEP}${Y}-- ${vim_up} --${N}"
+fi
 ```
 
-### `repo` — repository owner / name (`owner/name`)
+### `agent` — active subagent name (`⚙ <name>`)
+
+Reads `.agent.name`, rendered in magenta. Hidden when absent.
+
+```bash
+agent_name=$(j '.agent.name')
+if [[ -n "$agent_name" ]]; then
+  line+="${SEP}${M}⚙ ${agent_name}${N}"
+fi
+```
+
+### `repo` — `owner/name` of the workspace repo (owner muted, name bright)
+
+Reads `.workspace.repo.owner` + `.workspace.repo.name`. Hidden when both are
+absent; degrades gracefully to whichever single part is present.
 
 ```bash
 repo_owner=$(j '.workspace.repo.owner'); repo_name=$(j '.workspace.repo.name')
 if [[ -n "$repo_owner" || -n "$repo_name" ]]; then
-  line+="${SEP}${D}${repo_owner}${N}${D}/${N}${B}${repo_name}${N}"
+  if [[ -n "$repo_owner" && -n "$repo_name" ]]; then
+    line+="${SEP}${D}${repo_owner}${N}${D}/${N}${B}${repo_name}${N}"
+  elif [[ -n "$repo_name" ]]; then
+    line+="${SEP}${B}${repo_name}${N}"
+  else
+    line+="${SEP}${D}${repo_owner}${N}"
+  fi
 fi
 ```
 
-### `api-time` — total API duration (`⚡ api <dur>`)
+### `api-time` — cumulative API time (`⚡ api <dur>`)
+
+Reads `.cost.total_api_duration_ms`. Under 60 s shows `X.Xs` (awk `%.1f`,
+relying on the header's global `LC_NUMERIC=C` for the decimal dot); 60 s and
+over uses `fmt_dur` on whole seconds (define it from the `time-active` block,
+or use the equivalent `format_duration`). Hidden when the field is absent or
+non-numeric.
 
 ```bash
 api_ms=$(j '.cost.total_api_duration_ms')
-if [[ -n "$api_ms" ]]; then
-  api_s=$(( api_ms / 1000 ))
-  if (( api_s < 60 )); then
-    api_dur=$(awk -v ms="$api_ms" 'BEGIN { printf "%.1fs", ms/1000 }')
+if [[ -n "$api_ms" && "$api_ms" =~ ^[0-9]+([.][0-9]+)?$ ]]; then
+  if awk -v m="$api_ms" 'BEGIN { exit !(m < 60000) }'; then
+    api_dur=$(awk -v m="$api_ms" 'BEGIN { printf "%.1fs", m/1000 }')
   else
+    api_s=$(awk -v m="$api_ms" 'BEGIN { printf "%d", m/1000 }')
     api_dur=$(fmt_dur "$api_s")
   fi
   line+="${SEP}${C}⚡ api ${api_dur}${N}"
 fi
+```
+
+### `cache` — prompt-cache hit ratio (`cache 91%`)
+
+Reads `.prompt_cache.hit_ratio`: how much of the session's input was served
+from the prompt cache. Adds `cold` once the cached prefix has expired
+(`.prompt_cache.warm` is `false`) — the next message re-caches it. Hidden until
+the first response. Requires Claude Code 2.1.251+.
+
+```bash
+hit=$(j '.prompt_cache.hit_ratio | numbers | . * 100 + 0.5 | floor')
+if [[ -n "$hit" ]]; then
+  line+="${SEP}${CD}cache ${C}${hit}${CD}%${N}"
+  [[ "$(j 'if .prompt_cache.warm == false then "cold" else "" end')" == cold ]] && line+=" ${B}cold${N}"
+fi
+```
+
+### `session` — session name (`“my session”`)
+
+Reads `.session_name` — the name you set with `/rename` or `--name`, otherwise
+the AI-generated title — cut to 32 characters. Hidden while there is none.
+
+```bash
+sess_name=$(j '.session_name | strings | gsub("[[:cntrl:]]"; " ") | if length > 32 then .[:31] + "…" else . end')
+[[ -n "$sess_name" ]] && line+="${SEP}${D}“${sess_name}”${N}"
+```
+
+### `fast` — fast-mode marker (`↯ fast`)
+
+Reads `.fast_mode`. Hidden while fast mode is off.
+
+```bash
+[[ "$(j '.fast_mode')" == true ]] && line+="${SEP}${Y}↯ fast${N}"
 ```
 
 ---
@@ -1026,7 +1243,7 @@ printf '%s\n' "$line"
 
 ## Worked example — build a developer-friendly compact line
 
-Goal: `Opus 4.7 · 12% █▌░░░░░░░░ · ⎇ main ✚3 · 0.42$`
+Goal: `Opus 5.6 · 12% █▌░░░░░░░░ · ⎇ main ✚3 · 0.42$`
 
 1. Style: `compact` (dot separator)
 2. Blocks (in order): `model`, `context-pct`, `context-bar`, `git`, `cost`
@@ -1039,6 +1256,11 @@ Final script:
 # style: compact; blocks: model · context-pct + context-bar · git · cost
 
 set -uo pipefail
+
+# Force C numeric formatting (decimal dot) regardless of the user's locale.
+unset LC_ALL
+export LC_NUMERIC=C
+
 input=$(cat)
 
 # ── style: compact ───────────────────────────────────────────────────
@@ -1057,21 +1279,13 @@ model_name="${model_disp:-${model_id:-Claude}}"; model_name="${model_name// cont
 cwd=$(j '.workspace.current_dir'); [[ -z "$cwd" ]] && cwd="$PWD"
 cost=$(j '.cost.total_cost_usd'); cost=${cost:-0}
 cost_fmt=$(awk -v c="$cost" 'BEGIN { printf "%.2f", c+0 }')
-transcript=$(j '.transcript_path')
-exceeds_200k=$(j '.exceeds_200k_tokens')
-[[ "$model_id" == *"[1m]"* || "$model_disp" == *"1M"* || "$exceeds_200k" == "true" ]] \
-  && ctx_max=1000000 || ctx_max=200000
-in_tok=0; cr=0; cc=0
-if [[ -n "$transcript" && -f "$transcript" ]]; then
-  last=$(grep '"usage"' "$transcript" 2>/dev/null | tail -1)
-  if [[ -n "$last" ]]; then
-    in_tok=$(jq -r '.message.usage.input_tokens // 0'                <<<"$last" 2>/dev/null || echo 0)
-    cr=$(jq     -r '.message.usage.cache_read_input_tokens // 0'     <<<"$last" 2>/dev/null || echo 0)
-    cc=$(jq     -r '.message.usage.cache_creation_input_tokens // 0' <<<"$last" 2>/dev/null || echo 0)
-  fi
-fi
-ctx_used=$(( in_tok + cr + cc ))
-ctx_pct=$(awk -v u="$ctx_used" -v m="$ctx_max" 'BEGIN { if (m>0) printf "%d", u*100/m; else print 0 }')
+# context: share of the model's full window (see Step 2 for the old-version fallback)
+IFS=$'\t' read -r ctx_max ctx_used < <(jq -r '.context_window // {}
+  | [ (.context_window_size // 200000),
+      ((.current_usage // {}) | (.input_tokens // 0) + (.cache_read_input_tokens // 0)
+                                + (.cache_creation_input_tokens // 0)) ]
+  | @tsv' 2>/dev/null <<<"$input")
+ctx_pct=$(awk -v u="$ctx_used" -v m="$ctx_max" 'BEGIN { printf "%d", u*100/m + 0.5 }')
 
 line=""
 
@@ -1110,7 +1324,7 @@ printf '%s\n' "$line"
 ## See also
 
 - [`statusline.sh`](statusline.sh) — full reference implementation
-- [`examples/`](examples/) — 40 standalone scripts (20 classic themes × 2); all 82 themes available via the bundle
+- [`examples/`](examples/) — 164 ready-made variants (82 detailed + 82 compact)
 - [`screenshots/`](screenshots/) — pre-rendered ANSI previews
 - [`README.md`](README.md) — main project documentation
 
@@ -1122,20 +1336,27 @@ contact: **amazopic@gmail.com**.
 
 ---
 
-# Examples — 164 ready-made status line variants
+# Examples — 20 classic themes as standalone scripts
 
-Each theme ships in **two variants**:
+This folder holds **standalone scripts for the 20 classic themes** —
+ready to read, copy, and hack on. Each theme ships in **two variants**
+(20 × 2 = **40 scripts**):
 
 - **Detailed** — full feature set (model, context, cost, tokens, git, time, theme accents, …)
 - **Compact** — minimal three-segment layout: `model · context % + bar · git branch`
 
 Both are **standalone** — copy any one to `~/.claude/status-line.sh`,
-`chmod +x`, and you're done.
+`chmod +x`, and you're done. These are kept as plain, self-contained
+files so you can study or fork a single theme without the bundle.
 
-> 💡 **One-file alternative**: see [`../statusline-bundle.sh`](../statusline-bundle.sh) —
-> all 82 themes + all blocks + a CLI configurator (`use`, `custom`,
-> `preview`, `list`) in a single script. Pair with [`../commands/statusline.md`](../commands/statusline.md)
-> for a `/statusline` Claude Code slash command.
+> 💡 **Want all 82 themes?** The other 62 themes live in the all-in-one
+> [`../statusline-bundle.sh`](../statusline-bundle.sh) (82 themes ×
+> detailed/compact = 164 variants) — preview any of them with
+> `~/.claude/status-line.sh preview <theme>`, or browse the full gallery
+> on the project site. The bundle also adds all blocks and a CLI
+> configurator (`use`, `custom`, `preview`, `list`). Pair with
+> [`../commands/statusline.md`](../commands/statusline.md) for a
+> `/statusline` Claude Code slash command.
 
 > Want to see them in your terminal first? Browse [`../screenshots/`](../screenshots/).
 > Want to assemble your own from scratch? See [`../BLOCKS.md`](../BLOCKS.md).
@@ -1208,8 +1429,11 @@ Restart Claude Code (or `/config` reload).
 
 ## See them all in your terminal
 
-The `../screenshots/` folder has pre-rendered ANSI captures of every
-variant (82 themes × 2 = 164 specimens + the main reference). To browse the whole gallery:
+The `../screenshots/` folder has pre-rendered ANSI captures of the
+classic-theme variants shown here (20 themes × 2 = 40 specimens + the
+main reference). For the full 82-theme gallery, use
+`~/.claude/status-line.sh preview <theme>` or the project site. To browse
+the captures in this repo:
 
 ```bash
 for f in screenshots/*.ansi; do
@@ -1225,9 +1449,10 @@ status line.
 ## Build your own from blocks
 
 Don't see a layout you want? See [`../BLOCKS.md`](../BLOCKS.md) — a
-catalog of 26 named blocks (model, context-bar, cost, tokens, git,
-time, thinking, lines, pr, worktree, vim, agent, repo, api-time, …)
-that you can paste into a script in any order to build a custom line.
+catalog of 30 named blocks (model, context-bar, cost, tokens, git,
+time, thinking, …), plus 1 context-bar style variant
+(context-bar-quadrant), that you can paste into a script in any order to
+build a custom line.
 
 ## About `statusline-time.sh` (human-hours tracker)
 

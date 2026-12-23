@@ -1,6 +1,6 @@
 # 🛰️ Claude Code Status Line — 82 temi, blocchi configurabili, CLI
 
-> Una status line raffinata e personalizzabile per Claude Code — barra del contesto, limiti, costi, modello e altro — tutto in una singola riga colorata. 82 temi e una libreria di 26 blocchi per comporre la tua.
+> Una status line raffinata e personalizzabile per Claude Code — barra del contesto, limiti, costi, modello e altro — tutto in una singola riga colorata. 82 temi e una libreria di 30 blocchi per comporre la tua.
 
 [![License: Source-Available](https://img.shields.io/badge/license-Source--Available-orange.svg)](LICENSE)
 [![Variants: 164](https://img.shields.io/badge/variants-164-brightgreen.svg)](#)
@@ -11,7 +11,7 @@
 **Lingue:** [English](README.md) · [Русский](README.ru.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Українська](README.uk.md) · [Slovenščina](README.sl.md) · Italiano · [Español](README.es.md) · [中文](README.zh.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [العربية](README.ar.md) · [Português](README.pt.md) · [Türkçe](README.tr.md) · [Bahasa Indonesia](README.id.md) · [Tiếng Việt](README.vi.md) · [हिन्दी](README.hi.md) · [繁體中文](README.zh-tw.md) · [Polski](README.pl.md) · [ไทย](README.th.md) · [עברית](README.he.md) · [বাংলা](README.bn.md) · [اردو](README.ur.md)
 
 ```text
-Opus 4.7 (1M) │ 🚀 12% █▌░░░░░░░░ 121.4K/1000K │ 0.42$ │ ↑0.5K ↓1.2K │ 5h{1h 6m}: 15% 7d{1d 2h}: 4% │ project │ ⎇ main │ tokens: 87 K │ 🤖 xhigh
+Opus 5.6 │ 🚀 12% █▎░░░░░░░░ 121.4K/1000K ♻ 30% │ 0.42$ │ ↑0.5K ↓1.2K │ 5h{1h 6m}: 15% 7d{1d 2h}: 4% │ project │ ⎇ main │ tokens: 87 K │ 🤖 xhigh
 ```
 
 ### ⏳ Reset countdown — pianifica intorno ai tuoi limiti
@@ -365,7 +365,7 @@ Installa claude-code-statusline di amazopic per me. Prima assicurati che jq sia 
 | Tempo sull'attività (active vs wall) | ❌ | ✅ |
 | Livello thinking / effort | ❌ | ✅ |
 | Temi predefiniti | ❌ | ✅ 82 temi × 2 varianti = **164 pronti** |
-| Composizione da blocchi nominati | ❌ | ✅ 26 blocchi, vedi [BLOCKS.md](BLOCKS.md) |
+| Composizione da blocchi nominati | ❌ | ✅ 30 blocchi, vedi [BLOCKS.md](BLOCKS.md) |
 | Configuratore CLI integrato | ❌ | ✅ `statusline-bundle.sh use / custom / list / preview` |
 | Comando slash `/statusline` Claude Code | ❌ | ✅ opzionale, vedi [`commands/`](commands/) |
 | Dipendenze | — | `bash` 4+ e `jq` (no Node, Python, daemon) |
@@ -400,11 +400,11 @@ Copiare `statusline-bundle.sh` in `~/.claude/status-line.sh`, fare `chmod +x`, p
 
 ### Supporta i modelli con contesto 1 M?
 
-Sì. Lo script rileva `[1m]` nel model id e `1M` nel display name, regola il denominatore a 1 000 000 token.
+Sì. La dimensione della finestra arriva direttamente da Claude Code: `Opus 5.6 … 20% ██░░░░░░░░ 196.0K/1000K ♻ 49%`. La percentuale è la quota della finestra completa del modello; `♻ 49%` mostra quanto è vicina la compattazione automatica, che sui modelli 1M scatta di default intorno a 400K token. L'indicatore è nascosto quando i due valori coincidono.
 
 ### Con quali modelli funziona?
 
-Con qualsiasi modello supportato da Claude Code — Opus 4.7, Sonnet 4.6, Haiku 4.5, Opus 4.6, ecc.
+Con qualsiasi modello supportato da Claude Code — Opus 5.6, Sonnet 5.6, Haiku 5.5, Fable 5.2, ecc.
 
 ### Posso personalizzare colori, temi o aggiungere i miei?
 

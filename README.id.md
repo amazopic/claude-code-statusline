@@ -1,6 +1,6 @@
 # 🛰️ Claude Code Status Line — 82 tema, blok yang dapat dikonfigurasi, CLI
 
-> Pengganti langsung untuk status line bawaan **Claude Code**: penggunaan **jendela konteks** secara langsung dengan progress bar yang mulus, **biaya sesi** dalam USD, peringatan **batas penggunaan 5 jam / 7 hari**, **branch git** dengan hitungan dirty / ahead / behind, **pelacakan waktu pengerjaan**, dan **nama model** aktif (dengan indikator `(1M)` untuk varian konteks 1M) — semuanya dalam satu baris Bash yang penuh warna. Hadir dengan **82 tema siap pakai** — pilihan teratas (cyberpunk, hacker, dragonball, naruto, pokemon, ironman, spiderman, einstein, tesla, ferrari), klasik (minimal, developer, muted, mono, hard-worker, time, zen, rainbow, anime, love, cat, christmas, space, retro, fire, ocean, weather, coffee, music, game, pirate), merek mobil (porsche, mercedes, bmw, volvo, ford, chevy, jeep, cadillac, toyota, honda, nissan, hyundai, kia, byd, nio, geely), lebih banyak ilmuwan (newton, curie, darwin, hawking, galileo, feynman, turing, davinci), lebih banyak anime (onepiece, ghibli), lebih banyak Marvel (hulk, thor, captain-america, wolverine, deadpool, blackwidow, strange, wanda), tema OS (macos, windows, linux, ubuntu, arch, debian, fedora, kali, mint, nixos), dan agama-agama dunia (christianity, islam, hinduism, buddhism, judaism, sikhism, shinto) serta **pustaka 26 blok** untuk menyusun status line Anda sendiri. Termasuk konfigurator CLI lengkap dalam satu perintah dan slash command `/statusline` untuk Claude Code.
+> Pengganti langsung untuk status line bawaan **Claude Code**: penggunaan **jendela konteks** secara langsung dengan progress bar yang mulus, **biaya sesi** dalam USD, peringatan **batas penggunaan 5 jam / 7 hari**, **branch git** dengan hitungan dirty / ahead / behind, **pelacakan waktu pengerjaan**, dan **nama model** aktif (dengan indikator `(1M)` untuk varian konteks 1M) — semuanya dalam satu baris Bash yang penuh warna. Hadir dengan **82 tema siap pakai** — pilihan teratas (cyberpunk, hacker, dragonball, naruto, pokemon, ironman, spiderman, einstein, tesla, ferrari), klasik (minimal, developer, muted, mono, hard-worker, time, zen, rainbow, anime, love, cat, christmas, space, retro, fire, ocean, weather, coffee, music, game, pirate), merek mobil (porsche, mercedes, bmw, volvo, ford, chevy, jeep, cadillac, toyota, honda, nissan, hyundai, kia, byd, nio, geely), lebih banyak ilmuwan (newton, curie, darwin, hawking, galileo, feynman, turing, davinci), lebih banyak anime (onepiece, ghibli), lebih banyak Marvel (hulk, thor, captain-america, wolverine, deadpool, blackwidow, strange, wanda), tema OS (macos, windows, linux, ubuntu, arch, debian, fedora, kali, mint, nixos), dan agama-agama dunia (christianity, islam, hinduism, buddhism, judaism, sikhism, shinto) serta **pustaka 30 blok** untuk menyusun status line Anda sendiri. Termasuk konfigurator CLI lengkap dalam satu perintah dan slash command `/statusline` untuk Claude Code.
 
 [![License: Source-Available](https://img.shields.io/badge/license-Source--Available-orange.svg)](LICENSE)
 [![Made for Claude Code](https://img.shields.io/badge/made%20for-Claude%20Code-7c3aed.svg)](https://claude.com/claude-code)
@@ -11,7 +11,7 @@
 **Languages:** [English](README.md) · [Русский](README.ru.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Українська](README.uk.md) · [Slovenščina](README.sl.md) · [Italiano](README.it.md) · [Español](README.es.md) · [中文](README.zh.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [العربية](README.ar.md) · [Português](README.pt.md) · [Türkçe](README.tr.md) · Bahasa Indonesia · [Tiếng Việt](README.vi.md) · [हिन्दी](README.hi.md) · [繁體中文](README.zh-tw.md) · [Polski](README.pl.md) · [ไทย](README.th.md) · [עברית](README.he.md) · [বাংলা](README.bn.md) · [اردو](README.ur.md)
 
 ```text
-Opus 4.7 (1M) │ 🚀 12% █▌░░░░░░░░ 121.4K/1000K │ 0.42$ │ ↑0.5K ↓1.2K │ project │ ⎇ main │ 5h{1h 6m}: 15% 7d{1d 2h}: 4% │ 🤖 xhigh
+Opus 5.6 │ 🚀 12% █▎░░░░░░░░ 121.4K/1000K ♻ 30% │ 0.42$ │ ↑0.5K ↓1.2K │ project │ ⎇ main │ 5h{1h 6m}: 15% 7d{1d 2h}: 4% │ 🤖 xhigh
 ```
 
 > 💡 **Tips pro — Kontrol konteks**: Semakin penuh jendela konteks Anda, semakin **kurang efektif** percakapan Anda dengan Claude — dan semakin **cepat** Anda menghabiskan batas 5 jam / 7 hari Anda. Bersihkan atau `/compact` setiap kali Anda melewati **60%** agar tetap bekerja secara efisien.
@@ -396,7 +396,7 @@ Sunting konstanta di dekat bagian atas `statusline.sh`:
 | **Waktu pengerjaan** (active vs jam dinding) | ❌ | ✅ |
 | Tampilan level **thinking / effort** | ❌ | ✅ |
 | Preset bertema | ❌ | ✅ 82 tema × 2 varian = **164 siap pakai** |
-| Susun dari blok bernama | ❌ | ✅ 26 blok, lihat [BLOCKS.md](BLOCKS.md) |
+| Susun dari blok bernama | ❌ | ✅ 30 blok, lihat [BLOCKS.md](BLOCKS.md) |
 | Konfigurator CLI bawaan | ❌ | ✅ `statusline-bundle.sh use / custom / list / preview` |
 | Slash command `/statusline` Claude Code | ❌ | ✅ opsional, lihat [`commands/`](commands/) |
 | Dependensi eksternal | — | `bash` 4+ dan `jq` (tanpa Node, tanpa Python, tanpa daemon) |
@@ -435,11 +435,11 @@ Salin `statusline-bundle.sh` ke `~/.claude/status-line.sh`, `chmod +x`, lalu ara
 
 ### Apakah mendukung model jendela konteks 1 M?
 
-Ya. Skrip mendeteksi `[1m]` di id model dan `1M` di nama tampilan lalu menyesuaikan penyebut bar menjadi 1.000.000 token. Anda akan melihat `Opus 4.7 (1M) … 12 % █▌░░░░░░░░ 121.4K/1000K`.
+Ya. Ukuran jendela berasal langsung dari Claude Code: `Opus 5.6 … 20% ██░░░░░░░░ 196.0K/1000K ♻ 49%`. Persentase adalah porsi dari jendela penuh model; `♻ 49%` menunjukkan seberapa dekat pemadatan otomatis, yang pada model 1M secara default dimulai di sekitar 400K token. Penanda disembunyikan bila kedua angka sama.
 
 ### Bekerja dengan model apa saja?
 
-Model apa pun yang didukung Claude Code — Opus 4.7, Sonnet 4.6, Haiku 4.5, Opus 4.6, dsb. Skrip membaca `model.display_name` dan `model.id` dari JSON stdin yang disediakan Claude Code; ia tidak meng-hardcode nama model.
+Model apa pun yang didukung Claude Code — Opus 5.6, Sonnet 5.6, Haiku 5.5, Fable 5.2, dsb. Skrip membaca `model.display_name` dan `model.id` dari JSON stdin yang disediakan Claude Code; ia tidak meng-hardcode nama model.
 
 ### Bisakah saya menyesuaikan warna, tema, atau menambahkan milik saya sendiri?
 

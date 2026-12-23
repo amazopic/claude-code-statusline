@@ -82,12 +82,12 @@
 #
 #  ─────────────────────────  BLOCKS  ──────────────────────────
 #
-#  26 blocks total:
+#  30 blocks total:
 #    model · context · context-pct · context-bar · cost · folder
 #    git · git-branch · tokens-msg · tokens-session · limits
 #    thinking · time-active · time-wall · turns · host · cups
 #    level · mood-icon · lines · pr · worktree · vim · agent · repo
-#    api-time
+#    api-time · autocompact · cache · session · fast
 #
 #  The `limits` block shows the 5h / 7d subscription usage meters. When
 #  Claude Code supplies a `resets_at` epoch for a window, a reset countdown
@@ -95,7 +95,9 @@
 #  that always steps down to the next-smaller unit (days+hours under a week,
 #  hours+minutes under a day, plain minutes under an hour, "<1m" at the very
 #  end). A zero second component is dropped: "2d", "3h". With no resets_at
-#  the label stays bare (5h:) for backward compatibility.
+#  the label stays bare (5h:) for backward compatibility. A window Claude Code
+#  does not send is left out; behind a Claude apps gateway the block shows the
+#  spend limit instead ("spend{12d 3h}: 62%").
 #
 #  The newest blocks read fields Claude Code added to the stdin payload:
 #    lines    — .cost.total_lines_added / .total_lines_removed ("+156 −23")
@@ -105,18 +107,32 @@
 #    agent    — .agent.name ("⚙ name")
 #    repo     — .workspace.repo.owner + .name ("owner/name")
 #    api-time — .cost.total_api_duration_ms ("⚡ api 1.2s" / "⚡ api 1m20s")
+#    autocompact — .context_window.used_percentage ("♻ 49%", see below)
+#    cache    — .prompt_cache.hit_ratio + .warm ("cache 91%" / "cache 91% cold")
+#    session  — .session_name ("“my session”")
+#    fast     — .fast_mode ("↯ fast")
 #  Each hides completely when its source data is absent.
 #
-#  ─────────────────────────  PAYLOAD-FIRST CONTEXT  ───────────
+#  ─────────────────────────  CONTEXT: % AND ♻  ─────────────
 #
-#  When Claude Code supplies a `.context_window` object on stdin the renderer
-#  trusts it verbatim — context %, window size, and per-message token counts
-#  come straight from the payload, so NO transcript file is read (fast even
-#  with huge transcripts). Likewise `.context_window.total_input_tokens` +
-#  `.total_output_tokens` feed the session-tokens fallback, and
-#  `.cost.total_duration_ms` feeds the wall-clock time. Older Claude Code
-#  versions that omit these fields fall back to the historical transcript
-#  scan + [1m]/1M/exceeds_200k heuristic with no change in behavior.
+#    Opus 5.6 · 🚗 20% ██░░░░░░░░ 196.0K/1000K ♻ 49%
+#
+#  20%   — how much of the model's full window is in use. Computed from the
+#          token counts, so it always matches the 196.0K/1000K beside it.
+#  ♻ 49% — how close the session is to auto-compaction. Claude Code compacts
+#          at its auto-compact window, which on 1M models defaults to ~400K
+#          (change it with /autocompact). Shown only when it differs from the
+#          first number. Colors, icons and theme moods follow this one.
+#
+#  Source: `.context_window` on stdin — NO transcript file is read (fast even
+#  with huge transcripts). `.used_percentage` is the ♻ number: since Claude
+#  Code 2.1.336 it counts toward the auto-compact window, before that toward
+#  the full window. Older versions without `.context_window` fall back to the
+#  transcript scan + [1m]/1M/exceeds_200k heuristic.
+#
+#  `.cost.total_duration_ms` feeds the wall-clock time. The session token
+#  total is always summed from the transcript: the payload only knows what is
+#  in the context right now.
 #
 # ─────────────────────────────────────────────────────────────────────────
 
@@ -147,7 +163,7 @@ export LC_NUMERIC=C
 # ─────────────────────────  CONFIG  ───────────────────────────────────
 # Calendar versioning: YYYY.MM.DD — bump on every release. Compared by
 # `statusline update` against the upstream copy on GitHub.
-VERSION="2026.07.26.2"
+VERSION="2026.12.22"
 UPSTREAM_URL="https://raw.githubusercontent.com/amazopic/claude-code-statusline/main/statusline-bundle.sh"
 
 CONFIG_FILE="${HOME}/.claude/statusline.conf"
@@ -190,7 +206,8 @@ THEMES=(
 BLOCKS_LIST=(model context context-pct context-bar cost folder
              git git-branch tokens-msg tokens-session limits thinking
              time-active time-wall turns host cups level mood-icon
-             lines pr worktree vim agent repo api-time)
+             lines pr worktree vim agent repo api-time
+             autocompact cache session fast)
 
 is_known_theme() {
   local t="${1%-compact}"
@@ -427,7 +444,7 @@ render_with_fixture() {
   now=$(date +%s)
   r5=$(( now + 3960 ))    # 3960s  → preview shows 5h{1h 6m}
   r7=$(( now + 95040 ))   # 95040s → preview shows 7d{1d 2h}
-  fixture='{"model":{"display_name":"Opus 4.7 (1M context)","id":"claude-opus-4-7[1m]"},"workspace":{"current_dir":"'"$PWD"'"},"cost":{"total_cost_usd":0.42},"transcript_path":"","context_window":{"used_percentage":12,"context_window_size":1000000,"current_usage":{"input_tokens":8400,"output_tokens":1200,"cache_read_input_tokens":96000,"cache_creation_input_tokens":17000}},"rate_limits":{"five_hour":{"used_percentage":15,"resets_at":'"$r5"'},"seven_day":{"used_percentage":4,"resets_at":'"$r7"'}}}'
+  fixture='{"model":{"display_name":"Opus 5.6","id":"claude-opus-5-6"},"workspace":{"current_dir":"'"$PWD"'"},"cost":{"total_cost_usd":0.42},"transcript_path":"","effort":{"level":"high"},"context_window":{"used_percentage":30,"context_window_size":1000000,"current_usage":{"input_tokens":8400,"output_tokens":1200,"cache_read_input_tokens":96000,"cache_creation_input_tokens":17000}},"rate_limits":{"five_hour":{"used_percentage":15,"resets_at":'"$r5"'},"seven_day":{"used_percentage":4,"resets_at":'"$r7"'}}}'
   printf '%s' "$fixture" | render_main
 }
 
@@ -480,6 +497,7 @@ N=$'\e[0m'
 # keeps the expressive emoji defaults.
 THINK_ICON="🤖"   # effort marker in block_thinking
 LIM_WARN="⚠️ "    # over-50% attention marker in the limits blocks
+CMP_ICON="♻"      # auto-compact proximity marker (see parse_input: ctx_cmp)
 
 # ─── Helpers ─────────────────────────────────────────────────────────
 j() { jq -r "$1 // empty" 2>/dev/null <<<"$_INPUT"; }
@@ -663,20 +681,21 @@ parse_input() {
   exceeds_200k=$(j '.exceeds_200k_tokens')
 
   # ── Context window: payload-first ──────────────────────────────────
-  # When Claude Code supplies a .context_window object on stdin we trust it
-  # verbatim — no transcript scan needed (single jq call pulls all 7 fields
-  # via @tsv). Older Claude Code versions omit the object: fall back to the
-  # historical heuristic ([1m]/1M/exceeds_200k → ctx_max) + last-usage grep.
+  # When Claude Code supplies a .context_window object on stdin we take the
+  # window size and token counts from it — no transcript scan needed (single
+  # jq call pulls all 6 fields via @tsv). Older Claude Code versions omit the
+  # object: fall back to the historical heuristic ([1m]/1M/exceeds_200k →
+  # ctx_max) + last-usage grep.
   ctx_window_present=$(j 'if .context_window then "1" else "" end')
   in_tok=0; out_tok=0; cr=0; cc=0
-  ctx_max=""; ctx_pct=""
+  ctx_max=""
+  local cw_size cw_pct=""
 
   if [[ -n "$ctx_window_present" ]]; then
-    local cw_size cw_pct
     IFS=$'\t' read -r cw_size cw_pct in_tok out_tok cr cc < <(
       jq -r '.context_window as $w
              | [ ($w.context_window_size // 0),
-                 ($w.used_percentage // 0),
+                 ($w.used_percentage // "-"),
                  ($w.current_usage.input_tokens // 0),
                  ($w.current_usage.output_tokens // 0),
                  ($w.current_usage.cache_read_input_tokens // 0),
@@ -684,8 +703,8 @@ parse_input() {
              | @tsv' 2>/dev/null <<<"$_INPUT")
     in_tok=${in_tok:-0}; out_tok=${out_tok:-0}; cr=${cr:-0}; cc=${cc:-0}
     ctx_max=${cw_size:-0}; (( ctx_max == 0 )) && ctx_max=200000
-    # used_percentage may be fractional — keep the integer part only.
-    ctx_pct=${cw_pct%%.*}; ctx_pct=${ctx_pct:-0}
+    # May be null (new session, right after /compact) or fractional.
+    cw_pct=${cw_pct%%.*}; [[ "$cw_pct" =~ ^[0-9]+$ ]] || cw_pct=""
   else
     if [[ "$model_id" == *"[1m]"* || "$model_disp" == *"1M"* || "$exceeds_200k" == "true" ]]; then
       ctx_max=1000000
@@ -704,9 +723,24 @@ parse_input() {
   fi
 
   ctx_used=$(( in_tok + cr + cc ))
-  # If the payload didn't carry a percentage, derive it from used/max.
-  if [[ -z "$ctx_pct" ]]; then
-    ctx_pct=$(awk -v u="$ctx_used" -v m="$ctx_max" 'BEGIN { if (m>0) printf "%d", u*100/m; else print 0 }')
+  # Three numbers describe the context, and they are not interchangeable:
+  #   ctx_pct  — share of the model's FULL window. Same base as the used/max
+  #              token pair printed next to it, so the two always agree.
+  #   ctx_cmp  — share of the AUTO-COMPACT window (♻). Since Claude Code
+  #              2.1.336 this is what .used_percentage reports; on 1M models
+  #              that window defaults to ~400K, so 196K reads 49% there while
+  #              it is 20% of the model. Empty when it matches ctx_pct (older
+  #              versions, auto-compact off or set to the full window).
+  #   ctx_load — the higher of the two; drives colors, icons and theme moods,
+  #              so warnings fire before compaction, not at 70% of a 1M window
+  #              the session never gets to fill.
+  ctx_pct=$(awk -v u="$ctx_used" -v m="$ctx_max" 'BEGIN { p = m>0 ? int(u*100/m + 0.5) : 0; print (p>100 ? 100 : p) }')
+  # A sparse payload may carry the percentage without any token counts.
+  (( ctx_used == 0 )) && [[ -n "$cw_pct" ]] && ctx_pct=$cw_pct
+  ctx_cmp=""; ctx_load=$ctx_pct
+  # A 1-point gap is rounding, not a different window.
+  if [[ -n "$cw_pct" ]] && (( cw_pct > ctx_pct + 1 )); then
+    ctx_cmp=$cw_pct; ctx_load=$cw_pct
   fi
   ctx_used_k=$(awk -v v="$ctx_used" 'BEGIN { printf "%.1f", v/1000 }')
   ctx_max_k=$(awk  -v v="$ctx_max"  'BEGIN { printf "%d",   v/1000 }')
@@ -717,7 +751,8 @@ parse_input() {
          || git -C "$cwd" rev-parse --short HEAD 2>/dev/null)
   fi
 
-  thinking=$(j '.effort.level // .thinking.level // .thinking // .output_style.name')
+  # .thinking is an object ({"enabled":true}) in current versions — never print it raw.
+  thinking=$(j '.effort.level // .thinking.level? // (.thinking | if type=="object" then (if .enabled then "on" else "off" end) else . end) // .output_style.name')
   [[ -z "$thinking" ]] && thinking="default"
 }
 
@@ -727,18 +762,26 @@ pct_color()     { local p=${1%.*}; [[ -z "$p" ]] && p=0
 pct_color_dim() { local p=${1%.*}; [[ -z "$p" ]] && p=0
   if (( p < 50 )); then printf '%s' "$GRD"; elif (( p < 70 )); then printf '%s' "$YD"; else printf '%s' "$RU"; fi; }
 
+# Auto-compact proximity: " ♻ 49%". Prints nothing when it would only repeat
+# the context percentage. $1 overrides the leading space.
+_cmp_mark() {
+  [[ -z "$ctx_cmp" ]] && return
+  line+="${1- }$(pct_color "$ctx_cmp")${CMP_ICON} ${ctx_cmp}$(pct_color_dim "$ctx_cmp")%${N}"
+}
+
 # ═════════════════════════════════════════════════════════════════════
 #                       BLOCK LIBRARY (custom mode)
 # ═════════════════════════════════════════════════════════════════════
 SEP=" ${D}·${N} "
 
 block_model()       { line+="${G}${model_name}${N}"; }
-block_context_pct() { local cc=$(pct_color "$ctx_pct") cd=$(pct_color_dim "$ctx_pct")
+block_context_pct() { local cc=$(pct_color "$ctx_load") cd=$(pct_color_dim "$ctx_load")
                       line+="${cc}${ctx_pct}${cd}%${N}"; }
-block_context_bar() { local cc=$(pct_color "$ctx_pct")
+block_context_bar() { local cc=$(pct_color "$ctx_load")
                       line+="${cc}$(bar_vertical "$ctx_pct")${N}"; }
-block_context()     { local cc=$(pct_color "$ctx_pct") cd=$(pct_color_dim "$ctx_pct")
-                      line+="${cc}${ctx_pct}${cd}% ${cc}$(bar_vertical "$ctx_pct") ${ctx_used_k}${cd}K${D}/${cc}${ctx_max_k}${cd}K${N}"; }
+block_context()     { local cc=$(pct_color "$ctx_load") cd=$(pct_color_dim "$ctx_load")
+                      line+="${cc}${ctx_pct}${cd}% ${cc}$(bar_vertical "$ctx_pct") ${ctx_used_k}${cd}K${D}/${cc}${ctx_max_k}${cd}K${N}"
+                      _cmp_mark; }
 block_cost()        { line+="${G}${cost_fmt}${GD}\$${N}"; }
 block_folder()      { line+="${B}$(basename "$cwd")${N}"; }
 block_git_branch()  { [[ -n "$br" ]] && line+="${B}⎇ ${br}${N}"; }
@@ -762,22 +805,22 @@ block_tokens_msg()  { local ok ik
   ok=$(awk -v v="$out_tok" 'BEGIN { printf "%.1f", v/1000 }')
   ik=$(awk -v v="$ctx_used" 'BEGIN { printf "%.1f", v/1000 }')
   line+="${CD}↑${C}${ok}${CD}K ${CD}↓${C}${ik}${CD}K${N}"; }
-# Session token total — payload-first. When .context_window carries the
-# running totals (total_input_tokens / total_output_tokens) we sum those and
-# skip the transcript entirely; otherwise we scan the transcript usage lines.
+# Session token total — summed from the transcript. The payload cannot supply
+# it: .context_window.total_input_tokens / total_output_tokens describe what is
+# in the context right now, not what the session has spent. Claude Code writes
+# one transcript line per content block and repeats the same usage on each, so
+# lines are de-duplicated by message id (a plain sum counts them twice or more).
 _session_tokens() {
-  if [[ -n "${ctx_window_present:-}" ]]; then
-    jq -r '(.context_window.total_input_tokens // 0)
-           + (.context_window.total_output_tokens // 0)' 2>/dev/null <<<"$_INPUT"
-    return
-  fi
   local total=0
   if [[ -n "${transcript:-}" && -f "$transcript" ]]; then
     total=$(grep '"usage"' "$transcript" 2>/dev/null \
-      | jq -s '[.[] | select(.message.usage) | .message.usage
-               | ((.input_tokens // 0) + (.output_tokens // 0)
-                  + (.cache_creation_input_tokens // 0)
-                  + (.cache_read_input_tokens // 0))] | add // 0' 2>/dev/null)
+      | jq -Rn 'reduce (inputs | fromjson? | select(.message.usage?)) as $m ({n: 0, by: {}};
+                  .n += 1
+                  | .by[$m.message.id // $m.uuid // "line-\(.n)"] = ($m.message.usage
+                      | (.input_tokens // 0) + (.output_tokens // 0)
+                        + (.cache_creation_input_tokens // 0)
+                        + (.cache_read_input_tokens // 0)))
+                | [.by[]] | add // 0' 2>/dev/null)
   fi
   printf '%s' "${total:-0}"
 }
@@ -788,28 +831,18 @@ block_tokens_session() {
   line+="${GRD}tokens: ${C}$(fmt_thin "$k")${CD}K${N}"
 }
 block_limits()      {
-  local l5 l7 w5 w7 r5 r7 t5 t7 b5 b7
-  l5=$(j '.rate_limits.five_hour.used_percentage // .rate_limits.session.percent_used'); l5=${l5%.*}
-  l7=$(j '.rate_limits.seven_day.used_percentage // .rate_limits.weekly.percent_used'); l7=${l7%.*}
-  if [[ -z "$l5" && -z "$l7" ]]; then
-    # API mode — payload carries no subscription limits; fall back to tokens.
-    block_tokens_session
-    return
-  fi
-  r5=$(j '.rate_limits.five_hour.resets_at'); t5=$(_lim_eta "$r5"); b5=""; [[ -n "$t5" ]] && b5="{$t5}"
-  r7=$(j '.rate_limits.seven_day.resets_at'); t7=$(_lim_eta "$r7"); b7=""; [[ -n "$t7" ]] && b7="{$t7}"
-  w5=""; (( ${l5:-0} > 50 )) && w5="$LIM_WARN"
-  w7=""; (( ${l7:-0} > 50 )) && w7="$LIM_WARN"
-  line+="${GRD}5h${b5}:${N} ${w5}${GR}${l5:-—}${GRD}%${N} ${GRD}7d${b7}:${N} ${w7}${GR}${l7:-—}${GRD}%${N}"
+  _limits
+  # API mode — payload carries no subscription limits; fall back to tokens.
+  if [[ -n "$lims" ]]; then line+="$lims"; else block_tokens_session; fi
 }
 block_thinking()    { line+="${THINK_ICON} ${C}${thinking}${N}"; }
 block_host()        { line+="${C}$(hostname -s 2>/dev/null || echo localhost)${N}"; }
 block_cups()        { local n; n=$(awk -v c="$cost" 'BEGIN { printf "%d", c*4 }'); line+="☕ ${G}${n}${N}"; }
 block_level()       { local l; l=$(awk -v c="$cost" 'BEGIN { printf "%d", c+1 }'); line+="${M}LV ${l}${N}"; }
 block_mood_icon()   { local m
-  if   (( ctx_pct < 30 )); then m="☀"
-  elif (( ctx_pct < 60 )); then m="⛅"
-  elif (( ctx_pct < 80 )); then m="🌧"
+  if   (( ctx_load < 30 )); then m="☀"
+  elif (( ctx_load < 60 )); then m="⛅"
+  elif (( ctx_load < 80 )); then m="🌧"
   else                          m="⛈"
   fi
   line+="$m"; }
@@ -943,6 +976,28 @@ block_api_time()    {
   line+="${C}⚡ api ${dur}${N}"
 }
 
+# autocompact — how full the auto-compact window is → "♻ 49%". Already part of
+# `context`; add it next to `context-pct` / `context-bar`. Hidden when it would
+# repeat the context percentage.
+block_autocompact() { _cmp_mark ""; }
+# cache — .prompt_cache.hit_ratio → "cache 91%", plus "cold" once the cached
+# prefix has expired (the next message has to re-cache it).
+block_cache()       {
+  local h
+  h=$(j '.prompt_cache.hit_ratio | numbers | . * 100 + 0.5 | floor'); [[ -z "$h" ]] && return
+  line+="${CD}cache ${C}${h}${CD}%${N}"
+  [[ "$(j 'if .prompt_cache.warm == false then "cold" else "" end')" == cold ]] && line+=" ${B}cold${N}"
+}
+# session — .session_name (custom or AI-generated title), cut to 32 characters.
+block_session()     {
+  local n
+  n=$(j '.session_name | strings | gsub("[[:cntrl:]]"; " ") | if length > 32 then .[:31] + "…" else . end')
+  [[ -z "$n" ]] && return
+  line+="${WD}“${n}”${N}"
+}
+# fast — .fast_mode → "↯ fast". Hidden while fast mode is off.
+block_fast()        { [[ "$(j '.fast_mode')" == true ]] && line+="${Y}↯ fast${N}"; }
+
 # Block dispatcher (turns "context-bar" into block_context_bar)
 call_block() {
   local b="block_${1//-/_}"
@@ -997,25 +1052,31 @@ _lim_eta() {
   fi
 }
 
+# One usage meter → appended to $lims as "5h{1h 6m}: 15%".
+#   $1 = label, $2 = used %, $3 = resets_at. Nothing is added without a used %:
+# Claude Code sends each window independently and drops it once it has reset.
+_lim_meter() {
+  local v="${2%.*}" t b="" w=""
+  [[ -z "$v" ]] && return
+  t=$(_lim_eta "$3"); [[ -n "$t" ]] && b="{$t}"
+  (( v > 50 )) && w="$LIM_WARN"
+  lims+="${lims:+ }${GRD}${1}${b}:${N} ${w}${GR}${v}${GRD}%${N}"
+}
+# Collect every meter the payload carries into $lims (empty in API mode).
+# spend_limit is sent behind a Claude apps gateway instead of 5h / 7d.
+_limits() {
+  lims=""
+  _lim_meter 5h    "$(j '.rate_limits.five_hour.used_percentage // .rate_limits.session.percent_used')" "$(j '.rate_limits.five_hour.resets_at')"
+  _lim_meter 7d    "$(j '.rate_limits.seven_day.used_percentage // .rate_limits.weekly.percent_used')"  "$(j '.rate_limits.seven_day.resets_at')"
+  _lim_meter spend "$(j '.rate_limits.spend_limit.used_percentage')" "$(j '.rate_limits.spend_limit.resets_at')"
+}
+
 _lim_default() {
-  local l5 l7 w5 w7 r5 r7 t5 t7 b5 b7
-  l5=$(j '.rate_limits.five_hour.used_percentage // .rate_limits.session.percent_used'); l5=${l5%.*}
-  l7=$(j '.rate_limits.seven_day.used_percentage // .rate_limits.weekly.percent_used'); l7=${l7%.*}
-  if [[ -z "$l5" && -z "$l7" ]]; then
-    # API mode (no subscription limits in payload) — show session tokens.
-    # _session_tokens is payload-first (.context_window totals) with a
-    # transcript-scan fallback for older Claude Code versions.
-    local total
-    total=$(_session_tokens)
-    local k=$(( ${total:-0} / 1000 ))
-    line+="${SEP}${GRD}tokens: ${GR}$(fmt_thin "$k")${GRD}K${N}"
-    return
-  fi
-  r5=$(j '.rate_limits.five_hour.resets_at'); t5=$(_lim_eta "$r5"); b5=""; [[ -n "$t5" ]] && b5="{$t5}"
-  r7=$(j '.rate_limits.seven_day.resets_at'); t7=$(_lim_eta "$r7"); b7=""; [[ -n "$t7" ]] && b7="{$t7}"
-  w5=""; (( ${l5:-0} > 50 )) && w5="$LIM_WARN"
-  w7=""; (( ${l7:-0} > 50 )) && w7="$LIM_WARN"
-  line+="${SEP}${GRD}5h${b5}:${N} ${w5}${GR}${l5:-—}${GRD}%${N} ${GRD}7d${b7}:${N} ${w7}${GR}${l7:-—}${GRD}%${N}"
+  _limits
+  if [[ -n "$lims" ]]; then line+="${SEP}${lims}"; return; fi
+  # API mode (no subscription limits in payload) — show session tokens.
+  local total; total=$(_session_tokens)
+  line+="${SEP}${GRD}tokens: ${GR}$(fmt_thin "$(( ${total:-0} / 1000 ))")${GRD}K${N}"
 }
 
 # Extended tail — used by every detailed theme except `minimal`. Renders the
@@ -1025,6 +1086,7 @@ _lim_default() {
 # guarantees the same INFO blocks appear in every theme so users get a
 # consistent dashboard regardless of which theme they pick.
 _ext_tail() {
+  _cmp_mark "$SEP"
   line+="${SEP}"; block_tokens_msg
   line+="${SEP}${B}$(basename "$cwd")${N}"
   line+="${SEP}"; if [[ -n "$br" ]]; then block_git; else line+="${RD}no git${N}"; fi
@@ -1033,8 +1095,10 @@ _ext_tail() {
 }
 
 render_minimal() {
-  local cc=$(pct_color "$ctx_pct") cd=$(pct_color_dim "$ctx_pct")
-  line="${G}${model_name}${N}${SEP}${cc}${ctx_pct}${cd}% ${cc}$(bar_vertical "$ctx_pct")${N}${SEP}${G}${cost_fmt}${GD}\$${N}"
+  local cc=$(pct_color "$ctx_load") cd=$(pct_color_dim "$ctx_load")
+  line="${G}${model_name}${N}${SEP}${cc}${ctx_pct}${cd}% ${cc}$(bar_vertical "$ctx_pct")${N}"
+  _cmp_mark
+  line+="${SEP}${G}${cost_fmt}${GD}\$${N}"
   _lim_default
 }
 
@@ -1048,14 +1112,15 @@ render_minimal() {
 _dev_body() {
   local i1=$1 i2=$2 i3=$3 i4=$4 ic="${5:-}"
   local cc cd icn
-  cc=$(pct_color "$ctx_pct"); cd=$(pct_color_dim "$ctx_pct")
-  if   (( ctx_pct < 40 )); then icn="$i1"
-  elif (( ctx_pct < 50 )); then icn="$i2"
-  elif (( ctx_pct < 70 )); then icn="$i3"
+  cc=$(pct_color "$ctx_load"); cd=$(pct_color_dim "$ctx_load")
+  if   (( ctx_load < 40 )); then icn="$i1"
+  elif (( ctx_load < 50 )); then icn="$i2"
+  elif (( ctx_load < 70 )); then icn="$i3"
   else                          icn="$i4"
   fi
   line="${G}${model_name}${N}"
   line+="${SEP}${ic}${icn} ${cc}${ctx_pct}${cd}% ${cc}$(bar_vertical "$ctx_pct") ${ctx_used_k}${cd}K${D}/${cc}${ctx_max_k}${cd}K${N}"
+  _cmp_mark
   line+="${SEP}${G}${cost_fmt}${GD}\$${N}"
   line+="${SEP}"; block_tokens_msg
   line+="${SEP}${B}$(basename "$cwd")${N}"
@@ -1103,15 +1168,16 @@ render_mono() {
 # gold-highlighted effort / output-style indicator, the session's accepted LOC,
 # and the session cost at the end. Drops only the per-message token block.
 render_hard_worker() {
-  local cc=$(pct_color "$ctx_pct") cd=$(pct_color_dim "$ctx_pct")
+  local cc=$(pct_color "$ctx_load") cd=$(pct_color_dim "$ctx_load")
   local icn
-  if   (( ctx_pct < 40 )); then icn="🚀"
-  elif (( ctx_pct < 50 )); then icn="🚗"
-  elif (( ctx_pct < 70 )); then icn="⚠️"
+  if   (( ctx_load < 40 )); then icn="🚀"
+  elif (( ctx_load < 50 )); then icn="🚗"
+  elif (( ctx_load < 70 )); then icn="⚠️"
   else                          icn="🔥"
   fi
   line="${G}${model_name}${N}"
   line+="${SEP}${icn} ${cc}${ctx_pct}${cd}% ${cc}$(bar_vertical "$ctx_pct") ${ctx_used_k}${cd}K${D}/${cc}${ctx_max_k}${cd}K${N}"
+  _cmp_mark
   line+="${SEP}${B}$(basename "$cwd")${N}"
   _hw_git
   _lim_default
@@ -1165,7 +1231,7 @@ _hw_lines() {
 
 render_time() {
   _compute_time
-  local cc=$(pct_color "$ctx_pct")
+  local cc=$(pct_color "$ctx_load")
   line="${G}${model_name}${N}${SEP}${cc}${ctx_pct}%${N} ${cc}$(bar_vertical "$ctx_pct")${N}"
   line+="${SEP}${C}⏱ ${M}active ${C}$(format_duration "$active_s")${D}/${M}wall ${C}$(format_duration "$wall_s")${N}"
   line+="${SEP}${B}${turns}${D} turns${N}${SEP}${G}${cost_fmt}${GD}\$${N}"
@@ -1174,6 +1240,7 @@ render_time() {
 
 render_zen() {
   local name=$(printf '%s' "$model_name" | tr '[:upper:]' '[:lower:]')
+  local CMP_ICON="cmp"   # zen stays plain ASCII
   line="${name}  ${ctx_pct}%  $(bar_ascii "$ctx_pct")  \$${cost_fmt}"
   _ext_tail
 }
@@ -1185,9 +1252,9 @@ render_rainbow() {
 
 render_anime() {
   local face
-  if   (( ctx_pct < 30 )); then face='(◕‿◕)'
-  elif (( ctx_pct < 60 )); then face='(´｡• ω •｡`)'
-  elif (( ctx_pct < 85 )); then face='(>﹏<)'
+  if   (( ctx_load < 30 )); then face='(◕‿◕)'
+  elif (( ctx_load < 60 )); then face='(´｡• ω •｡`)'
+  elif (( ctx_load < 85 )); then face='(>﹏<)'
   else                          face='(╥﹏╥)'
   fi
   line="${P}✨ ${V}${model_name} ${P}✨${N}"
@@ -1198,9 +1265,9 @@ render_anime() {
 
 render_love() {
   local heart
-  if   (( ctx_pct < 30 )); then heart='💕'
-  elif (( ctx_pct < 60 )); then heart='💖'
-  elif (( ctx_pct < 85 )); then heart='❤️'
+  if   (( ctx_load < 30 )); then heart='💕'
+  elif (( ctx_load < 60 )); then heart='💖'
+  elif (( ctx_load < 85 )); then heart='❤️'
   else                          heart='💔'
   fi
   line="💖 ${P}${model_name}${N} ❤ ${PD}love-meter${N} $(bar_simple "$ctx_pct" "$R" "$PD" "▰" "▱") ${R}${ctx_pct}${PD}%${N}"
@@ -1210,9 +1277,9 @@ render_love() {
 
 render_cat() {
   local mood
-  if   (( ctx_pct < 30 )); then mood="${P}=^.^= purr${N}"
-  elif (( ctx_pct < 60 )); then mood="${O}(=ↀωↀ=) chirp${N}"
-  elif (( ctx_pct < 85 )); then mood="${Y}(=^◕ᴥ◕^=) meow?${N}"
+  if   (( ctx_load < 30 )); then mood="${P}=^.^= purr${N}"
+  elif (( ctx_load < 60 )); then mood="${O}(=ↀωↀ=) chirp${N}"
+  elif (( ctx_load < 85 )); then mood="${Y}(=^◕ᴥ◕^=) meow?${N}"
   else                          mood="${P}(=ＴェＴ=) HISS${N}"
   fi
   local b="" i cells=$(( (ctx_pct + 5) / 10 ))
@@ -1225,9 +1292,9 @@ render_cat() {
 
 render_christmas() {
   local icn
-  if   (( ctx_pct < 30 )); then icn="${R}🎅 ho ho ho${N}"
-  elif (( ctx_pct < 60 )); then icn="${GR}🎁 unwrapping${N}"
-  elif (( ctx_pct < 85 )); then icn="${G}⭐ silent night${N}"
+  if   (( ctx_load < 30 )); then icn="${R}🎅 ho ho ho${N}"
+  elif (( ctx_load < 60 )); then icn="${GR}🎁 unwrapping${N}"
+  elif (( ctx_load < 85 )); then icn="${G}⭐ silent night${N}"
   else                          icn="${R}🦌 sleigh's full${N}"
   fi
   line="🎄 ${W}${model_name}${N} ${D}·${N} 🎁 $(bar_simple "$ctx_pct" "$R" "$WD" "❅" "❄") ${R}${ctx_pct}%${N}"
@@ -1255,9 +1322,9 @@ render_cyberpunk() {
 
 render_space() {
   local mission
-  if   (( ctx_pct < 40 )); then mission="${GR}🌌 nominal${N}"
-  elif (( ctx_pct < 70 )); then mission="${Y}☄ caution${N}"
-  elif (( ctx_pct < 90 )); then mission="${R}🛸 warning${N}"
+  if   (( ctx_load < 40 )); then mission="${GR}🌌 nominal${N}"
+  elif (( ctx_load < 70 )); then mission="${Y}☄ caution${N}"
+  elif (( ctx_load < 90 )); then mission="${R}🛸 warning${N}"
   else                          mission="${R}🔥 MAYDAY${N}"
   fi
   line="🚀 ${W}${model_name}${N} ${D}·${N} ${C}O₂${N} $(bar_simple "$ctx_pct" "$C" "$D2" "▰" "▱") ${C}${ctx_pct}${CD}%${N}"
@@ -1276,9 +1343,9 @@ render_retro() {
 
 render_fire() {
   local intensity
-  if   (( ctx_pct < 30 )); then intensity="${Y}🕯 ember${N}"
-  elif (( ctx_pct < 60 )); then intensity="${O}🔥 burning${N}"
-  elif (( ctx_pct < 85 )); then intensity="${R}🔥 INFERNO${N}"
+  if   (( ctx_load < 30 )); then intensity="${Y}🕯 ember${N}"
+  elif (( ctx_load < 60 )); then intensity="${O}🔥 burning${N}"
+  elif (( ctx_load < 85 )); then intensity="${R}🔥 INFERNO${N}"
   else                          intensity="${R}🌋 LAVA${N}"
   fi
   line="🔥 ${W}${model_name}${N} ${D}·${N} ${intensity} $(bar_fire "$ctx_pct") ${R}${ctx_pct}%${N} ${D}·${N} ${DR}ash${N} ${O}${cost_fmt}\$${N}"
@@ -1287,9 +1354,9 @@ render_fire() {
 
 render_ocean() {
   local depth
-  if   (( ctx_pct < 30 )); then depth="${C}🐠 surface${N}"
-  elif (( ctx_pct < 60 )); then depth="${B}🐟 shallow${N}"
-  elif (( ctx_pct < 85 )); then depth="${BD}🦑 deep${N}"
+  if   (( ctx_load < 30 )); then depth="${C}🐠 surface${N}"
+  elif (( ctx_load < 60 )); then depth="${B}🐟 shallow${N}"
+  elif (( ctx_load < 85 )); then depth="${BD}🦑 deep${N}"
   else                          depth="${DB}🐋 abyss${N}"
   fi
   line="🌊 ${W}${model_name}${N} ${D}·${N} ${C}tide${N} $(bar_wave "$ctx_pct") ${C}${ctx_pct}${CD}%${N}"
@@ -1299,9 +1366,9 @@ render_ocean() {
 
 render_weather() {
   local icn
-  if   (( ctx_pct < 30 )); then icn="${Y}☀${N} ${WD}clear skies${N}"
-  elif (( ctx_pct < 60 )); then icn="${WD}⛅ partly cloudy${N}"
-  elif (( ctx_pct < 80 )); then icn="${B}🌧 rain incoming${N}"
+  if   (( ctx_load < 30 )); then icn="${Y}☀${N} ${WD}clear skies${N}"
+  elif (( ctx_load < 60 )); then icn="${WD}⛅ partly cloudy${N}"
+  elif (( ctx_load < 80 )); then icn="${B}🌧 rain incoming${N}"
   else                          icn="${PR}⛈ STORM — compact soon${N}"
   fi
   line="${W}${model_name}${N} ${D}·${N} ${icn} ${D}·${N} ${ctx_pct}% $(bar_sparks "$ctx_pct") ${D}·${N} ${cost_fmt}\$"
@@ -1318,9 +1385,9 @@ render_coffee() {
 
 render_music() {
   local tempo
-  if   (( ctx_pct < 30 )); then tempo="${V2}🎼 largo${N}"
-  elif (( ctx_pct < 60 )); then tempo="${V2}🎶 andante${N}"
-  elif (( ctx_pct < 85 )); then tempo="${V2}🎵 allegro${N}"
+  if   (( ctx_load < 30 )); then tempo="${V2}🎼 largo${N}"
+  elif (( ctx_load < 60 )); then tempo="${V2}🎶 andante${N}"
+  elif (( ctx_load < 85 )); then tempo="${V2}🎵 allegro${N}"
   else                          tempo="${M}🎤 presto!${N}"
   fi
   line="🎵 ${W}${model_name}${N} ${D}·${N} $(bar_notes "$ctx_pct") ${M}${ctx_pct}%${N}"
@@ -1339,9 +1406,9 @@ render_game() {
 
 render_pirate() {
   local mood
-  if   (( ctx_pct < 40 )); then mood='☠ Yarrr!'
-  elif (( ctx_pct < 70 )); then mood='🦜 squawk!'
-  elif (( ctx_pct < 90 )); then mood='⚠ shiver me timbers'
+  if   (( ctx_load < 40 )); then mood='☠ Yarrr!'
+  elif (( ctx_load < 70 )); then mood='🦜 squawk!'
+  elif (( ctx_load < 90 )); then mood='⚠ shiver me timbers'
   else                          mood='🌊 ABANDON SHIP'
   fi
   line="🏴‍☠️ ${W}Cap'n ${G}${model_name}${N} ⚓"
@@ -1558,9 +1625,9 @@ render_davinci() {
 
 render_dragonball() {
   local kai
-  if   (( ctx_pct < 30 )); then kai="${O}🐉 base${N}"
-  elif (( ctx_pct < 60 )); then kai="${Y}⚡ super saiyan${N}"
-  elif (( ctx_pct < 85 )); then kai="${B}💧 ssj blue${N}"
+  if   (( ctx_load < 30 )); then kai="${O}🐉 base${N}"
+  elif (( ctx_load < 60 )); then kai="${Y}⚡ super saiyan${N}"
+  elif (( ctx_load < 85 )); then kai="${B}💧 ssj blue${N}"
   else                          kai="${V}🟣 ultra instinct${N}"
   fi
   line="${O}🐉 ${Y}DRAGON BALL${N} ${D}·${N} ${W}${model_name}${N}"
@@ -1617,8 +1684,8 @@ render_spiderman() {
 
 render_hulk() {
   local mood
-  if   (( ctx_pct < 50 )); then mood="${G}calm Banner${N}"
-  elif (( ctx_pct < 80 )); then mood="${G}HULK angry${N}"
+  if   (( ctx_load < 50 )); then mood="${G}calm Banner${N}"
+  elif (( ctx_load < 80 )); then mood="${G}HULK angry${N}"
   else                          mood="${G}HULK SMASH${N}"
   fi
   line="${G}🟢 ${W}HULK${N} ${D}·${N} ${V}${model_name}${N}"
@@ -1827,36 +1894,45 @@ render_compact() {
   case "$theme" in
     minimal|developer|time|rainbow)
       line="${G}${model_name}${N} ${D}·${N} ${GR}${ctx_pct}%${N}"
+      _cmp_mark
       [[ -n "$br" ]] && line+=" ${D}·${N} ${B}${br}${N}"
       _lim_default
       ;;
     muted)
       local G=$'\e[38;5;179m' GR=$'\e[38;5;108m' GRD=$'\e[38;5;65m' B=$'\e[38;5;110m'
+      local Y=$'\e[38;5;179m' YD=$'\e[38;5;137m' R=$'\e[38;5;174m' RU=$'\e[38;5;131m'
       local LIM_WARN=$'\e[38;5;174m▲ '
       line="${G}${model_name}${N} ${D}·${N} ${GR}${ctx_pct}%${N}"
+      _cmp_mark
       [[ -n "$br" ]] && line+=" ${D}·${N} ${B}${br}${N}"
       _lim_default
       ;;
     mono)
       local G=$'\e[38;5;253m' GR=$'\e[38;5;248m' GRD=$'\e[38;5;243m' B=$'\e[38;5;247m'
+      local Y=$'\e[38;5;252m' YD=$'\e[38;5;246m' R=$'\e[38;5;255m' RU=$'\e[38;5;250m'
       local LIM_WARN=$'\e[38;5;255m▲ '
       line="${G}${model_name}${N} ${D}·${N} ${GR}${ctx_pct}%${N}"
+      _cmp_mark
       [[ -n "$br" ]] && line+=" ${D}·${N} ${B}${br}${N}"
       _lim_default
       ;;
     zen)
       local name=$(printf '%s' "$model_name" | tr '[:upper:]' '[:lower:]')
+      local CMP_ICON="cmp"   # zen stays plain ASCII
       line="${name}  ${ctx_pct}%"
+      _cmp_mark
       [[ -n "$br" ]] && line+="  ${br}"
       _lim_default
       ;;
     anime)
       line="${P}✨ ${V}${model_name}${N} 🌸 ${P}${ctx_pct}${PD}%${N} $(bar_simple "$ctx_pct" "$M" "$PD" "♥" "♡")"
+      _cmp_mark
       [[ -n "$br" ]] && line+=" ${M}🌸${N} ${P}${br}${N}"
       _lim_default
       ;;
     love)
       line="💖 ${P}${model_name}${N} ${D}·${N} $(bar_simple "$ctx_pct" "$R" "$PD" "▰" "▱") ${R}${ctx_pct}${PD}%${N}"
+      _cmp_mark
       [[ -n "$br" ]] && line+=" ${D}·${N} 💕 ${R}${br}${N}"
       _lim_default
       ;;
@@ -1865,376 +1941,449 @@ render_compact() {
       for (( i=0; i<cells;     i++ )); do b+="${O}🐾"; done
       for (( i=0; i<10-cells;  i++ )); do b+="${D}··"; done
       line="🐱 ${W}${model_name}${N} ${D}·${N} ${b}${N} ${O}${ctx_pct}%${N}"
+      _cmp_mark
       [[ -n "$br" ]] && line+=" ${D}·${N} ${P}${br}${N}"
       _lim_default
       ;;
     christmas)
       line="🎄 ${W}${model_name}${N} ${D}·${N} $(bar_simple "$ctx_pct" "$R" "$WD" "❅" "❄") ${R}${ctx_pct}%${N}"
+      _cmp_mark
       [[ -n "$br" ]] && line+=" ${D}·${N} ${GR}${br}${N}"
       _lim_default
       ;;
     hacker)
       line="${GRDD}[${GR}SYS${GRDD}]${N} ${W}${model_name}${N} ${GRDD}::${N} ${GR}${ctx_pct}%${N} $(bar_hacker "$ctx_pct")"
+      _cmp_mark
       [[ -n "$br" ]] && line+=" ${GRDD}::${N} ${GR}${br}${N}"
       _lim_default
       ;;
     cyberpunk)
       local chrome=$(to_chrome "$model_name")
       line="${M}▌${N} ${C}${chrome}${N} ${MD}//${C}CTX${MD}:${C}${ctx_pct}%${N} $(bar_simple "$ctx_pct" "$M" "$D2" "▰" "▱")"
+      _cmp_mark
       [[ -n "$br" ]] && line+=" ${MD}//${C}BR${MD}:${C}${br}${N}"
       _lim_default
       ;;
     space)
       line="🚀 ${W}${model_name}${N} ${D}·${N} ${C}O₂${N} $(bar_simple "$ctx_pct" "$C" "$D2" "▰" "▱") ${C}${ctx_pct}${CD}%${N}"
+      _cmp_mark
       [[ -n "$br" ]] && line+=" ${D}·${N} 🌌 ${B}${br}${N}"
       _lim_default
       ;;
     retro)
       local chrome=$(to_chrome "$model_name")
       line="${O}▀▄${N} ${W}${chrome}${N} $(bar_simple "$ctx_pct" "$GR" "$D2" "▰" "▱") ${B}${ctx_pct}%${N}"
+      _cmp_mark
       [[ -n "$br" ]] && line+=" ${O}${br}${N}"
       _lim_default
       ;;
     fire)
       line="🔥 ${W}${model_name}${N} ${D}·${N} $(bar_fire "$ctx_pct") ${R}${ctx_pct}%${N}"
+      _cmp_mark
       [[ -n "$br" ]] && line+=" ${D}·${N} ${O}${br}${N}"
       _lim_default
       ;;
     ocean)
       line="🌊 ${W}${model_name}${N} ${D}·${N} $(bar_wave "$ctx_pct") ${C}${ctx_pct}${CD}%${N}"
+      _cmp_mark
       [[ -n "$br" ]] && line+=" ${D}·${N} ${B}${br}${N}"
       _lim_default
       ;;
     weather)
       local icn
-      if   (( ctx_pct < 30 )); then icn="${Y}☀${N}"
-      elif (( ctx_pct < 60 )); then icn="${WD}⛅${N}"
-      elif (( ctx_pct < 80 )); then icn="${B}🌧${N}"
+      if   (( ctx_load < 30 )); then icn="${Y}☀${N}"
+      elif (( ctx_load < 60 )); then icn="${WD}⛅${N}"
+      elif (( ctx_load < 80 )); then icn="${B}🌧${N}"
       else                          icn="${PR}⛈${N}"
       fi
       line="${icn} ${W}${model_name}${N} ${D}·${N} ${ctx_pct}% $(bar_sparks "$ctx_pct")"
+      _cmp_mark
       [[ -n "$br" ]] && line+=" ${D}·${N} ${B}${br}${N}"
       _lim_default
       ;;
     coffee)
       local left=$(( 100 - ctx_pct ))
       line="☕ ${W}${model_name}${N} ${D}·${N} $(bar_simple "$left" "$BR" "$BRD" "█" "░") ${BR}${left}${BRD}%${N}"
+      _cmp_mark
       [[ -n "$br" ]] && line+=" ${D}·${N} ${BR}${br}${N}"
       _lim_default
       ;;
     music)
       line="🎵 ${W}${model_name}${N} ${D}·${N} $(bar_notes "$ctx_pct") ${M}${ctx_pct}%${N}"
+      _cmp_mark
       [[ -n "$br" ]] && line+=" ${D}·${N} ${G}♩ ${br}${N}"
       _lim_default
       ;;
     game)
       local hp=$(( 100 - ctx_pct ))
       line="⚔ ${W}${model_name}${N} ${D}·${N} ${R}HP:${hp}${N} $(bar_simple "$hp" "$R" "$RD2" "█" "░")"
+      _cmp_mark
       [[ -n "$br" ]] && line+=" ${D}·${N} ${B}${br}${N}"
       _lim_default
       ;;
     pirate)
       line="🏴‍☠️ ${W}${model_name}${N} ${D}·${N} ${G}${ctx_pct}%${N} $(bar_simple "$ctx_pct" "$G" "$BR" "█" "-")"
+      _cmp_mark
       [[ -n "$br" ]] && line+=" ${D}·${N} ⚓ ${G}${br}${N}"
       _lim_default
       ;;
     porsche)
       line="${R}● ${W}PORSCHE${N} ${D}·${N} ${R}${ctx_pct}${RD2}%${N} $(bar_simple "$ctx_pct" "$R" "$RD2" "▰" "▱")"
+      _cmp_mark
       [[ -n "$br" ]] && line+=" ${D}·${N} ${WD}🏁 ${br}${N}"
       _lim_default
       ;;
     mercedes)
       line="${WD}✦ ${W}MERCEDES${N} ${D}·${N} ${B}${ctx_pct}${BD}%${N} $(bar_simple "$ctx_pct" "$WD" "$D2" "▰" "▱")"
+      _cmp_mark
       [[ -n "$br" ]] && line+=" ${D}·${N} ${B}${br}${N}"
       _lim_default
       ;;
     bmw)
       line="${B}M${W}//${B}BMW${N} ${D}·${N} ${B}${ctx_pct}${BD}%${N} $(bar_simple "$ctx_pct" "$B" "$W" "▰" "▱")"
+      _cmp_mark
       [[ -n "$br" ]] && line+=" ${D}·${N} ${B}${br}${N}"
       _lim_default
       ;;
     ferrari)
       line="${R}🐎 FERRARI${N} ${D}·${N} ${R}${ctx_pct}${RU}%${N} $(bar_simple "$ctx_pct" "$R" "$Y" "▰" "▱")"
+      _cmp_mark
       [[ -n "$br" ]] && line+=" ${D}·${N} ${Y}${br}${N}"
       _lim_default
       ;;
     volvo)
       line="${WD}♂ ${B}VOLVO${N} ${D}·${N} ${B}${ctx_pct}${BD}%${N} $(bar_simple "$ctx_pct" "$B" "$D2" "█" "░")"
+      _cmp_mark
       [[ -n "$br" ]] && line+=" ${D}·${N} ${B}${br}${N}"
       _lim_default
       ;;
     ford)
       line="${B}⊰FORD⊱${N} ${D}·${N} ${B}${ctx_pct}${BD}%${N} $(bar_simple "$ctx_pct" "$B" "$BD" "▰" "▱")"
+      _cmp_mark
       [[ -n "$br" ]] && line+=" ${D}·${N} ${B}${br}${N}"
       _lim_default
       ;;
     chevy)
       line="${Y}⋈ ${B}CHEVROLET${N} ${D}·${N} ${B}${ctx_pct}${BD}%${N} $(bar_simple "$ctx_pct" "$Y" "$BD" "▰" "▱")"
+      _cmp_mark
       [[ -n "$br" ]] && line+=" ${D}·${N} ${Y}${br}${N}"
       _lim_default
       ;;
     jeep)
       line="${BR}⊞⊞⊞${N} ${W}JEEP${N} ${D}·${N} ${G}${ctx_pct}${GD}%${N} $(bar_simple "$ctx_pct" "$BR" "$BRD" "▰" "▱")"
+      _cmp_mark
       [[ -n "$br" ]] && line+=" ${D}·${N} ${BR}${br}${N}"
       _lim_default
       ;;
     cadillac)
       line="${WD}✧ ${W}CADILLAC${N} ${D}·${N} ${WD}${ctx_pct}${D}%${N} $(bar_simple "$ctx_pct" "$WD" "$D2" "█" "░")"
+      _cmp_mark
       [[ -n "$br" ]] && line+=" ${D}·${N} ${R}${br}${N}"
       _lim_default
       ;;
     toyota)
       line="${R}⊝ ${W}TOYOTA${N} ${D}·${N} ${R}${ctx_pct}${RU}%${N} $(bar_simple "$ctx_pct" "$R" "$WD" "▰" "▱")"
+      _cmp_mark
       [[ -n "$br" ]] && line+=" ${D}·${N} ${R}⛩ ${W}${br}${N}"
       _lim_default
       ;;
     honda)
       line="${R}Ⓗ ${W}HONDA${N} ${D}·${N} ${R}${ctx_pct}${RU}%${N} $(bar_simple "$ctx_pct" "$R" "$D2" "█" "░")"
+      _cmp_mark
       [[ -n "$br" ]] && line+=" ${D}·${N} ${R}${br}${N}"
       _lim_default
       ;;
     nissan)
       line="${R}Ⓝ ${W}NISSAN${N} ${D}·${N} ${R}${ctx_pct}${RU}%${N} $(bar_simple "$ctx_pct" "$R" "$WD" "▰" "▱")"
+      _cmp_mark
       [[ -n "$br" ]] && line+=" ${D}·${N} ${B}${br}${N}"
       _lim_default
       ;;
     hyundai)
       line="${B}Ⓗ ${W}HYUNDAI${N} ${D}·${N} ${B}${ctx_pct}${BD}%${N} $(bar_simple "$ctx_pct" "$B" "$BD" "▰" "▱")"
+      _cmp_mark
       [[ -n "$br" ]] && line+=" ${D}·${N} ${B}${br}${N}"
       _lim_default
       ;;
     kia)
       line="${R}Ⓚ ${W}KIA${N} ${D}·${N} ${G}${ctx_pct}${GD}%${N} $(bar_simple "$ctx_pct" "$R" "$D2" "▰" "▱")"
+      _cmp_mark
       [[ -n "$br" ]] && line+=" ${D}·${N} ${G}${br}${N}"
       _lim_default
       ;;
     byd)
       line="${GR}⚡ ${W}BYD${N} ${D}·${N} ${C}${ctx_pct}${CD}%${N} $(bar_simple "$ctx_pct" "$GR" "$D2" "▰" "▱")"
+      _cmp_mark
       [[ -n "$br" ]] && line+=" ${D}·${N} ${GR}${br}${N}"
       _lim_default
       ;;
     nio)
       line="${C}◐ ${W}NIO${N} ${D}·${N} ${C}${ctx_pct}${CD}%${N} $(bar_simple "$ctx_pct" "$C" "$D2" "▰" "▱")"
+      _cmp_mark
       [[ -n "$br" ]] && line+=" ${D}·${N} ${B}${br}${N}"
       _lim_default
       ;;
     geely)
       line="${B}◆ ${W}GEELY${N} ${D}·${N} ${B}${ctx_pct}${BD}%${N} $(bar_simple "$ctx_pct" "$B" "$BD" "▰" "▱")"
+      _cmp_mark
       [[ -n "$br" ]] && line+=" ${D}·${N} ${B}${br}${N}"
       _lim_default
       ;;
     einstein)
       line="${WD}Ψ ${W}Einstein${N} ${D}·${N} ${G}${ctx_pct}${GD}%${N} $(bar_simple "$ctx_pct" "$G" "$D2" "█" "░")"
+      _cmp_mark
       [[ -n "$br" ]] && line+=" ${D}·${N} ${G}${br}${N}"
       _lim_default
       ;;
     newton)
       line="${R}🍎 ${W}Newton${N} ${D}·${N} ${R}${ctx_pct}${RU}%${N} $(bar_simple "$ctx_pct" "$R" "$BRD" "█" "░")"
+      _cmp_mark
       [[ -n "$br" ]] && line+=" ${D}·${N} ${BR}${br}${N}"
       _lim_default
       ;;
     curie)
       line="${GR}☢ ${W}Curie${N} ${D}·${N} ${GR}${ctx_pct}${GRD}%${N} $(bar_simple "$ctx_pct" "$GR" "$GRDD" "▰" "▱")"
+      _cmp_mark
       [[ -n "$br" ]] && line+=" ${D}·${N} ${C}${br}${N}"
       _lim_default
       ;;
     tesla)
       line="${V}⚡ ${W}Tesla${N} ${D}·${N} ${Y}${ctx_pct}${YD}%${N} $(bar_simple "$ctx_pct" "$Y" "$V2" "▰" "▱")"
+      _cmp_mark
       [[ -n "$br" ]] && line+=" ${D}·${N} ${V}${br}${N}"
       _lim_default
       ;;
     darwin)
       line="${G}🐢 ${W}Darwin${N} ${D}·${N} ${G}${ctx_pct}${GD}%${N} $(bar_simple "$ctx_pct" "$G" "$D2" "▰" "▱")"
+      _cmp_mark
       [[ -n "$br" ]] && line+=" ${D}·${N} ${G}${br}${N}"
       _lim_default
       ;;
     hawking)
       line="${V}🌌 ${W}Hawking${N} ${D}·${N} ${V}${ctx_pct}${V2}%${N} $(bar_simple "$ctx_pct" "$V" "$D2" "▰" "▱")"
+      _cmp_mark
       [[ -n "$br" ]] && line+=" ${D}·${N} ${C}${br}${N}"
       _lim_default
       ;;
     galileo)
       line="${Y}🔭 ${W}Galileo${N} ${D}·${N} ${Y}${ctx_pct}${YD}%${N} $(bar_simple "$ctx_pct" "$Y" "$BD" "▰" "▱")"
+      _cmp_mark
       [[ -n "$br" ]] && line+=" ${D}·${N} ${C}${br}${N}"
       _lim_default
       ;;
     feynman)
       line="${G}〰 ${W}Feynman${N} ${D}·${N} ${G}${ctx_pct}${GD}%${N} $(bar_simple "$ctx_pct" "$G" "$WD" "═" "─")"
+      _cmp_mark
       [[ -n "$br" ]] && line+=" ${D}·${N} ${WD}${br}${N}"
       _lim_default
       ;;
     turing)
       line="${GR}Ⓣ ${W}Turing${N} ${D}·${N} ${R}${ctx_pct}${RU}%${N} $(bar_simple "$ctx_pct" "$GR" "$GRDD" "1" "0")"
+      _cmp_mark
       [[ -n "$br" ]] && line+=" ${D}·${N} ${GR}${br}${N}"
       _lim_default
       ;;
     davinci)
       line="${BR}✎ ${W}da Vinci${N} ${D}·${N} ${Y}${ctx_pct}${BRD}%${N} $(bar_simple "$ctx_pct" "$BR" "$BRD" "▰" "▱")"
+      _cmp_mark
       [[ -n "$br" ]] && line+=" ${D}·${N} ${BR}${br}${N}"
       _lim_default
       ;;
     dragonball)
       line="${O}🐉 ${Y}DRAGON BALL${N} ${D}·${N} ${O}${ctx_pct}${YD}%${N} $(bar_simple "$ctx_pct" "$O" "$Y" "▰" "▱")"
+      _cmp_mark
       [[ -n "$br" ]] && line+=" ${D}·${N} ${O}${br}${N}"
       _lim_default
       ;;
     naruto)
       line="${O}🍃 ${Y}NARUTO${N} ${D}·${N} ${G}${ctx_pct}${GD}%${N} $(bar_simple "$ctx_pct" "$O" "$G" "▰" "▱")"
+      _cmp_mark
       [[ -n "$br" ]] && line+=" ${D}·${N} ${G}${br}${N}"
       _lim_default
       ;;
     onepiece)
       line="${R}🏴‍☠️ ${Y}ONE PIECE${N} ${D}·${N} ${Y}${ctx_pct}${YD}%${N} $(bar_simple "$ctx_pct" "$R" "$Y" "▰" "▱")"
+      _cmp_mark
       [[ -n "$br" ]] && line+=" ${D}·${N} ${R}${br}${N}"
       _lim_default
       ;;
     pokemon)
       line="${Y}⚡ ${R}POKÉMON${N} ${D}·${N} ${Y}${ctx_pct}${YD}%${N} $(bar_simple "$ctx_pct" "$Y" "$R" "█" "░")"
+      _cmp_mark
       [[ -n "$br" ]] && line+=" ${D}·${N} ${Y}${br}${N}"
       _lim_default
       ;;
     ghibli)
       line="${G}🌳 ${W}Ghibli${N} ${D}·${N} ${G}${ctx_pct}${GD}%${N} $(bar_simple "$ctx_pct" "$G" "$WD" "✿" "·")"
+      _cmp_mark
       [[ -n "$br" ]] && line+=" ${D}·${N} ${G}${br}${N}"
       _lim_default
       ;;
     ironman)
       line="${R}🦾 ${Y}IRON MAN${N} ${D}·${N} ${Y}${ctx_pct}${YD}%${N} $(bar_simple "$ctx_pct" "$Y" "$R" "▰" "▱")"
+      _cmp_mark
       [[ -n "$br" ]] && line+=" ${D}·${N} ${Y}${br}${N}"
       _lim_default
       ;;
     spiderman)
       line="${R}🕷 ${B}SPIDER-MAN${N} ${D}·${N} ${B}${ctx_pct}${BD}%${N} $(bar_simple "$ctx_pct" "$R" "$B" "▰" "▱")"
+      _cmp_mark
       [[ -n "$br" ]] && line+=" ${D}·${N} ${R}${br}${N}"
       _lim_default
       ;;
     hulk)
       line="${G}🟢 ${W}HULK${N} ${D}·${N} ${V}${ctx_pct}${V2}%${N} $(bar_simple "$ctx_pct" "$G" "$D2" "█" "░")"
+      _cmp_mark
       [[ -n "$br" ]] && line+=" ${D}·${N} ${V}${br}${N}"
       _lim_default
       ;;
     thor)
       line="${Y}⚡ ${R}THOR${N} ${D}·${N} ${R}${ctx_pct}${RU}%${N} $(bar_simple "$ctx_pct" "$Y" "$R" "▰" "▱")"
+      _cmp_mark
       [[ -n "$br" ]] && line+=" ${D}·${N} ${R}${br}${N}"
       _lim_default
       ;;
     captain-america)
       line="${R}🛡 ${B}CAP${N} ${D}·${N} ${R}${ctx_pct}${RU}%${N} $(bar_simple "$ctx_pct" "$R" "$B" "█" "░")"
+      _cmp_mark
       [[ -n "$br" ]] && line+=" ${D}·${N} ${B}${br}${N}"
       _lim_default
       ;;
     wolverine)
       line="${Y}🗡 ${B}WOLVERINE${N} ${D}·${N} ${B}${ctx_pct}${BD}%${N} $(bar_simple "$ctx_pct" "$Y" "$B" "▰" "▱")"
+      _cmp_mark
       [[ -n "$br" ]] && line+=" ${D}·${N} ${Y}${br}${N}"
       _lim_default
       ;;
     deadpool)
       line="${R}🌮 ${W}DEADPOOL${N} ${D}·${N} ${WD}${ctx_pct}${D}%${N} $(bar_simple "$ctx_pct" "$R" "$D2" "▰" "▱")"
+      _cmp_mark
       [[ -n "$br" ]] && line+=" ${D}·${N} ${R}${br}${N}"
       _lim_default
       ;;
     blackwidow)
       line="${R}🕸 ${W}WIDOW${N} ${D}·${N} ${WD}${ctx_pct}${D}%${N} $(bar_simple "$ctx_pct" "$R" "$D2" "▰" "▱")"
+      _cmp_mark
       [[ -n "$br" ]] && line+=" ${D}·${N} ${R}${br}${N}"
       _lim_default
       ;;
     strange)
       line="${V}🔮 ${R}STRANGE${N} ${D}·${N} ${Y}${ctx_pct}${YD}%${N} $(bar_simple "$ctx_pct" "$V" "$Y" "✦" "·")"
+      _cmp_mark
       [[ -n "$br" ]] && line+=" ${D}·${N} ${V}${br}${N}"
       _lim_default
       ;;
     wanda)
       line="${R}🌹 ${V}WANDA${N} ${D}·${N} ${V}${ctx_pct}${V2}%${N} $(bar_simple "$ctx_pct" "$R" "$V" "▰" "▱")"
+      _cmp_mark
       [[ -n "$br" ]] && line+=" ${D}·${N} ${V}${br}${N}"
       _lim_default
       ;;
     macos)
       line="${G}🍎${R} m${O}a${Y}c${GR}O${B}S${N} ${D}·${N} ${WD}${ctx_pct}${D}%${N} $(bar_simple "$ctx_pct" "$WD" "$D2" "█" "░")"
+      _cmp_mark
       [[ -n "$br" ]] && line+=" ${D}·${N} ${WD}${br}${N}"
       _lim_default
       ;;
     windows)
       line="${R}⊞${GR}⊞${B}⊞${Y}⊞${N} ${C}WINDOWS${N} ${D}·${N} ${C}${ctx_pct}${CD}%${N} $(bar_simple "$ctx_pct" "$C" "$BD" "█" "░")"
+      _cmp_mark
       [[ -n "$br" ]] && line+=" ${D}·${N} ${C}${br}${N}"
       _lim_default
       ;;
     linux)
       line="${O}🐧 ${W}LINUX${N} ${D}·${N} ${WD}${ctx_pct}${D}%${N} $(bar_simple "$ctx_pct" "$O" "$D2" "█" "░")"
+      _cmp_mark
       [[ -n "$br" ]] && line+=" ${D}·${N} ${O}${br}${N}"
       _lim_default
       ;;
     ubuntu)
       line="${O}⊕ ${W}UBUNTU${N} ${D}·${N} ${V}${ctx_pct}${V2}%${N} $(bar_simple "$ctx_pct" "$O" "$V2" "▰" "▱")"
+      _cmp_mark
       [[ -n "$br" ]] && line+=" ${D}·${N} ${V}${br}${N}"
       _lim_default
       ;;
     arch)
       line="${C}▲ ${W}ARCH${N} ${D}·${N} ${B}${ctx_pct}${BD}%${N} $(bar_simple "$ctx_pct" "$C" "$BD" "█" "░")"
+      _cmp_mark
       [[ -n "$br" ]] && line+=" ${D}·${N} ${C}${br}${N}"
       _lim_default
       ;;
     debian)
       line="${R}🌀 ${W}DEBIAN${N} ${D}·${N} ${WD}${ctx_pct}${D}%${N} $(bar_simple "$ctx_pct" "$R" "$D2" "█" "░")"
+      _cmp_mark
       [[ -n "$br" ]] && line+=" ${D}·${N} ${R}${br}${N}"
       _lim_default
       ;;
     fedora)
       line="${B}🎩 ${W}FEDORA${N} ${D}·${N} ${C}${ctx_pct}${BD}%${N} $(bar_simple "$ctx_pct" "$B" "$BD" "█" "░")"
+      _cmp_mark
       [[ -n "$br" ]] && line+=" ${D}·${N} ${B}${br}${N}"
       _lim_default
       ;;
     kali)
       line="${B}🐉 ${W}KALI${N} ${D}·${N} ${B}${ctx_pct}${BD}%${N} $(bar_simple "$ctx_pct" "$B" "$D2" "▰" "▱")"
+      _cmp_mark
       [[ -n "$br" ]] && line+=" ${D}·${N} ${R}${br}${N}"
       _lim_default
       ;;
     mint)
       line="${GR}🌿 ${W}MINT${N} ${D}·${N} ${C}${ctx_pct}${CD}%${N} $(bar_simple "$ctx_pct" "$GR" "$D2" "▰" "▱")"
+      _cmp_mark
       [[ -n "$br" ]] && line+=" ${D}·${N} ${GR}${br}${N}"
       _lim_default
       ;;
     nixos)
       line="${C}❄ ${W}NIXOS${N} ${D}·${N} ${B}${ctx_pct}${BD}%${N} $(bar_simple "$ctx_pct" "$C" "$B" "▰" "▱")"
+      _cmp_mark
       [[ -n "$br" ]] && line+=" ${D}·${N} ${C}${br}${N}"
       _lim_default
       ;;
     christianity)
       line="${R}✝ ${W}CHRISTIANITY${N} ${D}·${N} ${G}${ctx_pct}${GD}%${N} $(bar_simple "$ctx_pct" "$R" "$G" "▰" "▱")"
+      _cmp_mark
       [[ -n "$br" ]] && line+=" ${D}·${N} ${R}${br}${N}"
       _lim_default
       ;;
     islam)
       line="${GR}☪ ${W}ISLAM${N} ${D}·${N} ${W}${ctx_pct}${WD}%${N} $(bar_simple "$ctx_pct" "$GR" "$WD" "▰" "▱")"
+      _cmp_mark
       [[ -n "$br" ]] && line+=" ${D}·${N} ${GR}${br}${N}"
       _lim_default
       ;;
     hinduism)
       line="${O}🕉 ${Y}HINDUISM${N} ${D}·${N} ${Y}${ctx_pct}${YD}%${N} $(bar_simple "$ctx_pct" "$O" "$Y" "▰" "▱")"
+      _cmp_mark
       [[ -n "$br" ]] && line+=" ${D}·${N} ${O}${br}${N}"
       _lim_default
       ;;
     buddhism)
       line="${O}☸ ${G}BUDDHISM${N} ${D}·${N} ${G}${ctx_pct}${GD}%${N} $(bar_simple "$ctx_pct" "$O" "$G" "▰" "▱")"
+      _cmp_mark
       [[ -n "$br" ]] && line+=" ${D}·${N} ${O}${br}${N}"
       _lim_default
       ;;
     judaism)
       line="${B}✡ ${W}JUDAISM${N} ${D}·${N} ${G}${ctx_pct}${GD}%${N} $(bar_simple "$ctx_pct" "$B" "$WD" "▰" "▱")"
+      _cmp_mark
       [[ -n "$br" ]] && line+=" ${D}·${N} ${B}${br}${N}"
       _lim_default
       ;;
     sikhism)
       line="${B}☬ ${O}SIKHISM${N} ${D}·${N} ${O}${ctx_pct}${YD}%${N} $(bar_simple "$ctx_pct" "$B" "$O" "▰" "▱")"
+      _cmp_mark
       [[ -n "$br" ]] && line+=" ${D}·${N} ${B}${br}${N}"
       _lim_default
       ;;
     shinto)
       line="${R}⛩ ${W}SHINTO${N} ${D}·${N} ${W}${ctx_pct}${WD}%${N} $(bar_simple "$ctx_pct" "$R" "$WD" "▰" "▱")"
+      _cmp_mark
       [[ -n "$br" ]] && line+=" ${D}·${N} ${R}${br}${N}"
       _lim_default
       ;;
     *)
       line="${G}${model_name}${N} ${D}·${N} ${GR}${ctx_pct}%${N}"
+      _cmp_mark
       [[ -n "$br" ]] && line+=" ${D}·${N} ${B}${br}${N}"
       _lim_default
       ;;

@@ -1,6 +1,6 @@
 # Compose your own status line — block library
 
-This is a catalog of **26 blocks** (segments) you can mix and match to build
+This is a catalog of **30 blocks** (segments) you can mix and match to build
 your own custom Claude Code status line. Pick a style pack, list the
 blocks you want, paste them into a script — done.
 
@@ -113,12 +113,25 @@ every number (`0.42$`, `87.5K`, `{1h 6m}`) formatted with a decimal **dot**
 even when the shell runs under a comma-decimal locale (de_DE, ru_RU, …).
 
 The context-window setup is **payload-first**: when Claude Code supplies a
-`.context_window` object on stdin we trust it verbatim (one `jq` call pulls
-`context_window_size`, `used_percentage`, and the four `current_usage.*`
-token counts) and skip the transcript scan entirely. Older Claude Code
-versions omit that object, so the snippet gracefully falls back to the
-historical heuristic (`[1m]`/`1M`/`exceeds_200k` → `ctx_max`) plus a
-last-`usage` grep of the transcript file.
+`.context_window` object on stdin, the window size and token counts come from
+it (one `jq` call) and the transcript is not read at all. Older Claude Code
+versions omit that object, so the snippet falls back to the historical
+heuristic (`[1m]`/`1M`/`exceeds_200k` → `ctx_max`) plus a last-`usage` grep of
+the transcript file.
+
+It sets three context variables — pick the right one for your block:
+
+| Variable | Meaning | Use it for |
+|---|---|---|
+| `ctx_pct` | share of the model's **full window** (`used / max`) | the number and the bar next to `196.0K/1000K` |
+| `ctx_cmp` | share of the **auto-compact window**; empty when it matches `ctx_pct` | the `♻ 49%` marker |
+| `ctx_load` | the higher of the two | colors, icons, moods — anything that warns |
+
+> ⚠️ **Don't print `.context_window.used_percentage` next to the token
+> counts.** Since Claude Code 2.1.336 it is a percentage of the *auto-compact*
+> window, not of `context_window_size`. On 1M models that window defaults to
+> about 400K, so a session holding 196K tokens reports `49`, while it uses 20%
+> of the model's window.
 
 ```bash
 set -uo pipefail
@@ -150,14 +163,14 @@ exceeds_200k=$(j '.exceeds_200k_tokens')
 # Context window — payload-first, transcript fallback.
 ctx_window_present=$(j 'if .context_window then "1" else "" end')
 in_tok=0; out_tok=0; cr=0; cc=0
-ctx_max=""; ctx_pct=""
+ctx_max=""; cw_pct=""
 
 if [[ -n "$ctx_window_present" ]]; then
   # New schema: read all six fields in one jq call.
   IFS=$'\t' read -r cw_size cw_pct in_tok out_tok cr cc < <(
     jq -r '.context_window as $w
            | [ ($w.context_window_size // 0),
-               ($w.used_percentage // 0),
+               ($w.used_percentage // "-"),
                ($w.current_usage.input_tokens // 0),
                ($w.current_usage.output_tokens // 0),
                ($w.current_usage.cache_read_input_tokens // 0),
@@ -165,7 +178,8 @@ if [[ -n "$ctx_window_present" ]]; then
            | @tsv' 2>/dev/null <<<"$input")
   in_tok=${in_tok:-0}; out_tok=${out_tok:-0}; cr=${cr:-0}; cc=${cc:-0}
   ctx_max=${cw_size:-0}; (( ctx_max == 0 )) && ctx_max=200000
-  ctx_pct=${cw_pct%%.*}; ctx_pct=${ctx_pct:-0}
+  # May be null (new session, right after /compact) or fractional.
+  cw_pct=${cw_pct%%.*}; [[ "$cw_pct" =~ ^[0-9]+$ ]] || cw_pct=""
 else
   # Legacy fallback: heuristic ctx_max + last-usage grep of the transcript.
   if [[ "$model_id" == *"[1m]"* ]] || [[ "$model_disp" == *"1M"* ]] \
@@ -186,8 +200,11 @@ else
 fi
 
 ctx_used=$(( in_tok + cr + cc ))
-if [[ -z "$ctx_pct" ]]; then
-  ctx_pct=$(awk -v u="$ctx_used" -v m="$ctx_max" 'BEGIN { if (m>0) printf "%d", u*100/m; else print 0 }')
+ctx_pct=$(awk -v u="$ctx_used" -v m="$ctx_max" 'BEGIN { p = m>0 ? int(u*100/m + 0.5) : 0; print (p>100 ? 100 : p) }')
+ctx_cmp=""; ctx_load=$ctx_pct
+# A 1-point gap is rounding, not a different window.
+if [[ -n "$cw_pct" ]] && (( cw_pct > ctx_pct + 1 )); then
+  ctx_cmp=$cw_pct; ctx_load=$cw_pct
 fi
 
 line=""
@@ -202,23 +219,23 @@ For every block: a one-line description, a copy-paste snippet that
 a leading `${SEP}` — drop the leading `${SEP}` on whichever block you
 choose first.
 
-### `model` — model name with `(1M)` indicator
+### `model` — model name (with `(1M)` when Claude Code marks the 1M variant)
 
 ```bash
 line+="${G}${model_name}${N}"
 ```
 
-### `context` — icon + percent + bar + tokens
+### `context` — icon + percent + bar + tokens + `♻` auto-compact marker
 
 ```bash
 # pct icon
-if   (( ctx_pct < 40 )); then ctx_icon="🚀"
-elif (( ctx_pct < 50 )); then ctx_icon="🚗"
+if   (( ctx_load < 40 )); then ctx_icon="🚀"
+elif (( ctx_load < 50 )); then ctx_icon="🚗"
 else                          ctx_icon="⚠️"
 fi
 # pct color
-if   (( ctx_pct < 50 )); then cc_=$GR; cd_=$GRD
-elif (( ctx_pct < 70 )); then cc_=$Y;  cd_=$YD
+if   (( ctx_load < 50 )); then cc_=$GR; cd_=$GRD
+elif (( ctx_load < 70 )); then cc_=$Y;  cd_=$YD
 else                          cc_=$R;  cd_=$RU
 fi
 # bar (8 levels per cell)
@@ -233,6 +250,25 @@ for (( i=0; i<empty; i++ )); do ctx_bar+="░"; done
 ctx_used_k=$(awk -v v="$ctx_used" 'BEGIN { printf "%.1f", v/1000 }')
 ctx_max_k=$(awk -v v="$ctx_max"  'BEGIN { printf "%d",   v/1000 }')
 line+="${SEP}${ctx_icon} ${cc_}${ctx_pct}${cd_}% ${cc_}${ctx_bar} ${ctx_used_k}${cd_}K${D}/${cc_}${ctx_max_k}${cd_}K${N}"
+[[ -n "$ctx_cmp" ]] && line+=" ${cc_}♻ ${ctx_cmp}${cd_}%${N}"
+```
+
+### `autocompact` — how close auto-compaction is (`♻ 49%`)
+
+Share of the auto-compact window in use; Claude Code compacts the conversation
+when it fills up. Already part of `context` — add it next to `context-pct` or
+`context-bar`. Hidden when it would only repeat the context percentage: older
+Claude Code versions, auto-compact turned off, or its window set to the full
+model window (`/autocompact 1M`).
+
+```bash
+if [[ -n "$ctx_cmp" ]]; then
+  if   (( ctx_cmp < 50 )); then ca_=$GR
+  elif (( ctx_cmp < 70 )); then ca_=$Y
+  else                          ca_=$R
+  fi
+  line+="${SEP}${ca_}♻ ${ctx_cmp}%${N}"
+fi
 ```
 
 ### `context-pct` — just the percentage
@@ -292,14 +328,22 @@ line+="${SEP}${CD}↑${C}${out_k}${CD}K ${CD}↓${C}${in_k}${CD}K${N}"
 
 ### `tokens-session` — total session tokens (API-mode fallback)
 
+Always summed from the transcript. `.context_window.total_input_tokens` /
+`.total_output_tokens` are *not* session totals — they describe what is in the
+context right now. Claude Code writes one transcript line per content block and
+repeats the same `usage` on each, so lines are de-duplicated by message id.
+
 ```bash
 sess_total=0
 if [[ -n "$transcript" && -f "$transcript" ]]; then
   sess_total=$(grep '"usage"' "$transcript" 2>/dev/null \
-    | jq -s '[.[] | select(.message.usage) | .message.usage
-             | ((.input_tokens // 0) + (.output_tokens // 0)
-                + (.cache_creation_input_tokens // 0)
-                + (.cache_read_input_tokens // 0))] | add // 0' 2>/dev/null)
+    | jq -Rn 'reduce (inputs | fromjson? | select(.message.usage?)) as $m ({n: 0, by: {}};
+                .n += 1
+                | .by[$m.message.id // $m.uuid // "line-\(.n)"] = ($m.message.usage
+                    | (.input_tokens // 0) + (.output_tokens // 0)
+                      + (.cache_creation_input_tokens // 0)
+                      + (.cache_read_input_tokens // 0)))
+              | [.by[]] | add // 0' 2>/dev/null)
 fi
 sess_k=$(( ${sess_total:-0} / 1000 ))
 # thin-space thousand separator
@@ -366,32 +410,42 @@ reset. If `resets_at` is missing/null/0, the block **gracefully falls back** to
 plain `5h: 1% 7d: 0%` (no braces) for backward compatibility. The countdown text
 uses the same dim `${GRD}` color as the `5h:`/`7d:` labels.
 
+Claude Code sends each window independently and drops it once it has reset, so
+a missing window is simply left out. Behind a Claude apps gateway there are no
+5h / 7d windows; the block shows the spend limit instead (`spend{12d 3h}: 62%`).
+
 ```bash
-lim5h=$(j '.rate_limits.five_hour.used_percentage // .rate_limits.session.percent_used')
-lim7d=$(j '.rate_limits.seven_day.used_percentage // .rate_limits.weekly.percent_used')
-rst5h=$(j '.rate_limits.five_hour.resets_at')
-rst7d=$(j '.rate_limits.seven_day.resets_at')
-# helper: seconds-until-reset → "{1h 6m}" / "{1d 2h}" (dim), or "" if no/elapsed reset
-fmt_reset() {  # $1 = resets_at epoch, $2 = unit (h|d)
-  local at="$1" unit="$2" now rem div
-  [[ -z "$at" || "$at" == "null" || "$at" == "0" ]] && { printf ''; return; }
-  now=$(date +%s); rem=$(( at - now )); (( rem < 0 )) && rem=0
-  [[ "$unit" == "d" ]] && div=86400 || div=3600
-  awk -v r="$rem" -v d="$div" -v u="$unit" 'BEGIN { printf "{%.1f%s}", r/d, u }'
+# seconds until reset → "{1d 2h}" / "{1h 6m}" / "{45m}", or "" without a reset time
+fmt_reset() {
+  local at="${1%.*}" s d h m
+  [[ -z "$at" || "$at" == 0 ]] && return
+  s=$(( at - $(date +%s) )); (( s < 0 )) && s=0
+  d=$(( s / 86400 )); h=$(( s % 86400 / 3600 )); m=$(( s % 3600 / 60 ))
+  if   (( d > 0 )); then printf '{%dd %dh}' "$d" "$h"
+  elif (( h > 0 )); then printf '{%dh %dm}' "$h" "$m"
+  else                   printf '{%dm}' "$m"
+  fi
 }
-if [[ -n "$lim5h" || -n "$lim7d" ]]; then
-  l5=${lim5h%.*}; l7=${lim7d%.*}
-  c5=$(fmt_reset "$rst5h" h); c7=$(fmt_reset "$rst7d" d)
-  w5=""; (( ${l5:-0} > 50 )) && w5="⚠️ "
-  w7=""; (( ${l7:-0} > 50 )) && w7="⚠️ "
-  line+="${SEP}${GRD}5h${c5}:${N} ${w5}${GR}${l5:-—}${GRD}%${N} ${GRD}7d${c7}:${N} ${w7}${GR}${l7:-—}${GRD}%${N}"
-fi
+add_limit() {  # $1 = label, $2 = used %, $3 = resets_at epoch
+  local v="${2%.*}" w=""
+  [[ -z "$v" ]] && return
+  (( v > 50 )) && w="⚠️ "
+  lims+="${lims:+ }${GRD}${1}$(fmt_reset "$3"):${N} ${w}${GR}${v}${GRD}%${N}"
+}
+lims=""
+add_limit 5h    "$(j '.rate_limits.five_hour.used_percentage')"   "$(j '.rate_limits.five_hour.resets_at')"
+add_limit 7d    "$(j '.rate_limits.seven_day.used_percentage')"   "$(j '.rate_limits.seven_day.resets_at')"
+add_limit spend "$(j '.rate_limits.spend_limit.used_percentage')" "$(j '.rate_limits.spend_limit.resets_at')"
+[[ -n "$lims" ]] && line+="${SEP}${lims}"
 ```
 
 ### `thinking` — effort level (with 🤖)
 
+Shows `.effort.level`; on models without effort levels, whether extended
+thinking is `on` or `off`.
+
 ```bash
-thinking=$(j '.effort.level // .thinking.level // .thinking // .output_style.name')
+thinking=$(j '.effort.level // (.thinking | objects | if .enabled then "on" else "off" end) // .output_style.name')
 [[ -z "$thinking" ]] && thinking="default"
 line+="${SEP}🤖 ${C}${thinking}${N}"
 ```
@@ -425,14 +479,14 @@ if [[ -n "$transcript" && -f "$transcript" ]]; then
   done < <(jq -r '.timestamp // .created_at // .message.created_at // empty' "$transcript" 2>/dev/null)
 fi
 wall_s=$(( last > 0 && first > 0 ? last - first : 0 ))
-line+="${SEP}${C}⏱ active ${fmt_dur $active_s}${N}"
+line+="${SEP}${C}⏱ active $(fmt_dur "$active_s")${N}"
 ```
 
 ### `time-wall` — total session span (first → last message)
 
 ```bash
 # requires the same setup as time-active above
-line+="${SEP}${C}⏱ wall ${fmt_dur $wall_s}${N}"
+line+="${SEP}${C}⏱ wall $(fmt_dur "$wall_s")${N}"
 ```
 
 ### `turns` — number of message pairs
@@ -463,12 +517,12 @@ level=$(awk -v c="$cost" 'BEGIN { printf "%d", c+1 }')
 line+="${SEP}${M}LV ${level}${N}"
 ```
 
-### `mood-icon` — emoji that changes with context %
+### `mood-icon` — emoji that changes as compaction gets closer
 
 ```bash
-if   (( ctx_pct < 30 )); then mood="☀"
-elif (( ctx_pct < 60 )); then mood="⛅"
-elif (( ctx_pct < 80 )); then mood="🌧"
+if   (( ctx_load < 30 )); then mood="☀"
+elif (( ctx_load < 60 )); then mood="⛅"
+elif (( ctx_load < 80 )); then mood="🌧"
 else                          mood="⛈"
 fi
 line+="${SEP}${mood}"
@@ -581,6 +635,39 @@ if [[ -n "$api_ms" && "$api_ms" =~ ^[0-9]+([.][0-9]+)?$ ]]; then
 fi
 ```
 
+### `cache` — prompt-cache hit ratio (`cache 91%`)
+
+Reads `.prompt_cache.hit_ratio`: how much of the session's input was served
+from the prompt cache. Adds `cold` once the cached prefix has expired
+(`.prompt_cache.warm` is `false`) — the next message re-caches it. Hidden until
+the first response. Requires Claude Code 2.1.251+.
+
+```bash
+hit=$(j '.prompt_cache.hit_ratio | numbers | . * 100 + 0.5 | floor')
+if [[ -n "$hit" ]]; then
+  line+="${SEP}${CD}cache ${C}${hit}${CD}%${N}"
+  [[ "$(j 'if .prompt_cache.warm == false then "cold" else "" end')" == cold ]] && line+=" ${B}cold${N}"
+fi
+```
+
+### `session` — session name (`“my session”`)
+
+Reads `.session_name` — the name you set with `/rename` or `--name`, otherwise
+the AI-generated title — cut to 32 characters. Hidden while there is none.
+
+```bash
+sess_name=$(j '.session_name | strings | gsub("[[:cntrl:]]"; " ") | if length > 32 then .[:31] + "…" else . end')
+[[ -n "$sess_name" ]] && line+="${SEP}${D}“${sess_name}”${N}"
+```
+
+### `fast` — fast-mode marker (`↯ fast`)
+
+Reads `.fast_mode`. Hidden while fast mode is off.
+
+```bash
+[[ "$(j '.fast_mode')" == true ]] && line+="${SEP}${Y}↯ fast${N}"
+```
+
 ---
 
 ## Footer
@@ -595,7 +682,7 @@ printf '%s\n' "$line"
 
 ## Worked example — build a developer-friendly compact line
 
-Goal: `Opus 4.7 · 12% █▌░░░░░░░░ · ⎇ main ✚3 · 0.42$`
+Goal: `Opus 5.6 · 12% █▌░░░░░░░░ · ⎇ main ✚3 · 0.42$`
 
 1. Style: `compact` (dot separator)
 2. Blocks (in order): `model`, `context-pct`, `context-bar`, `git`, `cost`
@@ -631,21 +718,13 @@ model_name="${model_disp:-${model_id:-Claude}}"; model_name="${model_name// cont
 cwd=$(j '.workspace.current_dir'); [[ -z "$cwd" ]] && cwd="$PWD"
 cost=$(j '.cost.total_cost_usd'); cost=${cost:-0}
 cost_fmt=$(awk -v c="$cost" 'BEGIN { printf "%.2f", c+0 }')
-transcript=$(j '.transcript_path')
-exceeds_200k=$(j '.exceeds_200k_tokens')
-[[ "$model_id" == *"[1m]"* || "$model_disp" == *"1M"* || "$exceeds_200k" == "true" ]] \
-  && ctx_max=1000000 || ctx_max=200000
-in_tok=0; cr=0; cc=0
-if [[ -n "$transcript" && -f "$transcript" ]]; then
-  last=$(grep '"usage"' "$transcript" 2>/dev/null | tail -1)
-  if [[ -n "$last" ]]; then
-    in_tok=$(jq -r '.message.usage.input_tokens // 0'                <<<"$last" 2>/dev/null || echo 0)
-    cr=$(jq     -r '.message.usage.cache_read_input_tokens // 0'     <<<"$last" 2>/dev/null || echo 0)
-    cc=$(jq     -r '.message.usage.cache_creation_input_tokens // 0' <<<"$last" 2>/dev/null || echo 0)
-  fi
-fi
-ctx_used=$(( in_tok + cr + cc ))
-ctx_pct=$(awk -v u="$ctx_used" -v m="$ctx_max" 'BEGIN { if (m>0) printf "%d", u*100/m; else print 0 }')
+# context: share of the model's full window (see Step 2 for the old-version fallback)
+IFS=$'\t' read -r ctx_max ctx_used < <(jq -r '.context_window // {}
+  | [ (.context_window_size // 200000),
+      ((.current_usage // {}) | (.input_tokens // 0) + (.cache_read_input_tokens // 0)
+                                + (.cache_creation_input_tokens // 0)) ]
+  | @tsv' 2>/dev/null <<<"$input")
+ctx_pct=$(awk -v u="$ctx_used" -v m="$ctx_max" 'BEGIN { printf "%d", u*100/m + 0.5 }')
 
 line=""
 

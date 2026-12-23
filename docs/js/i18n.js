@@ -3,7 +3,7 @@
 // All other locales are lazy-loaded per-code chunks from ./locales/<code>.js
 // ─────────────────────────────────────────────────────────────────────
 
-export const ASSET_V = '27';
+export const ASSET_V = '28';
 
 export const supportedLocales = [
   { code: 'en',   label: 'English',     native: 'English'    },
@@ -36,7 +36,7 @@ export const defaultLocale = 'en';
 // ─── English dictionary — eternal fallback, always resident ──────────────
 const en = {
     "meta.title": "Claude Code Status Line — Limit control · 82 themes · CLI",
-    "meta.description": "Drop-in replacement for the Claude Code default status line. Track 5h/7d rate limits in real time, watch context fill, see session cost — never blow past the window. 82 themes, 26 blocks, /statusline slash command.",
+    "meta.description": "Drop-in replacement for the Claude Code default status line. Track 5h/7d rate limits in real time, watch context fill, see session cost — never blow past the window. 82 themes, 30 blocks, /statusline slash command.",
     "lang.label": "Language",
     "hero.brand": "Claude Code · Status Line",
     "hero.issue": "Issue 01 · 23 languages · 164 specimens",
@@ -65,7 +65,7 @@ const en = {
     "hero.terminal.label": "Live preview · cycling through 10 themes",
     "note.label": "Editor's Note",
     "note.body.p1": "<span class=\"dropcap\">C</span>laude Code ships with a <strong>sparse</strong> status line. A model name. Maybe a directory. That's it. Meanwhile your context fills up, your <strong>5h and 7d limits tick down</strong>, your session quietly accrues cost — and you find out only when you've blown past the window.",
-    "note.body.p2": "This project is the dashboard that should have been there. Eighty-two themes. Twenty-six composable blocks. One bash file. <strong>Pick something pretty</strong> — or build your own.",
+    "note.body.p2": "This project is the dashboard that should have been there. Eighty-two themes. Thirty composable blocks. One bash file. <strong>Pick something pretty</strong> — or build your own.",
     "note.margin": "<em>Editorial note —</em> the project is open source under a <em>source-available license</em>: read freely, but reuse requires the author's permission.",
     "numbers.title": "By the numbers",
     "numbers.themes": "themes",
@@ -142,9 +142,9 @@ const en = {
     "faq.q.update": "How do I update to the latest version?",
     "faq.a.update": "Run <code>~/.claude/status-line.sh update</code>. It fetches the latest bundle from GitHub, creates a timestamped backup (<code>~/.claude/status-line.sh.bak.&lt;YYYYMMDD-HHMMSS&gt;</code>), and preserves your theme config. Restart Claude Code afterwards. Check what you have with <code>~/.claude/status-line.sh version</code>.",
     "faq.q.1m": "Does it support the 1M context window models?",
-    "faq.a.1m": "Yes. The script detects <code>[1m]</code> in the model id and <code>1M</code> in the display name, and adjusts the bar's denominator to 1,000,000 tokens. You'll see <code>Opus 4.7 (1M) … 12 % █▌░░░░░░░░ 121.4K/1000K</code>.",
+    "faq.a.1m": "Yes. The window size comes from Claude Code itself: <code>Opus 5.6 … 20% ██░░░░░░░░ 196.0K/1000K ♻ 49%</code>. The percentage is the share of the model's full window; <code>♻ 49%</code> shows how close the session is to auto-compaction, which on 1M models starts at about 400K tokens by default. The marker is hidden when both numbers match.",
     "faq.q.models": "What models does it work with?",
-    "faq.a.models": "Any model Claude Code supports — Opus 4.7, Sonnet 4.6, Haiku 4.5, Opus 4.6, etc. The script reads <code>model.display_name</code> and <code>model.id</code> from stdin JSON; it doesn't hardcode model names.",
+    "faq.a.models": "Any model Claude Code supports — Opus 5.6, Sonnet 5.6, Haiku 5.5, Fable 5.2, etc. The script reads <code>model.display_name</code> and <code>model.id</code> from stdin JSON; it doesn't hardcode model names.",
     "faq.q.customize": "Can I customize colors, themes, or add my own?",
     "faq.a.customize": "Yes — three ways: (1) pick one of the <strong>164 ready-made variants</strong> in the Specimens section, (2) compose your own from <strong>named blocks</strong> using the Recipe builder above, (3) edit color constants and bar style in <code>statusline.sh</code> directly.",
     "faq.q.perf": "Will it slow down Claude Code?",
@@ -179,7 +179,7 @@ const en = {
     "colo.links.cc": "Claude Code ↗",
     "colo.meta.copyright": "© 2026 Yevgeniy Achin · Source-Available",
     "colo.meta.made": "Made for the Claude Code community",
-    "colo.meta.issue": "Issue 01 · v2026.06.06",
+    "colo.meta.issue": "Issue 01 · v2026.12.22",
     "ui.copy": "Copy",
     "ui.copied": "✓ copied to clipboard",
     "ui.copyfail": "✗ copy failed",

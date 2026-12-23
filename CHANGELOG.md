@@ -11,6 +11,46 @@ tag `vYYYY.MM.DD` and a [GitHub Release](https://github.com/amazopic/claude-code
 
 ---
 
+## [2026.12.22] — 2026-12-22
+
+### Fixed
+- **Context % no longer contradicts the token counts.** The line could read
+  `49% ████▉░░░░░ 196.0K/1000K` when 196K of 1000K is 20%. Since Claude Code
+  2.1.336 `context_window.used_percentage` is a share of the *auto-compact*
+  window (about 400K by default on 1M models), while the size printed next to
+  it is the model's full window. The percentage is now computed from the token
+  counts, in the bundle, `statusline.sh`, all 40 standalone examples and the
+  `BLOCKS.md` snippets.
+- **Standalone examples (`examples/*.sh`)**: they assumed a 200K window unless
+  the model id carried `[1m]`, so current 1M models showed ~5× the real usage
+  (97% instead of 20%). They now read `context_window` like the bundle does.
+- **Standalone examples showed made-up rate limits**: `5h: 15%` / `7d: 5%` were
+  hardcoded sample values. They now show the real ones, or nothing.
+- Models without effort levels printed raw JSON (`🤖 {"enabled": true}`, broken
+  over three lines). They now show `on` / `off`.
+- `tokens-session` and the API-mode `tokens:` fallback showed the current
+  context size instead of the session total. The total is summed from the
+  transcript again, now counting each message once: Claude Code repeats the
+  same usage on every content block, which used to inflate the sum.
+- `5h: —%` is no longer printed for a window Claude Code did not send.
+- `BLOCKS.md`: the `time-active` / `time-wall` snippets failed with "bad
+  substitution", and the `limits` snippet still printed decimal countdowns.
+
+### Added
+- **`♻ 49%` — auto-compact proximity**, in every theme and in the `context`
+  block. Shown only when it differs from the context percentage. Colors, icons
+  and theme moods follow the higher of the two numbers, so warnings fire before
+  Claude Code compacts.
+- **4 new blocks** (30 total): `autocompact`, `cache` (prompt-cache hit ratio,
+  plus `cold` once it has expired), `session` (session name), `fast`.
+- Spend-limit meter (`spend{12d 3h}: 62%`) behind a Claude apps gateway.
+
+### Changed
+- Percentages are rounded instead of truncated, as Claude Code does.
+- Samples, previews and docs use current model names. All 165 site specimens
+  and 41 `screenshots/` captures were re-rendered.
+- `llms-full.txt` is rebuilt from the current README, BLOCKS and examples docs.
+
 ## [2026.07.26.2] — 2026-07-26
 
 ### Changed

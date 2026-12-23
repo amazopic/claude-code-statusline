@@ -1,6 +1,6 @@
 # 🛰️ Claude Code Status Line — 82 ธีม, บล็อกที่ปรับแต่งได้, CLI
 
-> ตัวแทนแบบ drop-in สำหรับสเตตัสไลน์เริ่มต้นของ **Claude Code**: แสดงการใช้งาน **context window** แบบสดพร้อมแถบความคืบหน้าที่ลื่นไหล, **ค่าใช้จ่ายต่อเซสชัน** เป็นดอลลาร์สหรัฐ, คำเตือน **5h / 7d rate-limit**, **git branch** พร้อมตัวนับ dirty / ahead / behind, **การติดตามเวลาที่ใช้กับงาน**, และ **ชื่อโมเดล** ที่กำลังใช้งาน (พร้อมตัวบ่งชี้ `(1M)` สำหรับรุ่นที่มี context 1M) — ทั้งหมดอยู่ในบรรทัด Bash สีสันสดใสบรรทัดเดียว มาพร้อม **82 ธีมสำเร็จรูป** — ตัวเลือกยอดนิยม (cyberpunk, hacker, dragonball, naruto, pokemon, ironman, spiderman, einstein, tesla, ferrari), คลาสสิก (minimal, developer, muted, mono, hard-worker, time, zen, rainbow, anime, love, cat, christmas, space, retro, fire, ocean, weather, coffee, music, game, pirate), แบรนด์รถยนต์ (porsche, mercedes, bmw, volvo, ford, chevy, jeep, cadillac, toyota, honda, nissan, hyundai, kia, byd, nio, geely), นักวิทยาศาสตร์เพิ่มเติม (newton, curie, darwin, hawking, galileo, feynman, turing, davinci), อนิเมะเพิ่มเติม (onepiece, ghibli), Marvel เพิ่มเติม (hulk, thor, captain-america, wolverine, deadpool, blackwidow, strange, wanda), ธีมระบบปฏิบัติการ (macos, windows, linux, ubuntu, arch, debian, fedora, kali, mint, nixos), และศาสนาของโลก (christianity, islam, hinduism, buddhism, judaism, sikhism, shinto) พร้อม **คลังบล็อก 26 บล็อก** ให้คุณประกอบของคุณเอง รวมถึง CLI configurator แบบครบในตัวเดียว และ slash command `/statusline` สำหรับ Claude Code
+> ตัวแทนแบบ drop-in สำหรับสเตตัสไลน์เริ่มต้นของ **Claude Code**: แสดงการใช้งาน **context window** แบบสดพร้อมแถบความคืบหน้าที่ลื่นไหล, **ค่าใช้จ่ายต่อเซสชัน** เป็นดอลลาร์สหรัฐ, คำเตือน **5h / 7d rate-limit**, **git branch** พร้อมตัวนับ dirty / ahead / behind, **การติดตามเวลาที่ใช้กับงาน**, และ **ชื่อโมเดล** ที่กำลังใช้งาน (พร้อมตัวบ่งชี้ `(1M)` สำหรับรุ่นที่มี context 1M) — ทั้งหมดอยู่ในบรรทัด Bash สีสันสดใสบรรทัดเดียว มาพร้อม **82 ธีมสำเร็จรูป** — ตัวเลือกยอดนิยม (cyberpunk, hacker, dragonball, naruto, pokemon, ironman, spiderman, einstein, tesla, ferrari), คลาสสิก (minimal, developer, muted, mono, hard-worker, time, zen, rainbow, anime, love, cat, christmas, space, retro, fire, ocean, weather, coffee, music, game, pirate), แบรนด์รถยนต์ (porsche, mercedes, bmw, volvo, ford, chevy, jeep, cadillac, toyota, honda, nissan, hyundai, kia, byd, nio, geely), นักวิทยาศาสตร์เพิ่มเติม (newton, curie, darwin, hawking, galileo, feynman, turing, davinci), อนิเมะเพิ่มเติม (onepiece, ghibli), Marvel เพิ่มเติม (hulk, thor, captain-america, wolverine, deadpool, blackwidow, strange, wanda), ธีมระบบปฏิบัติการ (macos, windows, linux, ubuntu, arch, debian, fedora, kali, mint, nixos), และศาสนาของโลก (christianity, islam, hinduism, buddhism, judaism, sikhism, shinto) พร้อม **คลังบล็อก 30 บล็อก** ให้คุณประกอบของคุณเอง รวมถึง CLI configurator แบบครบในตัวเดียว และ slash command `/statusline` สำหรับ Claude Code
 
 [![License: Source-Available](https://img.shields.io/badge/license-Source--Available-orange.svg)](LICENSE)
 [![Made for Claude Code](https://img.shields.io/badge/made%20for-Claude%20Code-7c3aed.svg)](https://claude.com/claude-code)
@@ -11,7 +11,7 @@
 **ภาษา:** [English](README.md) · [Русский](README.ru.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Українська](README.uk.md) · [Slovenščina](README.sl.md) · [Italiano](README.it.md) · [Español](README.es.md) · [中文](README.zh.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [العربية](README.ar.md) · [Português](README.pt.md) · [Türkçe](README.tr.md) · [Bahasa Indonesia](README.id.md) · [Tiếng Việt](README.vi.md) · [हिन्दी](README.hi.md) · [繁體中文](README.zh-tw.md) · [Polski](README.pl.md) · ไทย · [עברית](README.he.md) · [বাংলা](README.bn.md) · [اردو](README.ur.md)
 
 ```text
-Opus 4.7 (1M) │ 🚀 12% █▌░░░░░░░░ 121.4K/1000K │ 0.42$ │ ↑0.5K ↓1.2K │ project │ ⎇ main │ 5h{1h 6m}: 15% 7d{1d 2h}: 4% │ 🤖 xhigh
+Opus 5.6 │ 🚀 12% █▎░░░░░░░░ 121.4K/1000K ♻ 30% │ 0.42$ │ ↑0.5K ↓1.2K │ project │ ⎇ main │ 5h{1h 6m}: 15% 7d{1d 2h}: 4% │ 🤖 xhigh
 ```
 
 > 💡 **เคล็ดลับ — การควบคุม context**: ยิ่ง context window ของคุณเต็มมากเท่าไหร่ การสนทนากับ Claude ก็ยิ่ง **มีประสิทธิภาพน้อยลง** — และคุณก็ **เผาผลาญ** ลิมิต 5h/7d ได้ **เร็วขึ้น** ล้างหรือ `/compact` ทุกครั้งที่คุณเกิน **60%** เพื่อให้ทำงานได้อย่างมีประสิทธิภาพต่อไป
@@ -395,7 +395,7 @@ chmod +x ~/.claude/status-line.sh
 | **เวลาที่ใช้กับงาน** (active เทียบกับ wall clock) | ❌ | ✅ |
 | การแสดง **ระดับการคิด / effort** | ❌ | ✅ |
 | พรีเซ็ตธีม | ❌ | ✅ 82 ธีม × 2 แบบ = **164 สำเร็จรูป** |
-| ประกอบจากบล็อกที่มีชื่อ | ❌ | ✅ 26 บล็อก ดู [BLOCKS.md](BLOCKS.md) |
+| ประกอบจากบล็อกที่มีชื่อ | ❌ | ✅ 30 บล็อก ดู [BLOCKS.md](BLOCKS.md) |
 | CLI configurator ในตัว | ❌ | ✅ `statusline-bundle.sh use / custom / list / preview` |
 | slash command `/statusline` ของ Claude Code | ❌ | ✅ ทางเลือก ดู [`commands/`](commands/) |
 | dependency ภายนอก | — | `bash` 4+ และ `jq` (ไม่มี Node, ไม่มี Python, ไม่มี daemon) |
@@ -434,11 +434,11 @@ Claude Code เรนเดอร์ใหม่เมื่อมีเหต�
 
 ### รองรับโมเดลที่มี context window 1 M ไหม?
 
-รองรับ สคริปต์ตรวจจับ `[1m]` ใน model id และ `1M` ในชื่อที่แสดง และปรับตัวหารของแถบเป็น 1 000 000 token คุณจะเห็น `Opus 4.7 (1M) … 12 % █▌░░░░░░░░ 121.4K/1000K`
+รองรับ ขนาดหน้าต่างมาจาก Claude Code โดยตรง: `Opus 5.6 … 20% ██░░░░░░░░ 196.0K/1000K ♻ 49%` เปอร์เซ็นต์คือสัดส่วนของหน้าต่างทั้งหมดของโมเดล ส่วน `♻ 49%` บอกว่าใกล้ถึงการบีบอัดอัตโนมัติแค่ไหน ซึ่งโมเดล 1M จะเริ่มที่ประมาณ 400K token ตามค่าเริ่มต้น เครื่องหมายนี้จะถูกซ่อนเมื่อตัวเลขทั้งสองเท่ากัน
 
 ### ใช้งานได้กับโมเดลใดบ้าง?
 
-โมเดลใดก็ตามที่ Claude Code รองรับ — Opus 4.7, Sonnet 4.6, Haiku 4.5, Opus 4.6, ฯลฯ สคริปต์อ่าน `model.display_name` และ `model.id` จาก stdin JSON ที่ Claude Code ส่งมา; มันไม่ได้ hardcode ชื่อโมเดล
+โมเดลใดก็ตามที่ Claude Code รองรับ — Opus 5.6, Sonnet 5.6, Haiku 5.5, Fable 5.2, ฯลฯ สคริปต์อ่าน `model.display_name` และ `model.id` จาก stdin JSON ที่ Claude Code ส่งมา; มันไม่ได้ hardcode ชื่อโมเดล
 
 ### ฉันปรับแต่งสี ธีม หรือเพิ่มของฉันเองได้ไหม?
 

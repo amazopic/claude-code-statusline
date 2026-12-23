@@ -1,6 +1,6 @@
 # 🛰️ Claude Code Status Line — 82 tema, yapılandırılabilir bloklar, CLI
 
-> **Claude Code** varsayılan durum çubuğunun yerine doğrudan kullanılabilen alternatif: yumuşak bir ilerleme çubuğuyla canlı **bağlam penceresi** kullanımı, USD cinsinden **oturum maliyeti**, **5sa / 7g hız limiti** uyarıları, kirli / önde / geride sayaçlarıyla **git dalı**, **göreve harcanan süre takibi** ve etkin **model adı** (1M bağlamlı varyantlar için `(1M)` göstergesiyle) — hepsi tek bir renkli Bash satırında. **82 hazır temayla** birlikte gelir — en çok tercih edilenler (cyberpunk, hacker, dragonball, naruto, pokemon, ironman, spiderman, einstein, tesla, ferrari), klasikler (minimal, developer, muted, mono, hard-worker, time, zen, rainbow, anime, love, cat, christmas, space, retro, fire, ocean, weather, coffee, music, game, pirate), otomobil markaları (porsche, mercedes, bmw, volvo, ford, chevy, jeep, cadillac, toyota, honda, nissan, hyundai, kia, byd, nio, geely), daha fazla bilim insanı (newton, curie, darwin, hawking, galileo, feynman, turing, davinci), daha fazla anime (onepiece, ghibli), daha fazla Marvel (hulk, thor, captain-america, wolverine, deadpool, blackwidow, strange, wanda), işletim sistemi temaları (macos, windows, linux, ubuntu, arch, debian, fedora, kali, mint, nixos) ve dünya dinleri (christianity, islam, hinduism, buddhism, judaism, sikhism, shinto) ve kendinizinkini oluşturmanız için **26 bloktan oluşan bir kütüphane**. Hepsi bir arada CLI yapılandırıcısı ve Claude Code için bir `/statusline` slash komutu içerir.
+> **Claude Code** varsayılan durum çubuğunun yerine doğrudan kullanılabilen alternatif: yumuşak bir ilerleme çubuğuyla canlı **bağlam penceresi** kullanımı, USD cinsinden **oturum maliyeti**, **5sa / 7g hız limiti** uyarıları, kirli / önde / geride sayaçlarıyla **git dalı**, **göreve harcanan süre takibi** ve etkin **model adı** (1M bağlamlı varyantlar için `(1M)` göstergesiyle) — hepsi tek bir renkli Bash satırında. **82 hazır temayla** birlikte gelir — en çok tercih edilenler (cyberpunk, hacker, dragonball, naruto, pokemon, ironman, spiderman, einstein, tesla, ferrari), klasikler (minimal, developer, muted, mono, hard-worker, time, zen, rainbow, anime, love, cat, christmas, space, retro, fire, ocean, weather, coffee, music, game, pirate), otomobil markaları (porsche, mercedes, bmw, volvo, ford, chevy, jeep, cadillac, toyota, honda, nissan, hyundai, kia, byd, nio, geely), daha fazla bilim insanı (newton, curie, darwin, hawking, galileo, feynman, turing, davinci), daha fazla anime (onepiece, ghibli), daha fazla Marvel (hulk, thor, captain-america, wolverine, deadpool, blackwidow, strange, wanda), işletim sistemi temaları (macos, windows, linux, ubuntu, arch, debian, fedora, kali, mint, nixos) ve dünya dinleri (christianity, islam, hinduism, buddhism, judaism, sikhism, shinto) ve kendinizinkini oluşturmanız için **30 bloktan oluşan bir kütüphane**. Hepsi bir arada CLI yapılandırıcısı ve Claude Code için bir `/statusline` slash komutu içerir.
 
 [![License: Source-Available](https://img.shields.io/badge/license-Source--Available-orange.svg)](LICENSE)
 [![Made for Claude Code](https://img.shields.io/badge/made%20for-Claude%20Code-7c3aed.svg)](https://claude.com/claude-code)
@@ -11,7 +11,7 @@
 **Languages:** [English](README.md) · [Русский](README.ru.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Українська](README.uk.md) · [Slovenščina](README.sl.md) · [Italiano](README.it.md) · [Español](README.es.md) · [中文](README.zh.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [العربية](README.ar.md) · [Português](README.pt.md) · Türkçe · [Bahasa Indonesia](README.id.md) · [Tiếng Việt](README.vi.md) · [हिन्दी](README.hi.md) · [繁體中文](README.zh-tw.md) · [Polski](README.pl.md) · [ไทย](README.th.md) · [עברית](README.he.md) · [বাংলা](README.bn.md) · [اردو](README.ur.md)
 
 ```text
-Opus 4.7 (1M) │ 🚀 12% █▌░░░░░░░░ 121.4K/1000K │ 0.42$ │ ↑0.5K ↓1.2K │ project │ ⎇ main │ 5h{1h 6m}: 15% 7d{1d 2h}: 4% │ 🤖 xhigh
+Opus 5.6 │ 🚀 12% █▎░░░░░░░░ 121.4K/1000K ♻ 30% │ 0.42$ │ ↑0.5K ↓1.2K │ project │ ⎇ main │ 5h{1h 6m}: 15% 7d{1d 2h}: 4% │ 🤖 xhigh
 ```
 
 > 💡 **Profesyonel ipucu — Bağlam kontrolü**: Bağlam pencereniz ne kadar dolarsa, Claude ile sohbetiniz o kadar **etkisiz** hâle gelir — ve 5sa/7g limitlerinizi o kadar **hızlı** tüketirsiniz. Verimli çalışmaya devam etmek için **%60**'ı geçtiğinizde her seferinde temizleyin veya `/compact` yapın.
@@ -392,7 +392,7 @@ Neyin kurulu olduğunu kontrol edin: `~/.claude/status-line.sh version`.
 | **Göreve harcanan süre** (etkin vs duvar saati) | ❌ | ✅ |
 | **Düşünme / çaba seviyesi** gösterimi | ❌ | ✅ |
 | Temalı hazır ayarlar | ❌ | ✅ 82 tema × 2 varyant = **164 hazır** |
-| Adlandırılmış bloklardan oluşturma | ❌ | ✅ 26 blok, bkz. [BLOCKS.md](BLOCKS.md) |
+| Adlandırılmış bloklardan oluşturma | ❌ | ✅ 30 blok, bkz. [BLOCKS.md](BLOCKS.md) |
 | Yerleşik CLI yapılandırıcı | ❌ | ✅ `statusline-bundle.sh use / custom / list / preview` |
 | Claude Code `/statusline` slash komutu | ❌ | ✅ isteğe bağlı, bkz. [`commands/`](commands/) |
 | Dış bağımlılıklar | — | `bash` 4+ ve `jq` (Node yok, Python yok, daemon yok) |
@@ -431,11 +431,11 @@ Claude Code, etkinliklere göre yeniden render eder — yeni asistan mesajı, `/
 
 ### 1 M bağlam penceresi modellerini destekliyor mu?
 
-Evet. Betik, model id'sinde `[1m]` ve görünen adda `1M` tespit eder ve çubuğun paydasını 1 000 000 token'a ayarlar. `Opus 4.7 (1M) … 12 % █▌░░░░░░░░ 121.4K/1000K` görürsünüz.
+Evet. Pencere boyutunu Claude Code'un kendisi bildirir: `Opus 5.6 … 20% ██░░░░░░░░ 196.0K/1000K ♻ 49%`. Yüzde, modelin tam penceresindeki paydır; `♻ 49%` ise otomatik sıkıştırmaya ne kadar yaklaşıldığını gösterir. 1M modellerde sıkıştırma varsayılan olarak yaklaşık 400K token'da başlar. İki değer aynıysa işaret gizlenir.
 
 ### Hangi modellerle çalışır?
 
-Claude Code'un desteklediği herhangi bir model — Opus 4.7, Sonnet 4.6, Haiku 4.5, Opus 4.6 vb. Betik, Claude Code'un sağladığı stdin JSON'undan `model.display_name` ve `model.id` değerlerini okur; model adlarını sabit kodlamaz.
+Claude Code'un desteklediği herhangi bir model — Opus 5.6, Sonnet 5.6, Haiku 5.5, Fable 5.2 vb. Betik, Claude Code'un sağladığı stdin JSON'undan `model.display_name` ve `model.id` değerlerini okur; model adlarını sabit kodlamaz.
 
 ### Renkleri, temaları özelleştirebilir veya kendi temamı ekleyebilir miyim?
 

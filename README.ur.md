@@ -2,7 +2,7 @@
 
 # 🛰️ Claude Code Status Line — 82 themes، قابلِ ترتیب blocks، CLI
 
-> **Claude Code** کی ڈیفالٹ status line کا ڈراپ-اِن متبادل: ایک ہموار پروگریس بار کے ساتھ لائیو **context window** استعمال، USD میں **session cost**، **5h / 7d rate-limit** انتباہات، dirty / ahead / behind گنتی کے ساتھ **git branch**، **time-on-task tracking**، اور فعال **model name** (1M-context ویریئنٹس کے لیے `(1M)` انڈیکیٹر کے ساتھ) — یہ سب ایک رنگین Bash لائن میں۔ **82 تیار-شدہ themes** کے ساتھ آتی ہے — ٹاپ پکس (cyberpunk, hacker, dragonball, naruto, pokemon, ironman, spiderman, einstein, tesla, ferrari)، کلاسیکس (minimal, developer, muted, mono, hard-worker, time, zen, rainbow, anime, love, cat, christmas, space, retro, fire, ocean, weather, coffee, music, game, pirate)، آٹو برانڈز (porsche, mercedes, bmw, volvo, ford, chevy, jeep, cadillac, toyota, honda, nissan, hyundai, kia, byd, nio, geely)، مزید سائنسدان (newton, curie, darwin, hawking, galileo, feynman, turing, davinci)، مزید anime (onepiece, ghibli)، مزید Marvel (hulk, thor, captain-america, wolverine, deadpool, blackwidow, strange, wanda)، OS themes (macos, windows, linux, ubuntu, arch, debian, fedora, kali, mint, nixos)، اور دنیا کے مذاہب (christianity, islam, hinduism, buddhism, judaism, sikhism, shinto) اور اپنی لائن خود بنانے کے لیے ایک **26-block لائبریری**۔ اس میں ایک آل-اِن-وَن CLI configurator اور Claude Code کے لیے ایک `/statusline` slash command شامل ہے۔
+> **Claude Code** کی ڈیفالٹ status line کا ڈراپ-اِن متبادل: ایک ہموار پروگریس بار کے ساتھ لائیو **context window** استعمال، USD میں **session cost**، **5h / 7d rate-limit** انتباہات، dirty / ahead / behind گنتی کے ساتھ **git branch**، **time-on-task tracking**، اور فعال **model name** (1M-context ویریئنٹس کے لیے `(1M)` انڈیکیٹر کے ساتھ) — یہ سب ایک رنگین Bash لائن میں۔ **82 تیار-شدہ themes** کے ساتھ آتی ہے — ٹاپ پکس (cyberpunk, hacker, dragonball, naruto, pokemon, ironman, spiderman, einstein, tesla, ferrari)، کلاسیکس (minimal, developer, muted, mono, hard-worker, time, zen, rainbow, anime, love, cat, christmas, space, retro, fire, ocean, weather, coffee, music, game, pirate)، آٹو برانڈز (porsche, mercedes, bmw, volvo, ford, chevy, jeep, cadillac, toyota, honda, nissan, hyundai, kia, byd, nio, geely)، مزید سائنسدان (newton, curie, darwin, hawking, galileo, feynman, turing, davinci)، مزید anime (onepiece, ghibli)، مزید Marvel (hulk, thor, captain-america, wolverine, deadpool, blackwidow, strange, wanda)، OS themes (macos, windows, linux, ubuntu, arch, debian, fedora, kali, mint, nixos)، اور دنیا کے مذاہب (christianity, islam, hinduism, buddhism, judaism, sikhism, shinto) اور اپنی لائن خود بنانے کے لیے ایک **30-block لائبریری**۔ اس میں ایک آل-اِن-وَن CLI configurator اور Claude Code کے لیے ایک `/statusline` slash command شامل ہے۔
 
 [![License: Source-Available](https://img.shields.io/badge/license-Source--Available-orange.svg)](LICENSE)
 [![Made for Claude Code](https://img.shields.io/badge/made%20for-Claude%20Code-7c3aed.svg)](https://claude.com/claude-code)
@@ -15,7 +15,7 @@
 <div dir="ltr">
 
 ```text
-Opus 4.7 (1M) │ 🚀 12% █▌░░░░░░░░ 121.4K/1000K │ 0.42$ │ ↑0.5K ↓1.2K │ project │ ⎇ main │ 5h{1h 6m}: 15% 7d{1d 2h}: 4% │ 🤖 xhigh
+Opus 5.6 │ 🚀 12% █▎░░░░░░░░ 121.4K/1000K ♻ 30% │ 0.42$ │ ↑0.5K ↓1.2K │ project │ ⎇ main │ 5h{1h 6m}: 15% 7d{1d 2h}: 4% │ 🤖 xhigh
 ```
 
 </div>
@@ -459,7 +459,7 @@ theme ترتیب (`~/.claude/statusline.conf`) محفوظ رکھتا ہے۔ اس
 | **Time-on-task** (فعال بمقابلہ وال کلاک) | ❌ | ✅ |
 | **Thinking / effort لیول** ڈسپلے | ❌ | ✅ |
 | تھیمڈ پری سیٹس | ❌ | ✅ 82 themes × 2 ویریئنٹس = **164 تیار-شدہ** |
-| نامزد blocks سے ترتیب | ❌ | ✅ 26 blocks، دیکھیں [BLOCKS.md](BLOCKS.md) |
+| نامزد blocks سے ترتیب | ❌ | ✅ 30 blocks، دیکھیں [BLOCKS.md](BLOCKS.md) |
 | بِلٹ-اِن CLI configurator | ❌ | ✅ `statusline-bundle.sh use / custom / list / preview` |
 | Claude Code `/statusline` slash command | ❌ | ✅ اختیاری، دیکھیں [`commands/`](commands/) |
 | بیرونی انحصار | — | `bash` 4+ اور `jq` (نہ Node، نہ Python، نہ daemon) |
@@ -498,11 +498,11 @@ Claude Code ایونٹس پر دوبارہ رینڈر کرتا ہے — نیا �
 
 ### کیا یہ 1 M context window models کو سپورٹ کرتا ہے؟
 
-ہاں۔ اسکرپٹ model id میں `[1m]` اور display name میں `1M` کا پتہ لگاتا ہے اور بار کے denominator کو 1 000 000 tokens پر ایڈجسٹ کرتا ہے۔ آپ دیکھیں گے `Opus 4.7 (1M) … 12 % █▌░░░░░░░░ 121.4K/1000K`۔
+ہاں۔ ونڈو کا سائز خود Claude Code بتاتا ہے: `Opus 5.6 … 20% ██░░░░░░░░ 196.0K/1000K ♻ 49%`۔ فیصد ماڈل کی پوری ونڈو کا حصہ ہے؛ `♻ 49%` بتاتا ہے کہ auto-compact کتنا قریب ہے، جو 1M ماڈلز پر ڈیفالٹ طور پر تقریباً 400K ٹوکن پر شروع ہوتا ہے۔ دونوں اعداد برابر ہوں تو یہ نشان چھپا رہتا ہے۔
 
 ### یہ کن models کے ساتھ کام کرتا ہے؟
 
-کسی بھی model کے ساتھ جسے Claude Code سپورٹ کرتا ہے — Opus 4.7، Sonnet 4.6، Haiku 4.5، Opus 4.6، وغیرہ۔ اسکرپٹ Claude Code کے فراہم کردہ stdin JSON سے `model.display_name` اور `model.id` پڑھتا ہے؛ یہ model کے نام ہارڈ کوڈ نہیں کرتا۔
+کسی بھی model کے ساتھ جسے Claude Code سپورٹ کرتا ہے — Opus 5.6، Sonnet 5.6، Haiku 5.5، Fable 5.2، وغیرہ۔ اسکرپٹ Claude Code کے فراہم کردہ stdin JSON سے `model.display_name` اور `model.id` پڑھتا ہے؛ یہ model کے نام ہارڈ کوڈ نہیں کرتا۔
 
 ### کیا میں رنگ، themes تبدیل کر سکتا ہوں یا اپنی خود شامل کر سکتا ہوں؟
 

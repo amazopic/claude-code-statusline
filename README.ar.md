@@ -2,7 +2,7 @@
 
 # 🛰️ Claude Code Status Line — 82 سمة، كتل قابلة للتكوين، CLI
 
-> بديل مباشر لشريط حالة **Claude Code** الافتراضي: استخدام مباشر **لنافذة السياق** بشريط تقدم سلس، **تكلفة الجلسة** بالدولار، تحذيرات **حد المعدل 5س / 7ي**، **فرع git** مع عدد dirty / ahead / behind، **تتبع الوقت المستغرق**، واسم **النموذج** النشط (مع مؤشر `(1M)` لمتغيرات سياق 1M) — كل ذلك في سطر Bash ملوّن واحد. يأتي مع **82 سمة جاهزة** — أبرز الاختيارات (cyberpunk, hacker, dragonball, naruto, pokemon, ironman, spiderman, einstein, tesla, ferrari)، الكلاسيكيات (minimal, developer, muted, mono, hard-worker, time, zen, rainbow, anime, love, cat, christmas, space, retro, fire, ocean, weather, coffee, music, game, pirate)، علامات السيارات (porsche, mercedes, bmw, volvo, ford, chevy, jeep, cadillac, toyota, honda, nissan, hyundai, kia, byd, nio, geely)، علماء (newton, curie, darwin, hawking, galileo, feynman, turing, davinci)، أنمي (onepiece, ghibli)، Marvel (hulk, thor, captain-america, wolverine, deadpool, blackwidow, strange, wanda)، وسمات أنظمة التشغيل (macos, windows, linux, ubuntu, arch, debian, fedora, kali, mint, nixos)، ومكتبة من **26 كتلة** لإنشاء سمتك الخاصة. يشمل مكوّن CLI شامل وأمر شرطة `/statusline` لـ Claude Code.
+> بديل مباشر لشريط حالة **Claude Code** الافتراضي: استخدام مباشر **لنافذة السياق** بشريط تقدم سلس، **تكلفة الجلسة** بالدولار، تحذيرات **حد المعدل 5س / 7ي**، **فرع git** مع عدد dirty / ahead / behind، **تتبع الوقت المستغرق**، واسم **النموذج** النشط (مع مؤشر `(1M)` لمتغيرات سياق 1M) — كل ذلك في سطر Bash ملوّن واحد. يأتي مع **82 سمة جاهزة** — أبرز الاختيارات (cyberpunk, hacker, dragonball, naruto, pokemon, ironman, spiderman, einstein, tesla, ferrari)، الكلاسيكيات (minimal, developer, muted, mono, hard-worker, time, zen, rainbow, anime, love, cat, christmas, space, retro, fire, ocean, weather, coffee, music, game, pirate)، علامات السيارات (porsche, mercedes, bmw, volvo, ford, chevy, jeep, cadillac, toyota, honda, nissan, hyundai, kia, byd, nio, geely)، علماء (newton, curie, darwin, hawking, galileo, feynman, turing, davinci)، أنمي (onepiece, ghibli)، Marvel (hulk, thor, captain-america, wolverine, deadpool, blackwidow, strange, wanda)، وسمات أنظمة التشغيل (macos, windows, linux, ubuntu, arch, debian, fedora, kali, mint, nixos)، ومكتبة من **30 كتلة** لإنشاء سمتك الخاصة. يشمل مكوّن CLI شامل وأمر شرطة `/statusline` لـ Claude Code.
 
 [![License: Source-Available](https://img.shields.io/badge/license-Source--Available-orange.svg)](LICENSE)
 [![Made for Claude Code](https://img.shields.io/badge/made%20for-Claude%20Code-7c3aed.svg)](https://claude.com/claude-code)
@@ -15,7 +15,7 @@
 <div dir="ltr">
 
 ```text
-Opus 4.7 (1M) │ 🚀 12% █▌░░░░░░░░ 121.4K/1000K │ 0.42$ │ ↑0.5K ↓1.2K │ project │ ⎇ main │ 5h{1h 6m}: 15% 7d{1d 2h}: 4% │ 🤖 xhigh
+Opus 5.6 │ 🚀 12% █▎░░░░░░░░ 121.4K/1000K ♻ 30% │ 0.42$ │ ↑0.5K ↓1.2K │ project │ ⎇ main │ 5h{1h 6m}: 15% 7d{1d 2h}: 4% │ 🤖 xhigh
 ```
 
 </div>
@@ -190,7 +190,7 @@ chmod +x ~/.claude/status-line.sh
 | **الوقت المستغرق في المهمة** (نشط مقابل ساعة حائط) | ❌ | ✅ |
 | عرض **مستوى التفكير / الجهد** | ❌ | ✅ |
 | سمات جاهزة | ❌ | ✅ 82 سمة × متغيران = **164 جاهزة** |
-| التركيب من كتل مسماة | ❌ | ✅ 26 كتلة، انظر [BLOCKS.md](BLOCKS.md) |
+| التركيب من كتل مسماة | ❌ | ✅ 30 كتلة، انظر [BLOCKS.md](BLOCKS.md) |
 | مكوّن CLI مدمج | ❌ | ✅ `statusline-bundle.sh use / custom / list / preview` |
 | أمر الشرطة `/statusline` في Claude Code | ❌ | ✅ اختياري، انظر [`commands/`](commands/) |
 | اعتماديات خارجية | — | `bash` 4+ و `jq` (بدون Node، بدون Python، بدون daemon) |
@@ -216,11 +216,11 @@ chmod +x ~/.claude/status-line.sh
 
 ### هل يدعم نماذج نافذة السياق 1M؟
 
-نعم. يكتشف السكريبت `[1m]` في معرّف النموذج و`1M` في اسم العرض ويضبط مقام الشريط إلى 1,000,000 رمز. سترى `Opus 4.7 (1M) … 12 % █▌░░░░░░░░ 121.4K/1000K`.
+نعم. حجم النافذة يأتي من Claude Code نفسه: `Opus 5.6 … 20% ██░░░░░░░░ 196.0K/1000K ♻ 49%`. النسبة المئوية هي الحصة من نافذة النموذج الكاملة، أما `♻ 49%` فيوضح مدى اقتراب الضغط التلقائي، الذي يبدأ افتراضيًا عند نحو 400K رمز في نماذج 1M. تُخفى العلامة عندما يتطابق الرقمان.
 
 ### ما النماذج التي يعمل معها؟
 
-أي نموذج يدعمه Claude Code — Opus 4.7 و Sonnet 4.6 و Haiku 4.5 و Opus 4.6 وغيرها. يقرأ السكريبت `model.display_name` و `model.id` من JSON الوارد عبر stdin؛ ولا يثبّت أسماء النماذج في الشيفرة.
+أي نموذج يدعمه Claude Code — Opus 5.6 و Sonnet 5.6 و Haiku 5.5 و Fable 5.2 وغيرها. يقرأ السكريبت `model.display_name` و `model.id` من JSON الوارد عبر stdin؛ ولا يثبّت أسماء النماذج في الشيفرة.
 
 ### هل يمكنني تخصيص الألوان أو السمات أو إضافة سمتي الخاصة؟
 

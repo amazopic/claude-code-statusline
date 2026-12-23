@@ -1,6 +1,6 @@
 # 🛰️ Claude Code Status Line — 82 chủ đề, khối tùy chỉnh, CLI
 
-> Bản thay thế cắm-là-chạy cho thanh trạng thái mặc định của **Claude Code**: mức sử dụng **cửa sổ ngữ cảnh** theo thời gian thực với thanh tiến trình mượt mà, **chi phí phiên** tính bằng USD, cảnh báo **giới hạn tốc độ 5h / 7d**, **nhánh git** kèm số đếm dirty / ahead / behind, **theo dõi thời gian làm việc**, và tên **mô hình** đang hoạt động (với chỉ báo `(1M)` cho các biến thể ngữ cảnh 1M) — tất cả trong một dòng Bash đầy màu sắc. Đi kèm **82 chủ đề dựng sẵn** — lựa chọn hàng đầu (cyberpunk, hacker, dragonball, naruto, pokemon, ironman, spiderman, einstein, tesla, ferrari), kinh điển (minimal, developer, muted, mono, hard-worker, time, zen, rainbow, anime, love, cat, christmas, space, retro, fire, ocean, weather, coffee, music, game, pirate), thương hiệu xe hơi (porsche, mercedes, bmw, volvo, ford, chevy, jeep, cadillac, toyota, honda, nissan, hyundai, kia, byd, nio, geely), thêm các nhà khoa học (newton, curie, darwin, hawking, galileo, feynman, turing, davinci), thêm anime (onepiece, ghibli), thêm Marvel (hulk, thor, captain-america, wolverine, deadpool, blackwidow, strange, wanda), chủ đề hệ điều hành (macos, windows, linux, ubuntu, arch, debian, fedora, kali, mint, nixos), và các tôn giáo trên thế giới (christianity, islam, hinduism, buddhism, judaism, sikhism, shinto) cùng một **thư viện 26 khối** để bạn tự dựng dòng riêng. Bao gồm trình cấu hình CLI tất-cả-trong-một và lệnh slash `/statusline` cho Claude Code.
+> Bản thay thế cắm-là-chạy cho thanh trạng thái mặc định của **Claude Code**: mức sử dụng **cửa sổ ngữ cảnh** theo thời gian thực với thanh tiến trình mượt mà, **chi phí phiên** tính bằng USD, cảnh báo **giới hạn tốc độ 5h / 7d**, **nhánh git** kèm số đếm dirty / ahead / behind, **theo dõi thời gian làm việc**, và tên **mô hình** đang hoạt động (với chỉ báo `(1M)` cho các biến thể ngữ cảnh 1M) — tất cả trong một dòng Bash đầy màu sắc. Đi kèm **82 chủ đề dựng sẵn** — lựa chọn hàng đầu (cyberpunk, hacker, dragonball, naruto, pokemon, ironman, spiderman, einstein, tesla, ferrari), kinh điển (minimal, developer, muted, mono, hard-worker, time, zen, rainbow, anime, love, cat, christmas, space, retro, fire, ocean, weather, coffee, music, game, pirate), thương hiệu xe hơi (porsche, mercedes, bmw, volvo, ford, chevy, jeep, cadillac, toyota, honda, nissan, hyundai, kia, byd, nio, geely), thêm các nhà khoa học (newton, curie, darwin, hawking, galileo, feynman, turing, davinci), thêm anime (onepiece, ghibli), thêm Marvel (hulk, thor, captain-america, wolverine, deadpool, blackwidow, strange, wanda), chủ đề hệ điều hành (macos, windows, linux, ubuntu, arch, debian, fedora, kali, mint, nixos), và các tôn giáo trên thế giới (christianity, islam, hinduism, buddhism, judaism, sikhism, shinto) cùng một **thư viện 30 khối** để bạn tự dựng dòng riêng. Bao gồm trình cấu hình CLI tất-cả-trong-một và lệnh slash `/statusline` cho Claude Code.
 
 [![License: Source-Available](https://img.shields.io/badge/license-Source--Available-orange.svg)](LICENSE)
 [![Made for Claude Code](https://img.shields.io/badge/made%20for-Claude%20Code-7c3aed.svg)](https://claude.com/claude-code)
@@ -11,7 +11,7 @@
 **Languages:** [English](README.md) · [Русский](README.ru.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Українська](README.uk.md) · [Slovenščina](README.sl.md) · [Italiano](README.it.md) · [Español](README.es.md) · [中文](README.zh.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [العربية](README.ar.md) · [Português](README.pt.md) · [Türkçe](README.tr.md) · [Bahasa Indonesia](README.id.md) · Tiếng Việt · [हिन्दी](README.hi.md) · [繁體中文](README.zh-tw.md) · [Polski](README.pl.md) · [ไทย](README.th.md) · [עברית](README.he.md) · [বাংলা](README.bn.md) · [اردو](README.ur.md)
 
 ```text
-Opus 4.7 (1M) │ 🚀 12% █▌░░░░░░░░ 121.4K/1000K │ 0.42$ │ ↑0.5K ↓1.2K │ project │ ⎇ main │ 5h{1h 6m}: 15% 7d{1d 2h}: 4% │ 🤖 xhigh
+Opus 5.6 │ 🚀 12% █▎░░░░░░░░ 121.4K/1000K ♻ 30% │ 0.42$ │ ↑0.5K ↓1.2K │ project │ ⎇ main │ 5h{1h 6m}: 15% 7d{1d 2h}: 4% │ 🤖 xhigh
 ```
 
 > 💡 **Mẹo hay — Kiểm soát ngữ cảnh**: cửa sổ ngữ cảnh càng đầy thì cuộc trò chuyện với Claude càng **kém hiệu quả** — và bạn **đốt** giới hạn 5h/7d càng **nhanh**. Hãy xóa hoặc `/compact` mỗi khi vượt **60%** để tiếp tục làm việc hiệu quả.
@@ -396,7 +396,7 @@ Chỉnh sửa các hằng số gần đầu tệp `statusline.sh`:
 | **Thời gian làm việc** (active so với đồng hồ thực) | ❌ | ✅ |
 | Hiển thị mức **thinking / effort** | ❌ | ✅ |
 | Preset theo chủ đề | ❌ | ✅ 82 chủ đề × 2 biến thể = **164 dựng sẵn** |
-| Soạn từ các khối có tên | ❌ | ✅ 26 khối, xem [BLOCKS.md](BLOCKS.md) |
+| Soạn từ các khối có tên | ❌ | ✅ 30 khối, xem [BLOCKS.md](BLOCKS.md) |
 | Trình cấu hình CLI tích hợp | ❌ | ✅ `statusline-bundle.sh use / custom / list / preview` |
 | Lệnh slash `/statusline` của Claude Code | ❌ | ✅ tùy chọn, xem [`commands/`](commands/) |
 | Phụ thuộc bên ngoài | — | `bash` 4+ và `jq` (không Node, không Python, không daemon) |
@@ -435,11 +435,11 @@ Sao chép `statusline-bundle.sh` sang `~/.claude/status-line.sh`, `chmod +x`, r�
 
 ### Nó có hỗ trợ các mô hình cửa sổ ngữ cảnh 1 M không?
 
-Có. Script phát hiện `[1m]` trong id mô hình và `1M` trong tên hiển thị rồi điều chỉnh mẫu số của thanh thành 1 000 000 token. Bạn sẽ thấy `Opus 4.7 (1M) … 12 % █▌░░░░░░░░ 121.4K/1000K`.
+Có. Kích thước cửa sổ do chính Claude Code cung cấp: `Opus 5.6 … 20% ██░░░░░░░░ 196.0K/1000K ♻ 49%`. Phần trăm là tỷ lệ so với toàn bộ cửa sổ của mô hình; `♻ 49%` cho biết phiên đã gần đến lúc tự động nén chưa, với mô hình 1M mặc định là khoảng 400K token. Dấu này được ẩn khi hai con số trùng nhau.
 
 ### Nó hoạt động với những mô hình nào?
 
-Bất kỳ mô hình nào Claude Code hỗ trợ — Opus 4.7, Sonnet 4.6, Haiku 4.5, Opus 4.6, v.v. Script đọc `model.display_name` và `model.id` từ JSON trên stdin mà Claude Code cung cấp; nó không gắn cứng tên mô hình.
+Bất kỳ mô hình nào Claude Code hỗ trợ — Opus 5.6, Sonnet 5.6, Haiku 5.5, Fable 5.2, v.v. Script đọc `model.display_name` và `model.id` từ JSON trên stdin mà Claude Code cung cấp; nó không gắn cứng tên mô hình.
 
 ### Tôi có thể tùy chỉnh màu sắc, chủ đề, hoặc thêm cái của riêng mình không?
 
