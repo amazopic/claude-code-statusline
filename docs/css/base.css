@@ -1,217 +1,85 @@
-/* ─────────────────────────────────────────────────────────────────────
-   RESET + BASE
-   ───────────────────────────────────────────────────────────────────── */
-
-*, *::before, *::after { box-sizing: border-box; }
-* { margin: 0; padding: 0; }
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
 html {
   -webkit-text-size-adjust: 100%;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  text-rendering: optimizeLegibility;
-  scroll-behavior: smooth;
-  background: var(--paper);
-  color: var(--ink);
+  interpolate-size: allow-keywords;
+  scroll-padding-top: 0;
+  background: var(--black);
+}
+body {
+  background: var(--mint);
+  color: var(--black);
+  font: 400 var(--step-0) / 1.5 var(--text);
+  font-stretch: 94%;
+  padding-bottom: var(--strip);
+  overflow-x: clip;
+}
+h1, h2, h3, h4 { font-weight: 800; text-wrap: balance; }
+p, dd { text-wrap: pretty; }
+ul, ol { list-style: none; }
+a { color: inherit; text-decoration-thickness: .07em; text-underline-offset: .2em; }
+a:hover { text-decoration-thickness: .16em; }
+button, input, select { font: inherit; color: inherit; background: none; border: 0; border-radius: 0; }
+button, select { cursor: pointer; }
+code { font-family: var(--term); font-size: .94em; }
+::selection { background: var(--black); color: var(--field); }
+:focus-visible { outline: 3px solid var(--black); outline-offset: 4px; }
+.themes :focus-visible, .strip :focus-visible, .builder__band :focus-visible, .prompt :focus-visible, .cmd :focus-visible { outline-color: var(--mint); outline-offset: 2px; }
+
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.skip { position: fixed; z-index: 100; inset-inline-start: 1rem; top: -4rem; background: var(--black); color: var(--white); padding: .75rem 1rem; }
+.skip:focus { top: 1rem; }
+.noscript { padding: 2rem var(--pad) 5rem; }
+
+/* Terminal text: always left to right, always on true black */
+.term { font-family: var(--term); white-space: pre; direction: ltr; unicode-bidi: isolate; font-variant-ligatures: none; color: #d0d0d0; }
+
+/* Type that fills up. Martian Mono keeps every letter in its cell at any
+   weight, so a heading can work as a progress bar without moving. */
+.meter { font-family: var(--display); font-stretch: 75%; font-weight: 800; letter-spacing: -.065em; line-height: .98; }
+.meter .w { display: inline-block; white-space: nowrap; }
+.meter .c { font-weight: calc(100 + 700 * var(--f, 1)); }
+:root[data-faux] .meter .c { font-weight: 800; opacity: calc(.36 + .64 * var(--f, 1)); }
+:root[data-faux] .meter { letter-spacing: 0; line-height: 1.16; }
+.h2 { font-size: var(--step-4); }
+.lede { font-size: var(--step-1); line-height: 1.42; max-width: 38em; }
+.small { font-size: var(--step--1); color: var(--soft); }
+
+/* Buttons are the cells of the bar: ▰ filled, ▱ hollow */
+.btn { position: relative; display: inline-flex; align-items: center; justify-content: center; min-height: 3.5rem; padding: .6rem 2.1rem; font-weight: 700; text-decoration: none; color: var(--field); isolation: isolate; transition: color .16s; }
+.btn::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--black); transform: skewX(var(--slant)); box-shadow: inset 0 0 0 3px var(--black); transition: background-color .16s; }
+.btn--hollow { color: var(--black); }
+.btn--hollow::before { background: transparent; }
+.btn:hover { color: var(--black); }
+.btn:hover::before { background: transparent; }
+.btn--hollow:hover { color: var(--field); }
+.btn--hollow:hover::before { background: var(--black); }
+.btn:active::before { transform: skewX(var(--slant)) scale(.97); }
+.btn--light { color: var(--black); }
+.btn--light::before { background: var(--white); box-shadow: inset 0 0 0 3px var(--white); }
+.btn--light:hover, .btn--light[aria-pressed="true"] { color: var(--white); }
+.btn--light[aria-pressed="true"]::before { background: transparent; }
+
+/* A command: black, copyable */
+.cmd { display: flex; align-items: flex-start; background: var(--black); color: var(--white); direction: ltr; text-align: left; }
+.cmd code { flex: 1; min-width: 0; padding: 1.05rem 1.2rem; font-size: var(--step--1); line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; }
+.copy { flex: none; padding: 1.05rem 1.2rem; font-size: var(--step--1); line-height: 1.6; font-weight: 700; color: var(--field); }
+.copy:hover { color: var(--white); }
+.cmd--light .copy { color: var(--mint); }
+
+/* Edge between two fields: a ░▒▓ dither in the next field's colour */
+.dither { position: relative; }
+.dither::after {
+  content: ""; position: absolute; inset: auto 0 0; height: calc(var(--cell) * 6); pointer-events: none;
+  background-image:
+    conic-gradient(var(--next) 90deg, #0000 0),
+    conic-gradient(var(--next) 90deg, #0000 0 180deg, var(--next) 0 270deg, #0000 0),
+    conic-gradient(#0000 90deg, var(--next) 0);
+  background-size: calc(var(--cell) * 2) calc(var(--cell) * 2);
+  background-repeat: repeat-x;
+  background-position: 0 0, 0 calc(var(--cell) * 2), 0 calc(var(--cell) * 4);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-}
-
-body {
-  font-family: var(--font-body);
-  font-size: var(--fs-base);
-  line-height: var(--lh-normal);
-  background: var(--paper);
-  color: var(--ink);
-  min-height: 100dvh;
-  overflow-x: clip;
-  position: relative;
-}
-
-img, svg, video { display: block; max-width: 100%; height: auto; }
-button, input, select, textarea { font: inherit; color: inherit; }
-button { background: none; border: none; cursor: pointer; }
-a { color: inherit; text-decoration: none; }
-
-::selection {
-  background: var(--phosphor);
-  color: var(--ink);
-}
-
-/* Focus rings — accessibility, but understated */
-:focus-visible {
-  outline: 2px solid var(--phosphor);
-  outline-offset: 3px;
-  border-radius: 2px;
-}
-
-/* ─── Grain texture overlay (subtle film grain over the whole page) ─── */
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  opacity: var(--noise-opacity);
-  pointer-events: none;
-  z-index: 999;
-  mix-blend-mode: multiply;
-}
-
-/* ─── Custom cursor (thin crosshair on interactive) ─── */
-.has-cursor button,
-.has-cursor a,
-.has-cursor [data-cursor="cross"] {
-  cursor: crosshair;
-}
-
-/* ─── Container ─── */
-.wrap {
-  width: 100%;
-  max-width: var(--max-w);
-  margin-inline: auto;
-  padding-inline: var(--gutter-x);
-}
-
-/* ─── Editorial type primitives ─── */
-.display {
-  font-family: var(--font-display);
-  font-weight: 300;
-  line-height: var(--lh-tight);
-  letter-spacing: var(--tr-tight);
-  font-style: italic;
-}
-.display-roman {
-  font-family: var(--font-display);
-  font-weight: 300;
-  line-height: var(--lh-tight);
-  letter-spacing: var(--tr-tight);
-}
-.mono {
-  font-family: var(--font-mono);
-  font-weight: 400;
-  font-feature-settings: "ss01", "calt";
-}
-.smcp {
-  font-family: var(--font-body);
-  font-weight: 500;
-  font-size: var(--fs-xs);
-  letter-spacing: var(--tr-wider);
-  text-transform: uppercase;
-}
-.caption {
-  font-family: var(--font-body);
-  font-size: var(--fs-sm);
-  color: var(--sub);
-  line-height: var(--lh-loose);
-}
-
-/* ─── Hairline rule ─── */
-.rule {
-  border: 0;
-  height: 1px;
-  background: var(--rule);
-  width: 100%;
-  margin: 0;
-}
-
-/* ─── Page-load reveal ─── */
-.reveal {
-  opacity: 0;
-  transform: translateY(8px);
-  animation: reveal var(--dur-slow) var(--easing-out) forwards;
-  animation-delay: var(--reveal-delay, 0ms);
-}
-@keyframes reveal {
-  to { opacity: 1; transform: translateY(0); }
-}
-
-/* ─── Stagger helpers ─── */
-.stagger > * { --reveal-delay: calc(var(--i, 0) * 60ms); }
-
-/* ─── Section spacing ─── */
-section {
-  padding-block: var(--gutter-y);
-  position: relative;
-}
-
-/* Editorial dingbat between sections (legacy, kept for compatibility) */
-.dingbat {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  font-family: var(--font-display);
-  font-style: italic;
-  color: var(--sub-2);
-  font-size: var(--fs-lg);
-  padding-block: 2rem;
-  letter-spacing: 1.5em;
-  text-indent: 1.5em;
-}
-
-/* Section divider with embedded GitHub CTA. Replaces all dingbats. */
-.section-divider {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: clamp(0.85rem, 2.5vw, 1.75rem);
-  padding-block: clamp(2rem, 4vw, 3rem);
-  background: var(--paper);
-  flex-wrap: wrap;
-}
-.section-divider__ornament {
-  font-family: var(--font-display);
-  font-style: italic;
-  font-weight: 200;
-  font-size: clamp(1.5rem, 2.5vw, 2.25rem);
-  color: var(--sub-2);
-  line-height: 1;
-  user-select: none;
-}
-.section-divider__link {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4em;
-  font-family: var(--font-mono);
-  font-size: var(--fs-xs);
-  letter-spacing: var(--tr-wider);
-  text-transform: uppercase;
-  color: var(--sub);
-  border-bottom: 1px solid var(--rule);
-  padding-block: 0.45em;
-  text-decoration: none;
-  transition: color var(--dur-fast) var(--easing-out),
-              border-color var(--dur-fast) var(--easing-out),
-              transform var(--dur-fast) var(--easing-out);
-}
-.section-divider__link:hover {
-  color: var(--phosphor-d);
-  border-bottom-color: var(--phosphor-d);
-  transform: translateY(-1px);
-}
-.section-divider__link .ext {
-  color: var(--phosphor-d);
-  margin-left: 0.1em;
-}
-
-/* Inverted variant — for dark sections (Numbers) where bg = ink */
-.section-divider--inv {
-  background: var(--ink);
-}
-.section-divider--inv .section-divider__ornament { color: var(--sub-2); }
-.section-divider--inv .section-divider__link {
-  color: var(--paper);
-  border-bottom-color: rgba(245,242,234,0.25);
-}
-.section-divider--inv .section-divider__link:hover {
-  color: var(--phosphor);
-  border-bottom-color: var(--phosphor);
-}
-.section-divider--inv .section-divider__link .ext { color: var(--phosphor); }
-
-/* ─── Print-friendly fallback (graceful) ─── */
-@media print {
-  body::before { display: none; }
-  section { padding-block: 1rem; page-break-inside: avoid; }
+  *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
 }

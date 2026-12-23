@@ -166,22 +166,23 @@ export const faq = [
   { qKey: 'faq.q.revert',    aKey: 'faq.a.revert' },
 ];
 
-/** Comparison rows. Feature label is i18n; value cells are short, often non-translated. */
+/** Comparison rows: what the default line shows and what this one shows.
+ *  `true` / `false` become a translated yes / no. */
 export const compare = [
-  { fKey: 'cmp.f.limits', def: false, ours: '⚠️ when > 50 %', highlight: true },
-  { fKey: 'cmp.f.model',  def: true,  ours: 'with (1M) flag for 1M variants' },
-  { fKey: 'cmp.f.ctx',    def: false, ours: 'live, 1.25 % precision' },
-  { fKey: 'cmp.f.bar',    def: false, ours: 'vertical / quadrant / rainbow / sparkline' },
-  { fKey: 'cmp.f.cost',   def: false, ours: 'updated every render' },
-  { fKey: 'cmp.f.tokmsg', def: false, ours: 'live' },
-  { fKey: 'cmp.f.toksess',def: false, ours: 'fallback when no rate limits piped' },
-  { fKey: 'cmp.f.git',    def: false, ours: 'in one block' },
-  { fKey: 'cmp.f.time',   def: false, ours: 'active vs wall' },
-  { fKey: 'cmp.f.think',  def: false, ours: '🤖 indicator' },
-  { fKey: 'cmp.f.themes', def: false, ours: '82 themes × 2 variants = 164' },
-  { fKey: 'cmp.f.blocks', def: false, ours: '30 blocks, BLOCKS.md' },
-  { fKey: 'cmp.f.cli',    def: false, ours: 'use / custom / list / preview / update' },
-  { fKey: 'cmp.f.slash',  def: false, ours: 'optional, drop-in' },
-  { fKey: 'cmp.f.deps',   def: '—',  ours: 'bash + jq' },
-  { fKey: 'cmp.f.reset',  def: false, ours: true, highlight: true },
+  { fKey: 'cmp.f.limits',  def: false, ours: '⚠️ > 50%' },
+  { fKey: 'cmp.f.reset',   def: false, ours: true },
+  { fKey: 'cmp.f.model',   def: true,  ours: true },
+  { fKey: 'cmp.f.ctx',     def: false, ours: true },
+  { fKey: 'cmp.f.bar',     def: false, ours: '1.25%' },
+  { fKey: 'cmp.f.cost',    def: false, ours: true },
+  { fKey: 'cmp.f.tokmsg',  def: false, ours: true },
+  { fKey: 'cmp.f.toksess', def: false, ours: true },
+  { fKey: 'cmp.f.git',     def: false, ours: true },
+  { fKey: 'cmp.f.time',    def: false, ours: true },
+  { fKey: 'cmp.f.think',   def: false, ours: true },
+  { fKey: 'cmp.f.themes',  def: false, ours: '82 × 2 = 164' },
+  { fKey: 'cmp.f.blocks',  def: false, ours: '30' },
+  { fKey: 'cmp.f.cli',     def: false, ours: 'use, custom, list, preview, update' },
+  { fKey: 'cmp.f.slash',   def: false, ours: true },
+  { fKey: 'cmp.f.deps',    def: '—',   ours: 'bash, jq' },
 ];

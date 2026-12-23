@@ -1,0 +1,34 @@
+<!doctype html>
+<!-- Source of docs/og-image.png (1200 × 630). Serve the repo root over HTTP,
+     open /tools/og-image.html in Chrome at 1200 × 630 and take a screenshot. -->
+<html lang="en">
+<meta charset="utf-8">
+<link rel="stylesheet" href="../docs/css/tokens.css">
+<link rel="stylesheet" href="../docs/css/base.css">
+<style>
+  body { --field: var(--red); background: var(--field); width: 1200px; height: 630px; padding: 44px 56px 0; overflow: hidden; position: relative; }
+  header { display: flex; justify-content: space-between; align-items: center; font-weight: 700; font-size: 27px; }
+  header svg { width: 87px; height: 30px; margin-right: 18px; vertical-align: -6px; }
+  h1 { font-size: 155px; margin-top: 40px; }
+  h1 span { display: block; white-space: nowrap; }
+  h1 b { font-weight: calc(100 + 700 * var(--f)); }
+  .cells { display: flex; gap: 6px; height: 56px; margin: 44px 9px 0; }
+  .cells i { flex: 1; transform: skewX(-18deg); box-shadow: inset 0 0 0 2.5px #000; }
+  .cells i.on { background: #000; }
+  .bar { position: absolute; inset: auto 0 0; height: 74px; padding: 0 56px; background: #000; display: flex; align-items: center; font-size: 23px; }
+</style>
+<header><span><svg viewBox="0 0 58 20"><path d="M0 0h58v20H0z"/><g fill="#ff5f5f"><path d="M9 4h7l-5 12H4zM20 4h7l-5 12h-7zM31 4h7l-5 12h-7z"/><path d="M42 4h7l-5 12h-7z" opacity=".35"/></g></svg>Claude Code Status Line</span><span>82 themes, one bash file</span></header>
+<h1 class="meter"></h1>
+<div class="cells"></div>
+<div class="bar"><div class="term"></div></div>
+<script type="module">
+  import { ansiToHtml } from '../docs/js/ansi.js';
+  const level = .82, text = ['See the', 'limit coming.'], total = text.join('').length;
+  let i = 0;
+  document.querySelector('h1').innerHTML = text.map((l) => `<span>${[...l].map((c) => `<b style="--f:${Math.max(0, Math.min(1, (level * (total + 2.4) - i++) / 2.4))}">${c}</b>`).join('')}</span>`).join('');
+  document.querySelector('.cells').innerHTML = Array.from({ length: 34 }, (_, k) => `<i class="${k / 34 < level ? 'on' : ''}"></i>`).join('');
+  const [index, t] = await Promise.all(['index', 'fire'].map((n) => fetch(`../docs/assets/lines/${n}.json`).then((r) => r.json())));
+  const [a, b] = t.c[82], join = (r) => r.map((k) => t.t[k]).join('');
+  document.querySelector('.term').innerHTML = ansiToHtml(join(a) + index.limits[t.cl][82] + join(b));
+</script>
+</html>

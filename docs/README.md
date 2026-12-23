@@ -1,7 +1,22 @@
 # Landing — `claude-code-statusline`
 
-Editorial type-specimen × live terminal landing for the project. Vanilla
-HTML / CSS / vanilla JS — **zero build step, zero dependencies**.
+The page behaves like a Claude Code session. Scrolling fills the context, the
+hero slider uses up the 5-hour limit, and the strip at the bottom of the window
+is the script's **real output** for exactly that load. Vanilla HTML / CSS / JS:
+**zero build step, zero dependencies**.
+
+## Design rules
+
+- **Weight is fill.** Martian Mono keeps every letter in its cell at any weight,
+  so headings work as progress bars: hairline = empty / missing / off, heavy =
+  full / present / on. The same rule drives the comparison table, the questions,
+  the builder and the toggles.
+- **Colour is load.** Page fields go mint → lime → yellow → orange → salmon →
+  red from top to bottom, and the hero changes field above 50 % and 70 %.
+  Every colour is from the xterm 256 palette.
+- **Shape is the bar cell.** Buttons, the slider and the logo are `▰` / `▱`.
+- **Nothing imitates the script.** Lines on the page are captured from
+  `statusline-bundle.sh`, never written by hand.
 
 ## Local preview
 
@@ -52,76 +67,59 @@ sed -i '' 's|amazopic|<your-github-username>|g' docs/index.html docs/sitemap.xml
 
 ```
 docs/
-├── index.html              entry, JSON-LD, OG, Twitter, FAQ schemas
-├── README.md               this file
-├── favicon.svg             animated terminal cursor favicon
-├── apple-touch-icon.png
-├── og-image.png            1200×630 social card
-├── og-image.svg            source for og-image.png
-├── robots.txt              welcomes GPTBot, ClaudeBot, PerplexityBot
-├── sitemap.xml
-├── llms.txt                AI-crawler index (copy of repo-root file)
-├── llms-full.txt           AI-ingestion corpus (copy of repo-root file)
+├── index.html              markup, JSON-LD, OG, Twitter, FAQ schemas
+├── favicon.svg, apple-touch-icon.png
+├── og-image.png            1200×630 social card (source: tools/og-image.html)
+├── robots.txt, sitemap.xml, llms.txt, llms-full.txt
 ├── css/
-│   ├── tokens.css          CSS custom properties (colors, type, motion)
-│   ├── base.css            reset, grain texture, page-load reveal
-│   └── sections.css        per-section styles for all 10 sections
+│   ├── tokens.css          fonts, colours, type scale
+│   ├── base.css            reset, fill-up type, buttons, dithered edges
+│   └── sections.css        one block per section, then narrow screens
 ├── js/
-│   ├── ansi.js             ANSI escape → HTML span renderer
-│   ├── themes.js           themes / blocks / FAQ / compare / captions data
-│   └── main.js             orchestrator: hero, specimens, recipe, FAQ
+│   ├── main.js             language, bottom strip, hero, scroll, /compact
+│   ├── meter.js            type that fills up; fits the headline to the screen
+│   ├── drum.js             the 82 themes on a drum turned by the scroll
+│   ├── builder.js          blocks: toggle, drag, keyboard
+│   ├── lines.js            loads the captured lines
+│   ├── ansi.js             ANSI escape → HTML
+│   ├── themes.js           theme / block / question / comparison data
+│   ├── i18n.js, locales/   23 languages, loaded on demand
 └── assets/
-    └── specimens/          41 .ansi files (one per theme + main)
+    ├── fonts/              self-hosted subsets + their OFL licences
+    └── lines/              captured output, see below
 ```
 
 ## What you should know
 
-- **Fonts:** Editorial New + Neue Montreal from Fontshare (CDN), Geist
-  Mono from Google Fonts. To self-host, download from
-  [Fontshare](https://www.fontshare.com/) and [Vercel](https://vercel.com/font),
-  drop into `assets/fonts/`, and update the `<link>` tags in `index.html`.
+- **Fonts** are self-hosted: Martian Mono, Martian Grotesk, JetBrains Mono
+  (all OFL), plus `statusline-cells`, five glyphs (`▰ ▱ ▮ ▯ ⎇`) JetBrains Mono
+  lacks. Scripts the display face does not cover use system fonts and fill up
+  through opacity.
 - **Analytics:** Google Analytics 4 only (measurement id `G-GN8ZDLTY1D`),
-  loaded `async` so it doesn't block render. Tracks pageviews +
-  `language_change` events. No other telemetry.
-- **Lighthouse target:** 100 / 100 / 100 / 100. HTML + ~12 KB CSS + ~10 KB JS
-  + GA4 (~50 KB, deferred). No framework, no other trackers.
-- **AI-friendly:** JSON-LD for SoftwareApplication, FAQPage, HowTo. Plus
-  `llms.txt` and `llms-full.txt` accessible at site root.
-- **Reduced-motion:** all animations honor `prefers-reduced-motion`.
-- **Dark mode:** light-mode primary; the dark sections (Numbers, Recipe
-  preview, Hero terminal, Colophon) are inverted intentionally for
-  contrast, not theme.
+  loaded `async`. Pageviews + `language_change` events.
+- **Cache busting:** after changing CSS or JS, raise `?v=` in `index.html` and
+  the imports, and `ASSET_V` in `js/i18n.js`.
+- **Reduced motion:** no intro, no scroll-driven stage, no fold animation.
+- **Keyboard:** the limit slider and the line pieces take arrow keys
+  (`Delete` removes a piece); themes have a native menu.
+- **Languages:** new keys go to `js/i18n.js` first; a missing translation falls
+  back to English. In headings, `|` marks the preferred line break for scripts
+  without spaces.
 
-## Updating specimens
+## Updating the captured lines
 
-When you change theme scripts in `examples/`, regenerate the ANSI files
-and copy them here:
-
-The `INPUT` carries `rate_limits` with `resets_at` epochs so the `limits`
-block shows its reset countdown (`5h{1h 6m}:` / `7d{1d 2h}:`). The offsets are
-chosen to render round numbers: `NOW+3960` → `3960s = 1h 6m`,
-`NOW+95040` → `95040s = 1d 2h`.
+After changing a theme or a block in `statusline-bundle.sh`, run from the repo
+root (needs bash, jq, git; about 3 minutes on 12 cores):
 
 ```bash
-# (from repo root)
-NOW=$(date +%s); R5=$((NOW+3960)); R7=$((NOW+95040))   # → exactly {1h 6m} and {1d 2h}
-FIXTURE="$(pwd)/screenshots/fixture.jsonl"
-INPUT='{"model":{"display_name":"Opus 5.6","id":"claude-opus-5-6"},"workspace":{"current_dir":"'"$(pwd)"'"},"cost":{"total_cost_usd":0.42},"transcript_path":"'"$FIXTURE"'","effort":{"level":"high"},"context_window":{"context_window_size":1000000,"used_percentage":30,"current_usage":{"input_tokens":8400,"output_tokens":1200,"cache_read_input_tokens":96000,"cache_creation_input_tokens":17000}},"rate_limits":{"five_hour":{"used_percentage":15,"resets_at":'$R5'},"seven_day":{"used_percentage":4,"resets_at":'$R7'}}}'
-for f in examples/*.sh; do
-  name=$(basename "$f" .sh)
-  echo "$INPUT" | bash "$f" > "screenshots/${name}.ansi"
-done
-echo "$INPUT" | bash statusline.sh > screenshots/statusline.ansi
-
-# Then sync to docs/
-cp screenshots/*.ansi docs/assets/specimens/
+python3 tools/render-site-data.py --jobs 12
 ```
 
-> Note: the gallery on the site renders all 82 themes (× detailed/compact =
-> 164, plus `statusline.ansi` = **165** specimens) directly from
-> `statusline-bundle.sh` under a throwaway `HOME`, so the product bundle is
-> the single source of truth. The `examples/*.sh` → `screenshots/*.ansi`
-> path above (40 + 1) is the standalone-script gallery.
+It renders 82 themes × 2 variants × 101 load levels and every single block in a
+throwaway `HOME` and demo repository, and writes `docs/assets/lines/`.
+
+`assets/specimens/*.ansi` belong to the previous version of the page and are no
+longer loaded.
 
 ## Author / license
 

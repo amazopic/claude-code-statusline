@@ -1,7 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="8" fill="#0E0E10"/>
-  <text x="6" y="42" font-family="ui-monospace, monospace" font-size="18" fill="#F5F2EA" letter-spacing="-1">$_</text>
-  <circle cx="50" cy="32" r="5" fill="#00FF6B">
-    <animate attributeName="opacity" values="1;0.3;1" dur="2.4s" repeatCount="indefinite"/>
-  </circle>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><path d="M0 0h64v64H0z"/><g fill="#afffd7"><path d="M14 14h12L16 50H4zM33 14h12L35 50H23z"/><path d="M52 14h12L54 50H42z" opacity=".32"/></g></svg>

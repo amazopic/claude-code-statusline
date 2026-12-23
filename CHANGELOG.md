@@ -50,6 +50,10 @@ tag `vYYYY.MM.DD` and a [GitHub Release](https://github.com/amazopic/claude-code
 - Samples, previews and docs use current model names. All 165 site specimens
   and 41 `screenshots/` captures were re-rendered.
 - `llms-full.txt` is rebuilt from the current README, BLOCKS and examples docs.
+- **New landing page.** It behaves like a session: scrolling fills the context,
+  a slider uses up the 5-hour limit, and a status line at the bottom shows the
+  script's real output for that load in any of the 82 themes. Self-hosted fonts,
+  all 23 languages. `tools/render-site-data.py` captures the lines.
 
 ## [2026.07.26.2] — 2026-07-26
 

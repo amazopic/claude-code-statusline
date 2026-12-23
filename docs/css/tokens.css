@@ -1,86 +1,52 @@
-/* ─────────────────────────────────────────────────────────────────────
-   DESIGN TOKENS
-   Editorial Type-Specimen × Live Terminal
-   ───────────────────────────────────────────────────────────────────── */
+/* Tokens.
+   Every colour is one of the 256 a terminal can print (xterm palette index in
+   the comment), and the page fields follow the script's own load scale:
+   green below 50 %, yellow below 70 %, red above. */
+
+@font-face { font-family: "Martian Mono"; src: url("../assets/fonts/martian-mono-latin.woff2") format("woff2"); font-weight: 100 800; font-stretch: 75% 112.5%; font-display: swap; }
+@font-face { font-family: "Martian Mono"; src: url("../assets/fonts/martian-mono-cyrillic.woff2") format("woff2"); font-weight: 100 800; font-stretch: 75% 112.5%; font-display: swap; unicode-range: U+0400-04FF; }
+@font-face { font-family: "Martian Grotesk"; src: url("../assets/fonts/martian-grotesk-latin.woff2") format("woff2"); font-weight: 300 900; font-stretch: 75% 112%; font-display: swap; }
+@font-face { font-family: "Martian Grotesk"; src: url("../assets/fonts/martian-grotesk-cyrillic.woff2") format("woff2"); font-weight: 300 900; font-stretch: 75% 112%; font-display: swap; unicode-range: U+0400-04FF; }
+@font-face { font-family: "JetBrains Mono"; src: url("../assets/fonts/jetbrains-mono-latin.woff2") format("woff2"); font-weight: 100 800; font-display: swap; }
+@font-face { font-family: "JetBrains Mono"; src: url("../assets/fonts/jetbrains-mono-cyrillic-vietnamese.woff2") format("woff2"); font-weight: 100 800; font-display: swap; unicode-range: U+0300-0323, U+0400-04FF, U+01A0-01B0, U+1EA0-1EF9; }
+/* ▰ ▱ ▮ ▯ ⎇, which JetBrains Mono lacks, drawn on its cell */
+@font-face { font-family: "Statusline Cells"; src: url("../assets/fonts/statusline-cells.woff2") format("woff2"); unicode-range: U+2387, U+25AE-25B1; }
+
+@property --field { syntax: "<color>"; inherits: true; initial-value: #afffd7; }
 
 :root {
-  /* ─── Colors ─── */
-  --ink:        #0E0E10;     /* near-black, primary text */
-  --paper:      #F5F2EA;     /* cream newsprint, primary bg */
-  --paper-2:    #EFEBE0;     /* slightly darker paper for sections */
-  --paper-3:    #E5E0D0;     /* divider lines, subtle bg */
-  --phosphor:   #00FF6B;     /* terminal green, single hot accent */
-  --phosphor-d: #00C054;     /* dim phosphor — use ONLY on dark bg */
-  --phosphor-p: #056330;     /* paper-safe phosphor (AA on F5F2EA AND E5E0D0) */
-  --hot:        #FF3B00;     /* alert/highlight, used sparingly */
-  --sub:        #4A4A48;     /* editorial gray, marginalia, captions */
-  --sub-2:      #5E5E5C;     /* lighter caption gray (WCAG AA on paper, 6.0:1) */
-  --sub-inv:    #B0AAA0;     /* muted gray for use on DARK bg (WCAG AA on ink, 7.4:1) */
-  --sub-inv-2:  #969084;     /* slightly muter, AA on ink, 5.8:1 */
-  --paper-dim:  #969590;     /* dim text on dark terminal bg, AA 4.5:1 */
-  --rule:       rgba(14,14,16,0.12);  /* hairline rules */
+  --mint:   #afffd7;  /* 158 */
+  --lime:   #d7ff87;  /* 192 */
+  --yellow: #ffd75f;  /* 221 */
+  --orange: #ffaf5f;  /* 215 */
+  --salmon: #ff875f;  /* 209 */
+  --red:    #ff5f5f;  /* 203 */
+  --black:  #000000;  /* 16 */
+  --white:  #ffffff;  /* 231 */
+  --grey:   #a8a8a8;  /* 248 */
 
-  /* Inverted (dark sections) */
-  --ink-inv:    #F5F2EA;
-  --paper-inv:  #0E0E10;
-  --paper-inv-2:#1A1A1C;
+  --field: var(--mint);
+  --soft: color-mix(in oklab, var(--black) 76%, var(--field));
 
-  /* ─── Typography ─── */
-  --font-display: "Editorial New", "PP Editorial New", "EB Garamond", "Iowan Old Style", Georgia, serif;
-  --font-body:    "Neue Montreal", "PP Neue Montreal", -apple-system, "Helvetica Neue", system-ui, sans-serif;
-  --font-mono:    "Geist Mono", ui-monospace, "SF Mono", "Menlo", monospace;
+  --display: "Martian Mono", "JetBrains Mono", ui-monospace, "SF Mono", Menlo, "Noto Sans Mono", monospace;
+  --text: "Martian Grotesk", system-ui, -apple-system, "Segoe UI", "Noto Sans", sans-serif;
+  --term: "JetBrains Mono", "Statusline Cells", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 
-  /* Type scale (modular, harmonic) */
-  --fs-xs:   0.6875rem;     /* 11px — small caps, captions */
-  --fs-sm:   0.8125rem;     /* 13px — meta */
-  --fs-base: 1rem;          /* 16px — body */
-  --fs-md:   1.125rem;      /* 18px — body lg */
-  --fs-lg:   1.5rem;        /* 24px — H4 */
-  --fs-xl:   2rem;          /* 32px — H3 */
-  --fs-2xl:  3.5rem;        /* 56px — H2 */
-  --fs-3xl:  6rem;          /* 96px — H1 */
-  --fs-4xl:  9rem;          /* 144px — display */
-  --fs-mega: clamp(8rem, 22vw, 22rem);   /* 128–352px — nameplate, big numbers */
+  --step--1: clamp(.84rem, .82rem + .1vw, .92rem);
+  --step-0: clamp(1rem, .96rem + .2vw, 1.13rem);
+  --step-1: clamp(1.15rem, 1.05rem + .5vw, 1.5rem);
+  --step-2: clamp(1.5rem, 1.2rem + 1.3vw, 2.5rem);
+  --step-4: clamp(2.7rem, 7.6vw, 8.5rem);
 
-  /* Line heights */
-  --lh-tight:   0.92;
-  --lh-snug:    1.05;
-  --lh-normal:  1.45;
-  --lh-loose:   1.7;
-
-  /* Letter spacing */
-  --tr-tight:    -0.04em;
-  --tr-snug:     -0.02em;
-  --tr-normal:    0;
-  --tr-wide:      0.05em;
-  --tr-wider:     0.12em;
-  --tr-mega:      0.3em;
-
-  /* ─── Layout ─── */
-  --max-w:       96rem;     /* 1536px */
-  --gutter-x:    clamp(1rem, 4vw, 4rem);
-  --gutter-y:    clamp(3rem, 10vw, 10rem);
-  --column-w:    minmax(0, 1fr);
-
-  /* ─── Motion ─── */
-  --easing-out:    cubic-bezier(0.22, 1, 0.36, 1);
-  --easing-in:     cubic-bezier(0.55, 0, 0.78, 0);
-  --easing-inout:  cubic-bezier(0.65, 0, 0.35, 1);
-  --easing-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
-
-  --dur-fast:    180ms;
-  --dur-base:    320ms;
-  --dur-slow:    600ms;
-  --dur-vslow:   1200ms;
-
-  /* ─── Effects ─── */
-  --noise-opacity: 0.04;
-  --shadow-card:   0 1px 2px rgba(14,14,16,0.04), 0 8px 24px rgba(14,14,16,0.06);
-  --shadow-deep:   0 20px 60px rgba(14,14,16,0.16), 0 4px 12px rgba(14,14,16,0.08);
+  --pad: clamp(1.25rem, 4vw, 4rem);
+  --gap: clamp(5rem, 13vh, 9rem);
+  --strip: 3.1rem;
+  --slant: -18deg;
+  --cell: 9px;
+  --ease: cubic-bezier(.2, .8, .2, 1);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  :root {
-    --dur-fast: 0ms; --dur-base: 0ms; --dur-slow: 0ms; --dur-vslow: 0ms;
-  }
-}
+/* Scripts the display face does not cover: keep the weight idea, use the system face */
+:root:lang(vi) { --display: "JetBrains Mono", ui-monospace, monospace; --text: system-ui, -apple-system, "Segoe UI", "Noto Sans", sans-serif; }
+:root:is(:lang(zh), :lang(ja), :lang(ko)) { --display: "Martian Mono", "PingFang SC", "Hiragino Sans", "Apple SD Gothic Neo", "Microsoft YaHei", "Noto Sans CJK SC", "Noto Sans SC", sans-serif; }
+:root:is(:lang(ar), :lang(ur), :lang(he), :lang(hi), :lang(bn), :lang(th)) { --display: system-ui, -apple-system, "Segoe UI", "Noto Sans Arabic", "Noto Sans Hebrew", "Noto Sans Devanagari", "Noto Sans Bengali", "Noto Sans Thai", "Noto Sans", sans-serif; }
