@@ -155,7 +155,7 @@
 .end__meta { margin-top: auto; width: 100%; display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 2rem 3rem; font-size: var(--step--1); line-height: 1.6; }
 
 /* ── The page's own status line ──────────────────────────────────────── */
-.strip { position: fixed; z-index: 50; inset: auto 0 0; height: var(--strip); background: var(--black); color: var(--white); display: flex; align-items: center; gap: 1.5rem; padding-inline: var(--pad); view-transition-name: strip; direction: ltr; }
+.strip { position: fixed; z-index: 50; inset: auto 0 0; height: var(--strip); background: var(--black); color: var(--white); display: flex; align-items: center; gap: 1rem; padding-inline: var(--pad); view-transition-name: strip; direction: ltr; }
 .strip__line { flex: 1; min-width: 0; overflow: hidden; font-size: 13px; line-height: 1.5; }
 .strip__line.long { -webkit-mask: linear-gradient(90deg, #000 calc(100% - 3rem), #0000); mask: linear-gradient(90deg, #000 calc(100% - 3rem), #0000); }
 .strip__line .say { color: var(--mint); font-weight: 700; }

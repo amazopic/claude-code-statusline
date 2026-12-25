@@ -1,7 +1,7 @@
 // Builder: toggle blocks, drag the real pieces of the line into order.
 
-import { ansiToHtml } from './ansi.js?v=29';
-import { blocks } from './themes.js?v=29';
+import { ansiToHtml } from './ansi.js?v=30';
+import { blocks } from './themes.js?v=30';
 
 const PREFIX = '~/.claude/status-line.sh custom ';
 const START = ['model', 'context', 'limits', 'git', 'cost'];

@@ -2,13 +2,13 @@
 // the 5-hour limit, and the strip at the bottom is the script's real output
 // for exactly that load.
 
-import { themes, faq, compare } from './themes.js?v=29';
-import { ansiToHtml } from './ansi.js?v=29';
-import { loadIndex, loadTheme, lineAt } from './lines.js?v=29';
-import { splitMeter, setMeter, fitMeter, isFaux } from './meter.js?v=29';
-import { initDrum } from './drum.js?v=29';
-import { initBuilder } from './builder.js?v=29';
-import { supportedLocales, t as tBase, detectLocale, persistLocale, ensureLocale } from './i18n.js?v=29';
+import { themes, faq, compare } from './themes.js?v=30';
+import { ansiToHtml } from './ansi.js?v=30';
+import { loadIndex, loadTheme, lineAt } from './lines.js?v=30';
+import { splitMeter, setMeter, fitMeter, isFaux } from './meter.js?v=30';
+import { initDrum } from './drum.js?v=30';
+import { initBuilder } from './builder.js?v=30';
+import { supportedLocales, t as tBase, detectLocale, persistLocale, ensureLocale } from './i18n.js?v=30';
 
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
@@ -64,10 +64,11 @@ function initLanguages() {
 
 // ── The page's own status line ──────────────────────────────────────────
 const strip = $('.strip__line');
-const state = { id: 'fire', compact: false, ctx: 0, used: 18 };
+// hard-worker is the script's DEFAULT_THEME
+const state = { id: 'hard-worker', compact: false, ctx: 0, used: 18 };
 let index, theme, drum, builder, shown = '', saying = 0, fit = { compact: false };
 
-try { const s = JSON.parse(localStorage.getItem('line')); if (themes.some((x) => x.id === s?.id)) Object.assign(state, { id: s.id, compact: !!s.compact }); } catch { /* storage is off */ }
+try { const s = JSON.parse(localStorage.getItem('worn')); if (themes.some((x) => x.id === s?.id)) Object.assign(state, { id: s.id, compact: !!s.compact }); } catch { /* storage is off */ }
 
 function drawStrip(force) {
   if (!theme || saying) return;
@@ -76,7 +77,8 @@ function drawStrip(force) {
   shown = key;
   strip.innerHTML = lineAt(index, theme, fit.compact, state.ctx, state.used);
 }
-/** The largest type the line still fits at; too narrow for the detailed line → compact. */
+/** The largest type the line fits at. A slightly long line loses its tail, as in a
+ *  terminal; when more than the tail would go, the compact variant is shown. */
 function fitStrip() {
   if (!theme) return;
   const probe = document.createElement('span'); probe.style.cssText = 'font-size:13px;white-space:pre;position:absolute;visibility:hidden';
@@ -86,10 +88,10 @@ function fitStrip() {
     return Math.floor(26 * strip.clientWidth / widest) / 2;
   };
   let compact = state.compact, px = size(compact);
-  if (!compact && px < 12) { compact = true; px = size(true); }
+  if (!compact && (px < 10 || innerWidth < 705)) { compact = true; px = size(true); }
   probe.remove();
-  fit = { compact }; strip.style.fontSize = `${Math.max(11.5, Math.min(17, px))}px`;
-  strip.classList.toggle('long', px < 11.5);
+  fit = { compact }; strip.style.fontSize = `${Math.max(12, Math.min(17, px))}px`;
+  strip.classList.toggle('long', px < 12);
   drawStrip(true);
 }
 function say(text) {
@@ -98,10 +100,11 @@ function say(text) {
   $('[data-status]').textContent = text;
   saying = setTimeout(() => { saying = 0; drawStrip(true); $('[data-status]').textContent = ''; }, 1900);
 }
-async function wear(id, compact = false) {
+async function wear(id, compact = false, keep = true) {
   theme = await loadTheme(id);
   Object.assign(state, { id, compact });
-  try { localStorage.setItem('line', JSON.stringify({ id, compact })); } catch { /* storage is off */ }
+  // Only a visitor's own choice is remembered, not the default
+  if (keep) try { localStorage.setItem('worn', JSON.stringify({ id, compact })); } catch { /* storage is off */ }
   $$('[data-worn]').forEach((el) => { el.textContent = id + (compact ? '-compact' : ''); });
   clearTimeout(saying); saying = 0; fitStrip(); drum?.refresh();
 }
@@ -246,7 +249,7 @@ try {
   initRead();
   drum = initDrum($('[data-themes]'), index, { t, worn: () => state, wear });
   builder = initBuilder($('[data-builder]'), index, t);
-  await wear(state.id, state.compact);
+  await wear(state.id, state.compact, false);
   layout();
   if (location.hash) $(location.hash)?.scrollIntoView();
   playIntro();

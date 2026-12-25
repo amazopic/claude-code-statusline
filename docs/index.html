@@ -92,9 +92,9 @@
     <link rel="preload" href="assets/fonts/martian-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin />
 
     <!-- Styles -->
-    <link rel="stylesheet" href="css/tokens.css?v=29" />
-    <link rel="stylesheet" href="css/base.css?v=29" />
-    <link rel="stylesheet" href="css/sections.css?v=29" />
+    <link rel="stylesheet" href="css/tokens.css?v=30" />
+    <link rel="stylesheet" href="css/base.css?v=30" />
+    <link rel="stylesheet" href="css/sections.css?v=30" />
 
     <!-- Google Analytics (GA4) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-GN8ZDLTY1D"></script>
@@ -201,7 +201,7 @@
       "step": [
         { "@type": "HowToStep", "name": "Clone", "text": "git clone https://github.com/amazopic/claude-code-statusline.git" },
         { "@type": "HowToStep", "name": "Copy script", "text": "cp claude-code-statusline/statusline-bundle.sh ~/.claude/status-line.sh && chmod +x ~/.claude/status-line.sh" },
-        { "@type": "HowToStep", "name": "Pick a theme", "text": "~/.claude/status-line.sh use cyberpunk" },
+        { "@type": "HowToStep", "name": "Pick a theme", "text": "~/.claude/status-line.sh use hard-worker" },
         { "@type": "HowToStep", "name": "Register in settings.json", "text": "Add { \"statusLine\": { \"type\": \"command\", \"command\": \"/Users/<you>/.claude/status-line.sh\", \"refreshInterval\": 30 } } to ~/.claude/settings.json" },
         { "@type": "HowToStep", "name": "Restart", "text": "Restart Claude Code or run /config reload." }
       ]
@@ -333,7 +333,7 @@ chmod +x ~/.claude/status-line.sh</code><button class="copy" type="button" data-
               </li>
               <li>
                 <h4 data-i18n="install.step2.title">Pick a theme</h4>
-                <div class="cmd"><code id="cmd-2">~/.claude/status-line.sh use <span data-worn>fire</span></code><button class="copy" type="button" data-copy="#cmd-2" data-i18n="ui.copy">Copy</button></div>
+                <div class="cmd"><code id="cmd-2">~/.claude/status-line.sh use <span data-worn>hard-worker</span></code><button class="copy" type="button" data-copy="#cmd-2" data-i18n="ui.copy">Copy</button></div>
               </li>
               <li>
                 <h4 data-i18n="install.step3.title">Wire it up</h4>
@@ -382,11 +382,11 @@ cp claude-code-statusline/commands/statusline.md ~/.claude/commands/</code><butt
     <!-- The page's own status line -->
     <aside class="strip" aria-label="Status line">
       <div class="strip__line term" aria-hidden="true"></div>
-      <button class="strip__theme" type="button" data-next-theme data-i18n-title="strip.next" title="Next theme"><span><b data-worn>fire</b> »</span></button>
+      <button class="strip__theme" type="button" data-next-theme data-i18n-title="strip.next" title="Next theme"><span><b data-worn>hard-worker</b> »</span></button>
       <span class="vh" role="status" data-status></span>
     </aside>
 
     <noscript><p class="noscript">This page needs JavaScript for its live parts. Everything is also documented in the <a href="https://github.com/amazopic/claude-code-statusline">GitHub repository</a>.</p></noscript>
-    <script type="module" src="js/main.js?v=29"></script>
+    <script type="module" src="js/main.js?v=30"></script>
   </body>
 </html>

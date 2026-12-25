@@ -1,7 +1,7 @@
 // Real output of statusline-bundle.sh, captured at every load level by
 // tools/render-site-data.py. Nothing here imitates the script.
 
-import { ansiToHtml } from './ansi.js?v=29';
+import { ansiToHtml } from './ansi.js?v=30';
 
 const base = new URL('../assets/lines/', import.meta.url);
 const get = (name) => fetch(new URL(`${name}.json`, base)).then((r) => {

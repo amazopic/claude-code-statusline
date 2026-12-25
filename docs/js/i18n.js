@@ -3,7 +3,7 @@
 // All other locales are lazy-loaded per-code chunks from ./locales/<code>.js
 // ─────────────────────────────────────────────────────────────────────
 
-export const ASSET_V = '29';
+export const ASSET_V = '30';
 
 export const supportedLocales = [
   { code: 'en',   label: 'English',     native: 'English'    },
@@ -87,7 +87,7 @@ const en = {
   "recipe.empty.preview": "// add blocks to see your status line",
   "vibe.title": "Why touch a terminal<br/>when you have <em>Claude Code</em>?",
   "vibe.intro": "Paste this one prompt into your Claude Code session. Say \"y\" when it asks for permission. Done.",
-  "vibe.prompt": "Install claude-code-statusline by amazopic for me. First make sure jq is installed (run `which jq`) — if missing, install it for the platform: `sudo apt-get install -y jq` (Ubuntu/Debian), `sudo dnf install -y jq` (Fedora), `brew install jq` (macOS), `sudo apk add jq` (Alpine). Then read ~/.claude/settings.json — if it has a statusLine.command pointing to an existing file (e.g. ~/.claude/status-line.sh or another path), back up that file by appending .bak (overwrite any existing .bak). Also if ~/.claude/status-line.sh already exists, back it up the same way. Then clone github.com/amazopic/claude-code-statusline, copy statusline-bundle.sh to ~/.claude/status-line.sh and make it executable, also copy commands/statusline.md to ~/.claude/commands/. Update ~/.claude/settings.json so statusLine is { type: \"command\", command: \"<absolute path to ~/.claude/status-line.sh>\", \"refreshInterval\": 30 }. Finally run ~/.claude/status-line.sh use developer to test the developer theme and tell me to restart Claude Code.",
+  "vibe.prompt": "Install claude-code-statusline by amazopic for me. First make sure jq is installed (run `which jq`) — if missing, install it for the platform: `sudo apt-get install -y jq` (Ubuntu/Debian), `sudo dnf install -y jq` (Fedora), `brew install jq` (macOS), `sudo apk add jq` (Alpine). Then read ~/.claude/settings.json — if it has a statusLine.command pointing to an existing file (e.g. ~/.claude/status-line.sh or another path), back up that file by appending .bak (overwrite any existing .bak). Also if ~/.claude/status-line.sh already exists, back it up the same way. Then clone github.com/amazopic/claude-code-statusline, copy statusline-bundle.sh to ~/.claude/status-line.sh and make it executable, also copy commands/statusline.md to ~/.claude/commands/. Update ~/.claude/settings.json so statusLine is { type: \"command\", command: \"<absolute path to ~/.claude/status-line.sh>\", \"refreshInterval\": 30 }. Finally run ~/.claude/status-line.sh use hard-worker to test the hard-worker theme and tell me to restart Claude Code.",
   "install.title": "Install in 30 seconds",
   "install.step1.title": "Clone &amp; copy",
   "install.step2.title": "Pick a theme",

@@ -1,8 +1,8 @@
 // Themes: 82 real lines on a drum. The page scroll turns it, so there is one
 // source of truth for the position; dragging and clicking scroll the page.
 
-import { ansiToHtml } from './ansi.js?v=29';
-import { themes } from './themes.js?v=29';
+import { ansiToHtml } from './ansi.js?v=30';
+import { themes } from './themes.js?v=30';
 
 const lum = (hex) => { const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255); return 0.2126 * r ** 2.2 + 0.7152 * g ** 2.2 + 0.0722 * b ** 2.2; };
 const tone = (t) => t.palette.find((c) => lum(c) > 0.12) || '#ffffff';
